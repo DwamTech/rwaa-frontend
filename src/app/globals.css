@@ -33,7 +33,7 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
 .wall-rule{height:3px;width:124px;margin:17px 0 23px;background:#c3b69b80;border-radius:3px;overflow:hidden;box-shadow:0 1px 1px #fff8}
 .wall-rule span{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--orange),var(--teal));transform:scaleX(0);transform-origin:right;animation:wall-rule-draw .95s ease-out 1.05s forwards}
 @keyframes wall-rule-draw{to{transform:scaleX(1)}}
-.journey-hero-copy>p{font-size:18px;line-height:2;max-width:510px;color:#365753;margin:0;animation:wall-copy-appear .8s ease-out 1.1s both}
+.journey-hero-copy>p{font-size:18px;line-height:2;max-width:100%;color:#365753;margin:0;animation:wall-copy-appear .8s ease-out 1.1s both}
 .journey-hero-copy .hero-actions,.journey-scroll-cue{animation:wall-copy-appear .8s ease-out 1.35s both}
 @keyframes wall-copy-appear{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 .journey-scroll-cue{display:flex;align-items:center;gap:12px;margin-top:52px;color:#66847e;font-size:13px;font-weight:700}
@@ -44,27 +44,27 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
 .journey-pose{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 15px #3f564c17);will-change:opacity,transform}
 .pose-lift{animation:family-lift-arrive 1.45s cubic-bezier(.18,.75,.22,1) both}
 @keyframes family-lift-arrive{from{transform:translateY(54px) scale(.95)}to{transform:translateY(0) scale(1)}}
-.journey-about-copy{left:max(5%,calc((100vw - 1160px)/2));top:20%;width:min(42%,510px);padding:24px 0;isolation:isolate;text-shadow:0 1px 1px #fff9,0 3px 16px #655a4930}
+.journey-about-copy{--outside-expansion:min(5vw,80px);left:calc(max(5%,calc((100vw - 1160px)/2)) - var(--outside-expansion));top:20%;width:calc(min(42%,510px) + var(--outside-expansion));padding:24px 0;isolation:isolate;text-shadow:0 1px 1px #fff9,0 3px 16px #655a4930}
 .journey-about-copy:before{content:'';position:absolute;z-index:-1;inset:-36px -50px;background:radial-gradient(ellipse at 52% 48%,#fdfdffe0 0%,#fdfdffad 45%,#fdfdff00 82%);pointer-events:none}
 .journey-about-copy h2{font-size:clamp(36px,4vw,54px);line-height:1.4;letter-spacing:-.04em;margin:19px 0 4px;font-weight:800;color:#234340}
 .journey-about-copy h2 span,.journey-about-copy h2 em{display:block;font-style:normal}
 .journey-about-copy h2 em{color:var(--teal-dark)}
 .about-wall-rule span{animation:none}
-.journey-about-copy p{font-size:18px;line-height:2;color:#365753;max-width:510px;margin:0 0 25px}
+.journey-about-copy p{font-size:18px;line-height:2;color:#365753;max-width:100%;margin:0 0 25px}
 .journey-about-button{text-shadow:none}
-@media(max-width:1000px){.journey-hero-copy{right:5%;width:52%;top:18%}.journey-about-copy{left:5%;width:43%;top:19%}.journey-figures{width:50%}}
+@media(max-width:1000px){.journey-hero-copy{right:5%;width:52%;top:18%}.journey-about-copy{left:0;width:48%;top:19%}.journey-figures{width:50%}}
 @media(max-width:760px){
   .family-journey{height:280svh}
   .journey-stage{min-height:640px}
   .journey-stage{background:linear-gradient(180deg,#fdfdffdc 0%,#fdfdffb0 42%,#fdfdff12 78%),url('/hero-courtyard.webp') 32% center/cover no-repeat}
-  .journey-hero-copy{right:6%;left:6%;top:4%;width:auto}
+  .journey-hero-copy{right:6%;left:2%;top:4%;width:auto}
   .journey-hero-copy h1{font-size:clamp(35px,9vw,50px);line-height:1.35;margin:9px 0}
   .wall-rule{margin:10px 0 12px;width:92px}
   .journey-hero-copy>p{font-size:14px;line-height:1.75;max-width:550px}
   .journey-hero-copy .hero-actions{margin-top:17px}
   .journey-scroll-cue{margin-top:15px;font-size:11px}
   .journey-figures{left:4%;bottom:-12%;width:92%;height:62%}
-  .journey-about-copy{right:7%;left:7%;top:5%;width:auto;padding:20px 0;background:none}
+  .journey-about-copy{right:7%;left:2%;top:5%;width:auto;padding:20px 0;background:none}
   .journey-about-copy:before{inset:-15px -20px;background:radial-gradient(ellipse at 50% 40%,#fdfdffea 0%,#fdfdffb5 58%,#fdfdff00 90%)}
   .journey-about-copy h2{font-size:clamp(29px,7.7vw,39px);line-height:1.4;margin:8px 0}
   .journey-about-copy .wall-rule{margin:10px 0 12px;width:92px}
