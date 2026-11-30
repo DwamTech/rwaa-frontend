@@ -94,13 +94,14 @@ export default function FamilyJourney() {
           style={{ opacity: 1 - heroExit, transform: `translate3d(0, ${-36 * heroExit}px, 0)`, pointerEvents: heroExit > 0.6 ? "none" : "auto" }}
         >
           <div className="eyebrow"><span className="eyebrow-line" /> أهلًا بكم في رواء</div>
-          <h1>حين تنمو الأسرة،<br /><em>يزدهر المجتمع.</em></h1>
-          <p>نؤمن أن الأسرة الواعية والمتماسكة هي بداية الأثر الجميل. في جمعية رواء للتنمية الأسرية، نضع الإنسان والأسرة في قلب اهتمامنا.</p>
+          <h1><span className="wall-line">حين تنمو الأسرة،</span><em className="wall-line">يزدهر المجتمع.</em></h1>
+          <div className="wall-rule" aria-hidden="true"><span /></div>
+          <p className="wall-description">نؤمن أن الأسرة الواعية والمتماسكة هي بداية الأثر الجميل. في جمعية رواء للتنمية الأسرية، نضع الإنسان والأسرة في قلب اهتمامنا.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#about">اكتشف الجمعية</a>
             <a className="button button-outline" href="#documents">تصفّح وثائقنا</a>
           </div>
-          <div className="journey-scroll-cue"><span className="scroll-track"><span /></span><span>اكتشف الحكاية بالتمرير</span></div>
+          {/* <div className="journey-scroll-cue"><span className="scroll-track"><span /></span><span>اكتشف الحكاية بالتمرير</span></div> */}
         </div>
 
         <div
