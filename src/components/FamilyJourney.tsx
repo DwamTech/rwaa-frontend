@@ -85,6 +85,7 @@ export default function FamilyJourney() {
     <div className="family-journey" ref={journeyRef} id="home">
       <span className="journey-anchor" id="about" aria-hidden="true" />
       <div className="journey-stage">
+        <div className="journey-second-scene" aria-hidden="true" style={{ opacity: ease(0.28, 0.76, progress) }} />
         <div className="journey-grid" aria-hidden="true" />
         <div className="journey-glow" aria-hidden="true" style={{ transform: `translate3d(${travel * 30}vw, ${travel * 6}vh, 0)` }} />
 
