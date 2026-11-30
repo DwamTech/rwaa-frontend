@@ -1,4 +1,5 @@
 import FamilyJourney from "@/components/FamilyJourney";
+import FloatingHeader from "@/components/FloatingHeader";
 
 const docs = [
   { title: "الدليل التعريفي", description: "تعرفوا على الجمعية وتوجهاتها", href: "/documents/intro.pdf", type: "عن الجمعية" },
@@ -25,17 +26,7 @@ function BookIcon() {
 export default function Home() {
   return (
     <main>
-      <div className="topline"><span>جمعية رواء للتنمية الأسرية</span><span className="topline-detail">معًا لأسرة تنمو وتزدهر</span></div>
-      <header className="site-header">
-        <a href="#home" className="brand" aria-label="العودة إلى الرئيسية">
-          <img src="/logo-transparent.png" alt="شعار جمعية رواء للتنمية الأسرية" />
-          <span>جمعية رواء <small>للتنمية الأسرية</small></span>
-        </a>
-        <nav aria-label="التنقل الرئيسي">
-          <a href="#about">عن الجمعية</a><a href="#focus">مجالات الاهتمام</a><a href="#documents">الوثائق</a><a href="#connect">تواصل معنا</a>
-        </nav>
-        <a className="header-cta" href="#documents">تعرّف على رواء <ArrowIcon /></a>
-      </header>
+      <FloatingHeader />
 
       <FamilyJourney />
 
