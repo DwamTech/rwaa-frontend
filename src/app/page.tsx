@@ -1,12 +1,6 @@
 import FamilyJourney from "@/components/FamilyJourney";
 import FloatingHeader from "@/components/FloatingHeader";
 
-const docs = [
-  { title: "الدليل التعريفي", description: "تعرفوا على الجمعية وتوجهاتها", href: "/documents/intro.pdf", type: "عن الجمعية" },
-  { title: "التقرير السنوي 2025", description: "اطّلعوا على التقرير السنوي للجمعية", href: "/documents/annual-2025.pdf", type: "التقارير" },
-  { title: "درجة الحوكمة 2025", description: "الدرجة المعتمدة لحوكمة الجمعية", href: "/documents/governance-2025.pdf", type: "الحوكمة" },
-];
-
 function ArrowIcon() {
   return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
@@ -57,8 +51,6 @@ export default function Home() {
       </section>
 
       <section className="quote-section"><div className="section-shell quote-layout"><span className="quote-symbol">“</span><p>نؤمن أن كل أسرة تستحق فرصة للنمو، وكل خطوة نحو وعي أكبر تصنع فارقًا.</p></div></section>
-
-      <section className="documents-section" id="documents"><div className="section-shell"><div className="section-heading"><div><span className="section-kicker">الشفافية والمعرفة</span><h2>وثائق <span>الجمعية</span></h2></div><p>يمكنكم الاطلاع على الوثائق المتاحة للتعرّف على الجمعية ومتابعة أعمالها.</p></div><div className="docs-grid">{docs.map((doc) => <a className="doc-card" href={doc.href} target="_blank" rel="noopener noreferrer" key={doc.href}><span className="doc-type">{doc.type}</span><div className="doc-icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 3h10l5 5v20H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.6"/><path d="M19 3v6h5M11 17h9M11 21h9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg></div><h3>{doc.title}</h3><p>{doc.description}</p><span className="doc-link">عرض الملف <ArrowIcon /></span></a>)}</div></div></section>
 
       <section className="contact-section" id="connect"><div className="section-shell contact-panel"><div className="contact-decoration" aria-hidden="true">رواء</div><div className="contact-content"><span className="section-kicker">لنبدأ من هنا</span><h2>معًا نحو أسرة <span>أكثر ازدهارًا</span></h2><p>تعرفوا أكثر على جمعية رواء ورحلتها في التنمية الأسرية من خلال دليلها التعريفي.</p><a className="button button-light" href="/documents/intro.pdf" target="_blank" rel="noopener noreferrer">استكشف الدليل التعريفي <ArrowIcon /></a></div></div></section>
       <footer><div className="section-shell footer-inner"><div className="footer-brand"><img src="/logo-transparent.png" alt="شعار جمعية رواء" /><div><strong>جمعية رواء</strong><span>للتنمية الأسرية</span></div></div><p>نمو الأسرة، ازدهار المجتمع.</p><span>© {new Date().getFullYear()} جمعية رواء للتنمية الأسرية</span></div></footer>

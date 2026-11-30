@@ -110,7 +110,7 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
 .floating-mobile-nav a{padding:10px 14px;border-radius:10px;color:#385b53;font-size:14px;font-weight:800}
 .floating-mobile-nav a:hover,.floating-mobile-nav a:focus-visible,.floating-mobile-nav a.is-active{background:#e8f7f3;color:var(--teal-dark)}
 .floating-mobile-nav .mobile-contact-link{margin-top:5px;background:#fff5e4;color:#73552b}
-#focus,#documents,#connect{scroll-margin-top:110px}
+#focus,#connect{scroll-margin-top:110px}
 @keyframes nav-open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:1050px){.floating-header{width:calc(100% - 32px)}.floating-brand{min-width:195px}.floating-desktop-nav a{padding:8px 10px;font-size:12px}.floating-header-cta{padding:9px 12px}}
 @media(max-width:860px){.floating-header{top:12px;width:calc(100% - 26px);border-radius:18px}.floating-header.is-scrolled{top:8px}.floating-header-inner{min-height:65px;padding:7px 9px 7px 10px}.floating-brand{min-width:0;padding:5px 9px 5px 12px;border-radius:13px}.floating-logo-frame{width:47px;height:47px;border-radius:11px}.floating-logo-frame img{width:43px;height:45px}.floating-brand-name strong{font-size:15px}.floating-brand-name small{font-size:11px}.floating-desktop-nav,.floating-header-cta{display:none}.floating-menu-toggle{display:block}}
@@ -119,6 +119,8 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
 @media(prefers-reduced-motion:reduce){.floating-header,.floating-desktop-nav a,.floating-header-cta,.floating-menu-toggle span{transition:none}.floating-mobile-nav{animation:none}}
 
 /* Family focus: an editorial feature with a single shared visual. */
+.contact-section{padding-top:105px}
+@media(max-width:760px){.contact-section{padding-top:72px}}
 .focus-section{position:relative;isolation:isolate;overflow:hidden;padding:110px 0 120px;background:linear-gradient(135deg,#e8f7f3 0%,#f5faf7 45%,#fff3e4 100%)}
 .focus-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .focus-backdrop:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#0d8f8627 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(110deg,transparent 28%,#000 100%);opacity:.42}

@@ -6,7 +6,6 @@ const links = [
   { href: "#home", label: "الرئيسية" },
   { href: "#about", label: "عن رواء" },
   { href: "#focus", label: "مجالاتنا" },
-  { href: "#documents", label: "الوثائق" },
 ];
 
 export default function FloatingHeader() {
@@ -18,7 +17,7 @@ export default function FloatingHeader() {
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
       let current = "home";
-      for (const id of ["about", "focus", "documents", "connect"]) {
+      for (const id of ["about", "focus", "connect"]) {
         const element = document.getElementById(id);
         if (element && element.getBoundingClientRect().top <= window.innerHeight * 0.42) current = id;
       }
