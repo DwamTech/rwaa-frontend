@@ -38,11 +38,9 @@ export default function FamilyJourney() {
 
   const heroExit = ease(0.13, 0.43, progress);
   const aboutEnter = ease(0.57, 0.86, progress);
-  const stairsEnter = ease(0.26, 0.67, progress);
   const travel = ease(0.31, 0.83, progress);
-  const liftOpacity = 1 - ease(0.2, 0.4, progress);
-  const stepsOpacity = ease(0.28, 0.45, progress) * (1 - ease(0.62, 0.8, progress));
-  const explainOpacity = ease(0.66, 0.84, progress);
+  const liftOpacity = 1 - ease(0.3, 0.62, progress);
+  const explainOpacity = ease(0.38, 0.72, progress);
 
   return (
     <div className="family-journey" ref={journeyRef} id="home">
@@ -66,17 +64,12 @@ export default function FamilyJourney() {
           <div className="journey-scroll-cue"><span className="scroll-track"><span /></span><span>اكتشف الحكاية بالتمرير</span></div>
         </div>
 
-        <div className="journey-stairs" aria-hidden="true" style={{ opacity: stairsEnter, transform: `translate3d(0, ${(1 - stairsEnter) * 100}px, 0)` }}>
-          <img src="/family-stairs.webp" alt="" />
-        </div>
-
         <div
           className="journey-figures"
           style={{ transform: `translate3d(${mobile ? 0 : travel * 36}vw, ${travel * (mobile ? 24 : 55)}px, 0)` }}
           aria-label="أب وابنه ينتقلان معًا من بداية الرحلة إلى التعرف على الجمعية"
         >
           <img className="journey-pose pose-lift" src="/family-lift.webp" alt="أب يرفع ابنه بسعادة" style={{ opacity: liftOpacity }} />
-          <img className="journey-pose pose-steps" src="/family-steps.webp" alt="أب يمسك يد ابنه ويشير إلى الدرج" style={{ opacity: stepsOpacity }} />
           <img className="journey-pose pose-explain" src="/family-explain.webp" alt="أب يشرح لابنه عن الجمعية" style={{ opacity: explainOpacity }} />
         </div>
 

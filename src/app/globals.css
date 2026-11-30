@@ -33,8 +33,6 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
 .scroll-track{width:24px;height:36px;border:1.5px solid #80b6ae;border-radius:14px;display:flex;justify-content:center;padding-top:7px}
 .scroll-track span{width:3px;height:8px;border-radius:4px;background:var(--teal);animation:scroll-nudge 1.7s ease-in-out infinite}
 @keyframes scroll-nudge{0%,100%{transform:translateY(0);opacity:.7}60%{transform:translateY(10px);opacity:1}}
-.journey-stairs{position:absolute;z-index:2;width:80%;left:10%;bottom:-18%;pointer-events:none;will-change:opacity,transform}
-.journey-stairs img{width:100%;height:auto;filter:drop-shadow(0 28px 28px #8a7a5a21)}
 .journey-figures{position:absolute;z-index:3;left:2%;bottom:-3%;width:47%;height:94%;pointer-events:none;will-change:transform}
 .journey-pose{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 15px #3f564c17);will-change:opacity,transform}
 .pose-lift{animation:family-lift-arrive 1.45s cubic-bezier(.18,.75,.22,1) both}
@@ -48,7 +46,7 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
 .journey-about-link:hover{color:var(--orange);border-color:var(--orange)}
 .journey-progress{position:absolute;z-index:6;right:22px;top:50%;transform:translateY(-50%);width:3px;height:95px;border-radius:3px;background:#c6ded9}
 .journey-progress span{display:block;width:100%;background:var(--teal);border-radius:3px;transition:height .1s linear}
-@media(max-width:1000px){.journey-hero-copy{right:5%;width:52%;top:18%}.journey-about-copy{left:5%;width:43%;top:19%}.journey-figures{width:50%}.journey-stairs{width:92%;left:4%;bottom:-14%}}
+@media(max-width:1000px){.journey-hero-copy{right:5%;width:52%;top:18%}.journey-about-copy{left:5%;width:43%;top:19%}.journey-figures{width:50%}}
 @media(max-width:760px){
   .family-journey{height:280svh}
   .journey-stage{min-height:640px}
@@ -59,7 +57,6 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
   .journey-hero-copy .hero-actions{margin-top:17px}
   .journey-scroll-cue{margin-top:15px;font-size:11px}
   .journey-figures{left:4%;bottom:-12%;width:92%;height:62%}
-  .journey-stairs{width:125%;left:-12%;bottom:-8%}
   .journey-about-copy{right:7%;left:7%;top:5%;width:auto;padding:20px 0;background:linear-gradient(90deg,#f8fcfaed,#f8fcfaed);border-radius:12px}
   .journey-about-copy h2{font-size:clamp(29px,7.7vw,39px);line-height:1.4;margin:8px 0}
   .journey-about-copy p{font-size:14px;line-height:1.8;margin-bottom:10px}
@@ -67,5 +64,5 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
   .journey-progress{right:8px;height:66px}
 }
 @media(max-width:430px){.journey-stage{min-height:590px}.journey-hero-copy h1{font-size:34px}.journey-hero-copy>p{font-size:13px;line-height:1.65}.journey-scroll-cue{margin-top:10px}.journey-figures{height:59%;bottom:-13%}.journey-about-copy h2{font-size:28px}.journey-about-copy p{font-size:13px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-track span,.pose-lift{animation:none}.journey-pose,.journey-figures,.journey-hero-copy,.journey-about-copy,.journey-stairs{will-change:auto}.journey-progress span{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-track span,.pose-lift{animation:none}.journey-pose,.journey-figures,.journey-hero-copy,.journey-about-copy{will-change:auto}.journey-progress span{transition:none}}
 
