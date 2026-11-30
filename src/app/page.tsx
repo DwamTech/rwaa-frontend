@@ -1,6 +1,15 @@
 import FamilyJourney from "@/components/FamilyJourney";
 import FloatingHeader from "@/components/FloatingHeader";
 
+const socialLinks = [
+  { label: "سناب شات", href: "https://www.snapchat.com/add/rwaa1444", icon: "snapchat" },
+  { label: "تيك توك", href: "https://www.tiktok.com/@rwaa1444", icon: "tiktok" },
+  { label: "إنستغرام", href: "https://www.instagram.com/rwaa1444", icon: "instagram" },
+  { label: "إكس", href: "https://x.com/rwaa2023", icon: "x" },
+  { label: "يوتيوب", href: "https://www.youtube.com/@rwaa2023?sub_confirmation=1", icon: "youtube" },
+  { label: "واتساب", href: "https://wa.me/966554336647", icon: "whatsapp" },
+];
+
 function LeafIcon() {
   return <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M47 14C25 14 13 24 13 41c0 7 5 12 12 12 17 0 27-14 22-39Z" stroke="currentColor" strokeWidth="2"/><path d="M14 50c7-13 17-21 31-27" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>;
 }
@@ -71,6 +80,13 @@ export default function Home() {
             <a href="#about">عن رواء</a>
             <a href="#focus">مجالاتنا</a>
           </nav>
+          <div className="footer-social">
+            <span className="footer-social-title">تواصلوا معنا</span>
+            <div className="footer-social-links">
+              {socialLinks.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}><img src={`/social/${link.icon}.svg`} alt="" /></a>)}
+              <a className="footer-channel-link" href="https://whatsapp.com/channel/0029Vb6xE892ZjCnusjMvi0S" target="_blank" rel="noopener noreferrer" aria-label="قناة رواء على واتساب"><img src="/social/whatsapp.svg" alt="" /><span>القناة</span></a>
+            </div>
+          </div>
         </div>
         <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} جمعية رواء للتنمية الأسرية</span><span>الأسرة في قلب كل خطوة</span></div>
       </footer>
