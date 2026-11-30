@@ -101,7 +101,7 @@ export default function FamilyJourney() {
             <a className="button button-primary" href="#about">اكتشف الجمعية</a>
             <a className="button button-outline" href="#documents">تصفّح وثائقنا</a>
           </div>
-          {/* <div className="journey-scroll-cue"><span className="scroll-track"><span /></span><span>اكتشف الحكاية بالتمرير</span></div> */}
+          
         </div>
 
         <div
@@ -110,7 +110,7 @@ export default function FamilyJourney() {
           aria-label="أب وابنه ينتقلان معًا من بداية الرحلة إلى التعرف على الجمعية"
         >
           <img className="journey-pose pose-lift" src="/family-lift.webp" alt="أب يرفع ابنه بسعادة" style={{ opacity: liftOpacity }} />
-          <img className="journey-pose pose-explain" src="/family-explain.webp" alt="أب يشرح لابنه عن الجمعية" style={{ opacity: explainOpacity }} />
+          <img className="journey-pose pose-explain" src="/family-explain.webp" alt="أب يشرح لابنه عن الجمعية بإشارة هادئة" style={{ opacity: explainOpacity }} />
         </div>
 
         <div
@@ -123,7 +123,6 @@ export default function FamilyJourney() {
           <a className="journey-about-link" href="/documents/intro.pdf" target="_blank" rel="noopener noreferrer">اطّلع على الدليل التعريفي <span aria-hidden="true">←</span></a>
         </div>
 
-        <div className="journey-progress" aria-hidden="true"><span style={{ height: `${Math.max(8, progress * 100)}%` }} /></div>
       </div>
     </div>
   );

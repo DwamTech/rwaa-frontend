@@ -52,8 +52,6 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
 .journey-about-copy p{font-size:17px;line-height:2.1;color:#536965;margin:0 0 20px}
 .journey-about-link{font-size:14px;font-weight:800;color:var(--teal-dark);display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid #8dc8c0;padding-bottom:5px}
 .journey-about-link:hover{color:var(--orange);border-color:var(--orange)}
-.journey-progress{position:absolute;z-index:6;right:22px;top:50%;transform:translateY(-50%);width:3px;height:95px;border-radius:3px;background:#c6ded9}
-.journey-progress span{display:block;width:100%;background:var(--teal);border-radius:3px;transition:height .1s linear}
 @media(max-width:1000px){.journey-hero-copy{right:5%;width:52%;top:18%}.journey-about-copy{left:5%;width:43%;top:19%}.journey-figures{width:50%}}
 @media(max-width:760px){
   .family-journey{height:280svh}
@@ -70,8 +68,7 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
   .journey-about-copy h2{font-size:clamp(29px,7.7vw,39px);line-height:1.4;margin:8px 0}
   .journey-about-copy p{font-size:14px;line-height:1.8;margin-bottom:10px}
   .journey-about-link{font-size:12px}
-  .journey-progress{right:8px;height:66px}
 }
 @media(max-width:430px){.journey-stage{min-height:590px}.journey-hero-copy h1{font-size:34px}.journey-hero-copy>p{font-size:13px;line-height:1.65}.journey-scroll-cue{margin-top:10px}.journey-figures{height:59%;bottom:-13%}.journey-about-copy h2{font-size:28px}.journey-about-copy p{font-size:13px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-track span,.pose-lift,.wall-line,.wall-rule span,.journey-hero-copy>p,.journey-hero-copy .hero-actions,.journey-scroll-cue{animation:none}.wall-line{clip-path:none}.wall-rule span{transform:none}.journey-pose,.journey-figures,.journey-hero-copy,.journey-about-copy{will-change:auto}.journey-progress span{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-track span,.pose-lift,.wall-line,.wall-rule span,.journey-hero-copy>p,.journey-hero-copy .hero-actions,.journey-scroll-cue{animation:none}.wall-line{clip-path:none}.wall-rule span{transform:none}.journey-pose,.journey-figures,.journey-hero-copy,.journey-about-copy{will-change:auto}}
 
