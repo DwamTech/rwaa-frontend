@@ -46,7 +46,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="quote-section"><div className="section-shell quote-layout"><span className="quote-symbol">“</span><p>نؤمن أن كل أسرة تستحق فرصة للنمو، وكل خطوة نحو وعي أكبر تصنع فارقًا.</p></div></section>
+      <section className="quote-section" aria-label="ما نؤمن به">
+        <div className="section-shell quote-panel">
+          <div className="quote-content">
+            <span className="quote-kicker">إيماننا بالأسرة</span>
+            <blockquote><p>نؤمن أن <strong>كل أسرة تستحق فرصة للنمو،</strong> وكل خطوة نحو وعي أكبر تصنع فارقًا.</p></blockquote>
+            <span className="quote-credit">جمعية رواء للتنمية الأسرية</span>
+          </div>
+          <div className="quote-ornament" aria-hidden="true"><span /><span /><span /></div>
+        </div>
+      </section>
 
       <footer><div className="section-shell footer-inner"><div className="footer-brand"><img src="/logo-transparent.png" alt="شعار جمعية رواء" /><div><strong>جمعية رواء</strong><span>للتنمية الأسرية</span></div></div><p>نمو الأسرة، ازدهار المجتمع.</p><span>© {new Date().getFullYear()} جمعية رواء للتنمية الأسرية</span></div></footer>
     </main>
