@@ -31,8 +31,13 @@ export default function Home() {
       <FamilyJourney />
 
       <section className="focus-section" id="focus">
+        <div className="focus-backdrop" aria-hidden="true">
+          <span className="focus-glow focus-glow-teal" />
+          <span className="focus-glow focus-glow-warm" />
+          <span className="focus-orbit" />
+        </div>
         <div className="section-shell">
-          <div className="section-heading"><div><span className="section-kicker">ما الذي يحركنا؟</span><h2>الأسرة في قلب <span>كل خطوة</span></h2></div><p>ننظر إلى التنمية الأسرية كرحلة مستمرة؛ تبدأ بالمعرفة، وتنمو بالدعم، وتثمر في حياة أكثر استقرارًا.</p></div>
+          <div className="section-heading"><div><span className="section-kicker">ما الذي يحركنا؟</span><h2>الأسرة في قلب <span>كل خطوة</span></h2></div></div>
           <div className="focus-story">
             <div className="focus-principles">
               <span className="focus-overline">من الفكرة إلى الأثر</span>
