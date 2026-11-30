@@ -2,7 +2,14 @@
 
 :root{--paper:#FDFDFF;--teal:#11A89F;--teal-dark:#087d76;--sand:#C3B69B;--orange:#F79B20;--ink:#243a3a;--muted:#647370;--line:#e5ebe8;--wash:#f5faf8}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+html::-webkit-scrollbar{width:11px}
+html::-webkit-scrollbar-track{background:#edf5f2;box-shadow:inset 1px 0 0 #dceae5}
+html::-webkit-scrollbar-thumb{min-height:70px;border:3px solid #edf5f2;border-radius:999px;background:linear-gradient(180deg,#11a89f,#087d76)}
+html::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#0d9990,#066d67)}
+html::-webkit-scrollbar-thumb:active{background:#066d67}
+html::-webkit-scrollbar-corner{background:#edf5f2}
+@supports (-moz-appearance:none){html{scrollbar-width:thin;scrollbar-color:#087d76 #edf5f2}}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cairo',Arial,sans-serif;font-size:16px;line-height:1.8}
 button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;display:block}svg{width:20px;height:20px}::selection{background:#b5e9e5;color:#123d3a}
 .section-shell{width:min(1160px,calc(100% - 64px));margin:auto}.topline{height:34px;background:var(--teal);color:white;padding:0 max(32px,calc((100vw - 1160px)/2));display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.02em}.topline-detail{opacity:.8}.site-header{height:90px;width:min(1160px,calc(100% - 64px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;min-width:220px}.brand img{width:60px;height:68px;object-fit:contain}.brand span{font-size:18px;line-height:1.35;font-weight:800;color:var(--teal-dark)}.brand small{display:block;font-size:13px;font-weight:600;color:var(--muted)}.site-header nav{display:flex;align-items:center;gap:32px}.site-header nav a{font-size:14px;font-weight:700;color:#475b58;transition:color .2s}.site-header nav a:hover{color:var(--teal)}.header-cta{display:flex;align-items:center;gap:10px;background:#e7f7f5;color:var(--teal-dark);padding:10px 17px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}.header-cta svg,.button svg,.text-link svg,.doc-link svg{width:17px;transform:scaleX(-1)}
