@@ -17,7 +17,7 @@ export default function FloatingHeader() {
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
       let current = "home";
-      for (const id of ["about", "focus", "connect"]) {
+      for (const id of ["about", "focus"]) {
         const element = document.getElementById(id);
         if (element && element.getBoundingClientRect().top <= window.innerHeight * 0.42) current = id;
       }
@@ -54,8 +54,6 @@ export default function FloatingHeader() {
           {links.map((link) => <a key={link.href} href={link.href} className={activeSection === link.href.slice(1) ? "is-active" : undefined} aria-current={activeSection === link.href.slice(1) ? "location" : undefined}>{link.label}</a>)}
         </nav>
 
-        <a className="floating-header-cta" href="#connect"><span className="floating-cta-dot" aria-hidden="true" /> تواصل معنا</a>
-
         <button className="floating-menu-toggle" type="button" aria-label={menuOpen ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={menuOpen} aria-controls="floating-mobile-nav" onClick={() => setMenuOpen(!menuOpen)}>
           <span /><span /><span />
         </button>
@@ -63,7 +61,6 @@ export default function FloatingHeader() {
 
       {menuOpen && <nav className="floating-mobile-nav" id="floating-mobile-nav" aria-label="التنقل على الهاتف">
         {links.map((link) => <a key={link.href} href={link.href} onClick={closeMenu} className={activeSection === link.href.slice(1) ? "is-active" : undefined}>{link.label}</a>)}
-        <a href="#connect" onClick={closeMenu} className="mobile-contact-link">تواصل معنا</a>
       </nav>}
     </header>
   );

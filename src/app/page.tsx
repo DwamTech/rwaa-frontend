@@ -1,10 +1,6 @@
 import FamilyJourney from "@/components/FamilyJourney";
 import FloatingHeader from "@/components/FloatingHeader";
 
-function ArrowIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-}
-
 function LeafIcon() {
   return <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M47 14C25 14 13 24 13 41c0 7 5 12 12 12 17 0 27-14 22-39Z" stroke="currentColor" strokeWidth="2"/><path d="M14 50c7-13 17-21 31-27" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>;
 }
@@ -52,7 +48,6 @@ export default function Home() {
 
       <section className="quote-section"><div className="section-shell quote-layout"><span className="quote-symbol">“</span><p>نؤمن أن كل أسرة تستحق فرصة للنمو، وكل خطوة نحو وعي أكبر تصنع فارقًا.</p></div></section>
 
-      <section className="contact-section" id="connect"><div className="section-shell contact-panel"><div className="contact-decoration" aria-hidden="true">رواء</div><div className="contact-content"><span className="section-kicker">لنبدأ من هنا</span><h2>معًا نحو أسرة <span>أكثر ازدهارًا</span></h2><p>تعرفوا أكثر على جمعية رواء ورحلتها في التنمية الأسرية من خلال دليلها التعريفي.</p><a className="button button-light" href="/documents/intro.pdf" target="_blank" rel="noopener noreferrer">استكشف الدليل التعريفي <ArrowIcon /></a></div></div></section>
       <footer><div className="section-shell footer-inner"><div className="footer-brand"><img src="/logo-transparent.png" alt="شعار جمعية رواء" /><div><strong>جمعية رواء</strong><span>للتنمية الأسرية</span></div></div><p>نمو الأسرة، ازدهار المجتمع.</p><span>© {new Date().getFullYear()} جمعية رواء للتنمية الأسرية</span></div></footer>
     </main>
   );
