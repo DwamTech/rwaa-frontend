@@ -1,3 +1,5 @@
+import FamilyJourney from "@/components/FamilyJourney";
+
 const docs = [
   { title: "الدليل التعريفي", description: "تعرفوا على الجمعية وتوجهاتها", href: "/documents/intro.pdf", type: "عن الجمعية" },
   { title: "التقرير السنوي 2025", description: "اطّلعوا على التقرير السنوي للجمعية", href: "/documents/annual-2025.pdf", type: "التقارير" },
@@ -16,8 +18,8 @@ function FamilyIcon() {
   return <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="22" cy="19" r="6" stroke="currentColor" strokeWidth="2"/><circle cx="43" cy="19" r="6" stroke="currentColor" strokeWidth="2"/><circle cx="32" cy="38" r="5" stroke="currentColor" strokeWidth="2"/><path d="M10 43v-8c0-5 4-9 9-9h6c4 0 7 2 8 6m21 11v-8c0-5-4-9-9-9h-5c-4 0-7 2-9 6M23 51v-3c0-5 4-9 9-9s9 4 9 9v3" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>;
 }
 
-function SparkIcon() {
-  return <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="m32 7 5 18 18 5-18 5-5 18-5-18-18-5 18-5 5-18Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/><path d="m49 7 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" fill="currentColor"/></svg>;
+function BookIcon() {
+  return <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 50c-7-5-15-6-23-5V15c9-1 17 1 23 6 6-5 14-7 23-6v30c-8-1-16 0-23 5Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/><path d="M32 21v29M15 24c4 0 8 1 11 3M49 24c-4 0-8 1-11 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>;
 }
 
 export default function Home() {
@@ -35,35 +37,14 @@ export default function Home() {
         <a className="header-cta" href="#documents">تعرّف على رواء <ArrowIcon /></a>
       </header>
 
-      <section className="hero" id="home">
-        <div className="hero-pattern" aria-hidden="true" />
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-line" /> أهلًا بكم في رواء</div>
-          <h1>حين تنمو الأسرة،<br /><em>يزدهر المجتمع.</em></h1>
-          <p>نؤمن أن الأسرة الواعية والمتماسكة هي بداية الأثر الجميل. في جمعية رواء للتنمية الأسرية، نضع الإنسان والأسرة في قلب اهتمامنا.</p>
-          <div className="hero-actions"><a className="button button-primary" href="#about">اكتشف الجمعية <ArrowIcon /></a><a className="button button-outline" href="#documents">تصفّح وثائقنا</a></div>
-          <div className="hero-note"><span>مساحة للنمو، والوعي، والارتقاء بالأسرة</span></div>
-        </div>
-        <div className="hero-art" aria-label="شعار جمعية رواء للتنمية الأسرية">
-          <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-circle"><img src="/logo-transparent.png" alt="" /></div>
-          <span className="float-tag tag-one">تنمية <b>تبدأ من الأسرة</b></span><span className="float-tag tag-two">رواء <b>للإنسان والأسرة</b></span>
-          <span className="dot dot-orange" /><span className="dot dot-teal" />
-        </div>
-      </section>
-
-      <section className="intro-band" id="about">
-        <div className="section-shell intro-layout">
-          <div><span className="section-kicker">من نحن</span><h2>رواء... اسم يحمل معنى <span>النماء والعطاء</span></h2></div>
-          <div className="intro-text"><p>جمعية رواء للتنمية الأسرية جمعية تُعنى بالأسرة، وتعمل على تعزيز الوعي والتمكين والتماسك الأسري. نؤمن أن كل خطوة تُعين الأسرة على النمو تصنع أثرًا يمتد إلى المجتمع كله.</p><a className="text-link" href="/documents/intro.pdf" target="_blank" rel="noopener noreferrer">اطّلع على الدليل التعريفي <ArrowIcon /></a></div>
-        </div>
-      </section>
+      <FamilyJourney />
 
       <section className="focus-section" id="focus">
         <div className="section-shell">
           <div className="section-heading"><div><span className="section-kicker">ما الذي يحركنا؟</span><h2>الأسرة في قلب <span>كل خطوة</span></h2></div><p>ننظر إلى التنمية الأسرية كرحلة مستمرة؛ تبدأ بالمعرفة، وتنمو بالدعم، وتثمر في حياة أكثر استقرارًا.</p></div>
           <div className="focus-grid">
             <article className="focus-card"><div className="focus-icon teal"><FamilyIcon /></div><h3>أسرة متماسكة</h3><p>تعزيز الروابط الأسرية وبناء بيئة يسودها التفاهم والاحترام.</p><span className="card-line" /></article>
-            <article className="focus-card"><div className="focus-icon orange"><SparkIcon /></div><h3>وعي ينمو</h3><p>إتاحة المعرفة التي تساعد أفراد الأسرة على اتخاذ خطوات أكثر وعيًا.</p><span className="card-line" /></article>
+            <article className="focus-card"><div className="focus-icon orange"><BookIcon /></div><h3>وعي ينمو</h3><p>إتاحة المعرفة التي تساعد أفراد الأسرة على اتخاذ خطوات أكثر وعيًا.</p><span className="card-line" /></article>
             <article className="focus-card"><div className="focus-icon sand"><LeafIcon /></div><h3>أثر مستدام</h3><p>الاهتمام بما يدعم نمو الأسرة ويُسهم في ازدهار المجتمع.</p><span className="card-line" /></article>
           </div>
         </div>
