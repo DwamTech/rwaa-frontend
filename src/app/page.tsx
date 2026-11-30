@@ -64,19 +64,13 @@ export default function Home() {
               <span className="footer-logo"><img src="/logo-transparent.png" alt="" /></span>
               <span className="footer-brand-name"><strong>جمعية رواء</strong><small>للتنمية الأسرية</small></span>
             </a>
-            <p>نضع الأسرة في قلب رؤيتنا، ونؤمن بأن المعرفة والدعم يفتحان لها آفاقًا أوسع للنمو.</p>
+            <p>نمو الأسرة، ازدهار المجتمع.</p>
           </div>
           <nav className="footer-links" aria-label="روابط الفوتر">
-            <span className="footer-label">استكشف الموقع</span>
             <a href="#home">الرئيسية</a>
             <a href="#about">عن رواء</a>
             <a href="#focus">مجالاتنا</a>
           </nav>
-          <div className="footer-feature">
-            <span className="footer-label">رسالتنا</span>
-            <p>نمو الأسرة،<br /><strong>ازدهار المجتمع.</strong></p>
-            <a href="#home">العودة إلى بداية الصفحة</a>
-          </div>
         </div>
         <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} جمعية رواء للتنمية الأسرية</span><span>الأسرة في قلب كل خطوة</span></div>
       </footer>
