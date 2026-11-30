@@ -33,10 +33,14 @@ export default function Home() {
       <section className="focus-section" id="focus">
         <div className="section-shell">
           <div className="section-heading"><div><span className="section-kicker">ما الذي يحركنا؟</span><h2>الأسرة في قلب <span>كل خطوة</span></h2></div><p>ننظر إلى التنمية الأسرية كرحلة مستمرة؛ تبدأ بالمعرفة، وتنمو بالدعم، وتثمر في حياة أكثر استقرارًا.</p></div>
-          <div className="focus-grid">
-            <article className="focus-card"><div className="focus-icon teal"><FamilyIcon /></div><h3>أسرة متماسكة</h3><p>تعزيز الروابط الأسرية وبناء بيئة يسودها التفاهم والاحترام.</p><span className="card-line" /></article>
-            <article className="focus-card"><div className="focus-icon orange"><BookIcon /></div><h3>وعي ينمو</h3><p>إتاحة المعرفة التي تساعد أفراد الأسرة على اتخاذ خطوات أكثر وعيًا.</p><span className="card-line" /></article>
-            <article className="focus-card"><div className="focus-icon sand"><LeafIcon /></div><h3>أثر مستدام</h3><p>الاهتمام بما يدعم نمو الأسرة ويُسهم في ازدهار المجتمع.</p><span className="card-line" /></article>
+          <div className="focus-story">
+            <div className="focus-principles">
+              <span className="focus-overline">من الفكرة إلى الأثر</span>
+              <article className="focus-principle"><div className="focus-principle-icon teal"><FamilyIcon /></div><div><h3>أسرة متماسكة</h3><p>تعزيز الروابط الأسرية وبناء بيئة يسودها التفاهم والاحترام.</p></div></article>
+              <article className="focus-principle"><div className="focus-principle-icon orange"><BookIcon /></div><div><h3>وعي ينمو</h3><p>إتاحة المعرفة التي تساعد أفراد الأسرة على اتخاذ خطوات أكثر وعيًا.</p></div></article>
+              <article className="focus-principle"><div className="focus-principle-icon sand"><LeafIcon /></div><div><h3>أثر مستدام</h3><p>الاهتمام بما يدعم نمو الأسرة ويُسهم في ازدهار المجتمع.</p></div></article>
+            </div>
+            <figure className="focus-visual"><img src="/family-together.webp" alt="أسرة تجتمع حول كتاب في أجواء دافئة" loading="lazy" /><figcaption><span>من الأسرة يبدأ الأثر</span><small>رؤية تنمو مع كل خطوة</small></figcaption></figure>
           </div>
         </div>
       </section>
