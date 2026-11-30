@@ -1,30 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "#home", label: "الرئيسية" },
-  { href: "#about", label: "عن رواء" },
-  { href: "#focus", label: "مجالاتنا" },
+  { href: "/", label: "الرئيسية" },
+  { href: "/about/", label: "عن رواء" },
+  { href: "/governance/", label: "الحوكمة" },
+  { href: "/videos/", label: "مرئيات" },
+  { href: "/books/", label: "كتب" },
+  { href: "/news/", label: "أخبار" },
 ];
 
 export default function FloatingHeader() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
-      let current = "home";
-      for (const id of ["about", "focus"]) {
-        const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top <= window.innerHeight * 0.42) current = id;
-      }
-      setActiveSection(current);
     };
     const onResize = () => {
-      if (window.innerWidth > 860) setMenuOpen(false);
+      if (window.innerWidth > 1000) setMenuOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
@@ -45,13 +43,13 @@ export default function FloatingHeader() {
   return (
     <header className={`floating-header${scrolled ? " is-scrolled" : ""}${menuOpen ? " menu-open" : ""}`}>
       <div className="floating-header-inner">
-        <a className="floating-brand" href="#home" onClick={closeMenu} aria-label="جمعية رواء، العودة للرئيسية">
+        <a className="floating-brand" href="/" onClick={closeMenu} aria-label="جمعية رواء، العودة للرئيسية">
           <span className="floating-logo-frame"><img src="/logo-transparent.png" alt="" /></span>
           <span className="floating-brand-name"><strong>جمعية رواء</strong><small>للتنمية الأسرية</small></span>
         </a>
 
         <nav className="floating-desktop-nav" aria-label="التنقل الرئيسي">
-          {links.map((link) => <a key={link.href} href={link.href} className={activeSection === link.href.slice(1) ? "is-active" : undefined} aria-current={activeSection === link.href.slice(1) ? "location" : undefined}>{link.label}</a>)}
+          {links.map((link) => <a key={link.href} href={link.href} className={pathname.replace(/\/$/, "") === link.href.replace(/\/$/, "") ? "is-active" : undefined} aria-current={pathname.replace(/\/$/, "") === link.href.replace(/\/$/, "") ? "page" : undefined}>{link.label}</a>)}
         </nav>
 
         <a className="floating-header-contact" href="https://linktr.ee/Rwa.a" target="_blank" rel="noopener noreferrer">تواصل معنا</a>
@@ -62,7 +60,7 @@ export default function FloatingHeader() {
       </div>
 
       {menuOpen && <nav className="floating-mobile-nav" id="floating-mobile-nav" aria-label="التنقل على الهاتف">
-        {links.map((link) => <a key={link.href} href={link.href} onClick={closeMenu} className={activeSection === link.href.slice(1) ? "is-active" : undefined}>{link.label}</a>)}
+        {links.map((link) => <a key={link.href} href={link.href} onClick={closeMenu} className={pathname.replace(/\/$/, "") === link.href.replace(/\/$/, "") ? "is-active" : undefined} aria-current={pathname.replace(/\/$/, "") === link.href.replace(/\/$/, "") ? "page" : undefined}>{link.label}</a>)}
         <a href="https://linktr.ee/Rwa.a" target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="mobile-contact-link">تواصل معنا</a>
       </nav>}
     </header>
