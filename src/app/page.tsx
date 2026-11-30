@@ -73,13 +73,8 @@ export default function Home() {
               <span className="footer-logo"><img src="/logo-transparent.png" alt="" /></span>
               <span className="footer-brand-name"><strong>جمعية رواء</strong><small>للتنمية الأسرية</small></span>
             </a>
-            <p>نمو الأسرة، ازدهار المجتمع.</p>
+            {/* <p>نمو الأسرة، ازدهار المجتمع.</p> */}
           </div>
-          <nav className="footer-links" aria-label="روابط الفوتر">
-            <a href="#home">الرئيسية</a>
-            <a href="#about">عن رواء</a>
-            <a href="#focus">مجالاتنا</a>
-          </nav>
           <div className="footer-social">
             <span className="footer-social-title">تواصلوا معنا</span>
             <div className="footer-social-links">
@@ -88,7 +83,12 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} جمعية رواء للتنمية الأسرية</span><span>الأسرة في قلب كل خطوة</span></div>
+        <div className="section-shell footer-bottom">
+          <span>تصميم وتطوير شركة</span>
+          <a href="https://dwam-tech.com/" target="_blank" rel="noopener noreferrer" aria-label="زيارة موقع شركة دوام للتقنية">
+            <img src="/02.webp" alt="شعار دوام" />
+          </a>
+        </div>
       </footer>
     </main>
   );
