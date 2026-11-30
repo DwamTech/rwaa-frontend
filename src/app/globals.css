@@ -130,33 +130,38 @@ footer{background:#f3f7f5;border-top:1px solid #e3ebe8}.footer-inner{min-height:
 @keyframes focus-drift-teal{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-55px,75px,0) rotate(16deg)}}
 @keyframes focus-drift-warm{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(65px,-65px,0) rotate(-14deg)}}
 @keyframes focus-orbit-turn{to{transform:rotate(342deg)}}
-.focus-section .section-shell{position:relative;z-index:1}
-.focus-section .section-heading{margin-bottom:42px}
+.focus-section .section-shell{position:relative;z-index:1;width:min(1320px,calc(100% - 64px))}
+.focus-section .section-heading{max-width:1160px;margin:0 auto 42px}
 .focus-section .section-heading h2{font-size:clamp(34px,3.7vw,50px)}
 .focus-section .section-heading>p{max-width:445px}
-.focus-story{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:540px;border:1px solid #dce9e3;border-radius:30px;background:#fff;box-shadow:0 28px 70px #244c3e13;overflow:hidden}
-.focus-principles{padding:42px clamp(30px,4.2vw,64px) 40px;display:flex;flex-direction:column;justify-content:center}
-.focus-overline{align-self:flex-start;padding:5px 13px;margin-bottom:13px;border-radius:99px;background:#e8f6f1;color:#147e75;font-size:14px;font-weight:800}
-.focus-principle{position:relative;display:grid;grid-template-columns:55px minmax(0,1fr);align-items:start;gap:20px;padding:24px 0;border-bottom:1px solid #e8eeeb;transition:transform .25s ease}
-.focus-principle:last-child{border-bottom:0;padding-bottom:0}
-.focus-principle:hover{transform:translateX(-5px)}
-.focus-principle-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;flex:none}
-.focus-principle-icon svg{width:29px;height:29px}
+.focus-story{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:610px;border:1px solid #ffffffed;border-radius:32px;background:#fff;box-shadow:0 32px 85px #214e3c1c,0 2px 12px #214e3c0a;overflow:hidden}
+.focus-principles{padding:46px clamp(30px,4.2vw,62px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 100% 0%,#eaf8f273 0,transparent 48%),linear-gradient(145deg,#fff 25%,#fbfdfb 100%)}
+.focus-card-intro{max-width:470px;margin-bottom:26px}
+.focus-overline{display:inline-flex;align-items:center;gap:9px;color:#0d857b;font-size:14px;font-weight:800}
+.focus-overline:before{content:"";width:21px;height:3px;border-radius:99px;background:var(--orange)}
+.focus-card-intro h3{margin:13px 0 10px;color:#183f3a;font-size:clamp(25px,2.6vw,32px);font-weight:800;line-height:1.45}
+.focus-card-intro p{margin:0;color:#627770;font-size:16px;line-height:1.9}
+.focus-principle-list{overflow:hidden;border:1px solid #e2ece7;border-radius:20px;background:#fff;box-shadow:0 12px 28px #1f5c4910}
+.focus-principle{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:16px;padding:15px 18px;border-bottom:1px solid #edf1ee;transition:background .25s ease}
+.focus-principle:last-child{border-bottom:0}
+.focus-principle:hover{background:#f2faf7}
+.focus-principle-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;flex:none}
+.focus-principle-icon svg{width:27px;height:27px}
 .focus-principle-icon.teal{background:#e2f5f1;color:#088b82}
 .focus-principle-icon.orange{background:#fff0db;color:#db8014}
 .focus-principle-icon.sand{background:#f4efe5;color:#9b8867}
-.focus-principle h3{margin:-3px 0 2px;font-size:21px;line-height:1.5;color:#1d4641}
-.focus-principle p{margin:0;max-width:360px;color:#637771;font-size:15px;line-height:1.9}
-.focus-visual{position:relative;min-height:540px;margin:0;overflow:hidden;background:#bfcfc2}
+.focus-principle h4{margin:0 0 1px;font-size:18px;line-height:1.5;color:#214a43}
+.focus-principle p{margin:0;color:#667a73;font-size:15px;line-height:1.8}
+.focus-visual{position:relative;min-height:610px;margin:0;overflow:hidden;background:#bfcfc2}
 .focus-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 46%;transition:transform .8s ease}
 .focus-story:hover .focus-visual img{transform:scale(1.035)}
 .focus-visual:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(0deg,#102e27dc,transparent);pointer-events:none}
 .focus-visual figcaption{position:absolute;z-index:1;right:38px;bottom:34px;display:grid;gap:2px;color:#fff}
 .focus-visual figcaption span{font-size:clamp(23px,2.5vw,34px);font-weight:800;line-height:1.4}
 .focus-visual figcaption small{font-size:14px;font-weight:700;color:#e9f4ee}
-@media(max-width:850px){.focus-story{grid-template-columns:1fr}.focus-visual{order:-1;min-height:400px}.focus-principles{padding:30px 36px 38px}.focus-principle p{max-width:none}}
-@media(max-width:760px){.focus-section{padding:76px 0 82px}.focus-section .section-heading{margin-bottom:27px}.focus-story{border-radius:23px}.focus-visual{min-height:340px}.focus-visual figcaption{right:25px;bottom:23px}}
-@media(max-width:480px){.focus-visual{min-height:300px}.focus-principles{padding:26px 22px 30px}.focus-principle{grid-template-columns:43px minmax(0,1fr);gap:14px;padding:19px 0}.focus-principle-icon{width:43px;height:43px;border-radius:13px}.focus-principle-icon svg{width:25px;height:25px}.focus-principle h3{font-size:18px}.focus-principle p{font-size:14px}}
+@media(max-width:850px){.focus-story{grid-template-columns:1fr}.focus-visual{order:-1;min-height:400px}.focus-principles{padding:38px 36px 42px}.focus-card-intro{max-width:none}}
+@media(max-width:760px){.focus-section{padding:76px 0 82px}.focus-section .section-shell{width:min(100% - 36px,540px)}.focus-section .section-heading{margin-bottom:27px}.focus-story{border-radius:23px}.focus-visual{min-height:340px}.focus-visual figcaption{right:25px;bottom:23px}}
+@media(max-width:480px){.focus-visual{min-height:300px}.focus-principles{padding:29px 21px 31px}.focus-card-intro{margin-bottom:22px}.focus-card-intro h3{font-size:25px}.focus-card-intro p{font-size:15px}.focus-principle{grid-template-columns:43px minmax(0,1fr);gap:12px;padding:14px 12px}.focus-principle-icon{width:43px;height:43px;border-radius:13px}.focus-principle-icon svg{width:25px;height:25px}.focus-principle h4{font-size:16px}.focus-principle p{font-size:14px}}
 @media(max-width:760px){.focus-glow-teal{width:470px;right:-260px;top:-130px}.focus-glow-warm{width:460px;left:-270px;bottom:-160px}.focus-orbit{width:310px;height:310px;left:-180px;top:6%}}
 @media(prefers-reduced-motion:reduce){.focus-principle,.focus-visual img{transition:none}.focus-glow,.focus-orbit{animation:none;will-change:auto}}
 
