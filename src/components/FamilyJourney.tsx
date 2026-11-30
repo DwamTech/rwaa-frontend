@@ -15,32 +15,71 @@ export default function FamilyJourney() {
 
   useEffect(() => {
     let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const element = journeyRef.current;
-        if (!element) return;
-        const rect = element.getBoundingClientRect();
-        const distance = Math.max(1, rect.height - window.innerHeight);
-        setProgress(clamp(-rect.top / distance));
-        setMobile(window.innerWidth <= 760);
-      });
+    let current = 0;
+    let target = 0;
+    let previousTime = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const measure = () => {
+      const element = journeyRef.current;
+      if (!element) return 0;
+      const rect = element.getBoundingClientRect();
+      const distance = Math.max(1, rect.height - window.innerHeight);
+      return clamp(-rect.top / distance);
     };
-    update();
+
+    const animate = (time: number) => {
+      frame = 0;
+      const elapsed = Math.min(time - (previousTime || time - 16), 64);
+      previousTime = time;
+      const smoothing = 1 - Math.exp(-elapsed / 105);
+      current += (target - current) * smoothing;
+      if (Math.abs(target - current) < 0.0003) current = target;
+      setProgress(current);
+      if (current !== target) frame = requestAnimationFrame(animate);
+    };
+
+    const update = () => {
+      target = measure();
+      if (reducedMotion.matches) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        current = target;
+        setProgress(current);
+      } else if (!frame && current !== target) {
+        previousTime = 0;
+        frame = requestAnimationFrame(animate);
+      }
+    };
+
+    const resize = () => {
+      setMobile(window.innerWidth <= 760);
+      update();
+    };
+
+    current = measure();
+    target = current;
+    setProgress(current);
+    setMobile(window.innerWidth <= 760);
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("resize", resize);
+    window.addEventListener("pageshow", update);
+    reducedMotion.addEventListener("change", update);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("pageshow", update);
+      reducedMotion.removeEventListener("change", update);
     };
   }, []);
 
-  const heroExit = ease(0.13, 0.43, progress);
-  const aboutEnter = ease(0.57, 0.86, progress);
-  const travel = ease(0.31, 0.83, progress);
-  const liftOpacity = 1 - ease(0.3, 0.62, progress);
-  const explainOpacity = ease(0.38, 0.72, progress);
+  const heroExit = ease(0.16, 0.51, progress);
+  const aboutEnter = ease(0.51, 0.88, progress);
+  const travel = ease(0.24, 0.82, progress);
+  const poseMix = ease(0.29, 0.75, progress);
+  const liftOpacity = 1 - poseMix;
+  const explainOpacity = poseMix;
 
   return (
     <div className="family-journey" ref={journeyRef} id="home">
