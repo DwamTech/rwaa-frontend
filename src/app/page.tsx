@@ -42,7 +42,7 @@ export default function Home() {
           <h1>حين تنمو الأسرة،<br /><em>يزدهر المجتمع.</em></h1>
           <p>نؤمن أن الأسرة الواعية والمتماسكة هي بداية الأثر الجميل. في جمعية رواء للتنمية الأسرية، نضع الإنسان والأسرة في قلب اهتمامنا.</p>
           <div className="hero-actions"><a className="button button-primary" href="#about">اكتشف الجمعية <ArrowIcon /></a><a className="button button-outline" href="#documents">تصفّح وثائقنا</a></div>
-          <div className="hero-note"><span className="note-mark">✦</span><span>مساحة للنمو، والوعي، والارتقاء بالأسرة</span></div>
+          <div className="hero-note"><span>مساحة للنمو، والوعي، والارتقاء بالأسرة</span></div>
         </div>
         <div className="hero-art" aria-label="شعار جمعية رواء للتنمية الأسرية">
           <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-circle"><img src="/logo-transparent.png" alt="" /></div>
@@ -69,7 +69,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="quote-section"><div className="section-shell quote-layout"><span className="quote-symbol">“</span><p>نؤمن أن كل أسرة تستحق فرصة للنمو، وكل خطوة نحو وعي أكبر تصنع فارقًا.</p><span className="quote-flourish" aria-hidden="true">✳</span></div></section>
+      <section className="quote-section"><div className="section-shell quote-layout"><span className="quote-symbol">“</span><p>نؤمن أن كل أسرة تستحق فرصة للنمو، وكل خطوة نحو وعي أكبر تصنع فارقًا.</p></div></section>
 
       <section className="documents-section" id="documents"><div className="section-shell"><div className="section-heading"><div><span className="section-kicker">الشفافية والمعرفة</span><h2>وثائق <span>الجمعية</span></h2></div><p>يمكنكم الاطلاع على الوثائق المتاحة للتعرّف على الجمعية ومتابعة أعمالها.</p></div><div className="docs-grid">{docs.map((doc) => <a className="doc-card" href={doc.href} target="_blank" rel="noopener noreferrer" key={doc.href}><span className="doc-type">{doc.type}</span><div className="doc-icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 3h10l5 5v20H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.6"/><path d="M19 3v6h5M11 17h9M11 21h9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg></div><h3>{doc.title}</h3><p>{doc.description}</p><span className="doc-link">عرض الملف <ArrowIcon /></span></a>)}</div></div></section>
 
