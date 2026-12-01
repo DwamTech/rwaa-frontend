@@ -74,9 +74,9 @@ export default function Home() {
             <p>{preview.description}</p>
             <a href={preview.href} className="home-preview-link">{preview.action}</a>
           </div>
-          {preview.id === "videos" ? <a className="home-preview-visual" href={preview.href} aria-label="استكشف صفحة المرئيات">
+          {preview.id === "videos" ? <div className="home-preview-visual">
             <VideoMonitors />
-          </a> : <div className="home-preview-visual" aria-hidden="true">
+          </div> : <div className="home-preview-visual" aria-hidden="true">
             <span className="home-preview-visual-label">جمعية رواء للتنمية الأسرية</span>
             <strong>{preview.title}</strong>
             <span className="home-preview-visual-line" />

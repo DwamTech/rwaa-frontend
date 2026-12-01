@@ -1,13 +1,12 @@
-import { videos, videoPoster } from "@/data/videos";
-
-const placeholderPosters = ["/family-together.webp", "/videos-hero.webp", "/about-family-room.webp"];
+import { monitorPlaceholders, videos, videoPoster } from "@/data/videos";
 
 export default function VideoMonitors() {
-  return <div className="home-video-monitors" aria-hidden="true">
+  return <div className="home-video-monitors">
     {[0, 1, 2].map((index) => {
       const video = videos[index];
-      const poster = video ? videoPoster(video) || placeholderPosters[index] : placeholderPosters[index];
-      return <div className={`home-video-monitor home-video-monitor-${index + 1}`} key={index}>
+      const poster = video ? videoPoster(video) || monitorPlaceholders[index] : monitorPlaceholders[index];
+      const href = video ? `/videos/${video.slug}/` : `/videos/screen-${index + 1}/`;
+      return <a className={`home-video-monitor home-video-monitor-${index + 1}`} href={href} aria-label={video ? `عرض صفحة فيديو ${video.title}` : `عرض صفحة الشاشة ${index + 1} قيد الإعداد`} key={index}>
         <div className="home-video-monitor-frame">
           <div className="home-video-monitor-screen">
             <img src={poster} alt="" loading="lazy" />
@@ -17,7 +16,7 @@ export default function VideoMonitors() {
         </div>
         <span className="home-video-monitor-neck" />
         <span className="home-video-monitor-base" />
-      </div>;
+      </a>;
     })}
   </div>;
 }
