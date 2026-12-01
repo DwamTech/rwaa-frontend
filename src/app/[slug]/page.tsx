@@ -28,7 +28,7 @@ const pages: Record<string, PageDetails> = {
   videos: {
     eyebrow: "محتوى مرئي",
     title: "مرئيات",
-    description: "شاهدوا المواد المرئية المنشورة عبر قنوات جمعية رواء الرسمية.",
+    description: "شاهدوا المواد المرئية المنشورة عبر جمعية رواء .",
     links: [],
   },
   books: {

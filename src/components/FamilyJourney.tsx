@@ -93,7 +93,34 @@ export default function FamilyJourney() {
           className="journey-hero-copy"
           style={{ opacity: 1 - heroExit, transform: `translate3d(0, ${-36 * heroExit}px, 0)`, pointerEvents: heroExit > 0.6 ? "none" : "auto" }}
         >
-          <div className="eyebrow"><span className="eyebrow-line" /> أهلًا بكم في رواء</div>
+          <div className="hero-wall-scene">
+            <div className="hero-wall-logo">
+            <svg viewBox="0 0 240 240" role="img" aria-label="شعار جمعية رواء للتنمية الأسرية">
+              <defs>
+                <filter id="hero-brush-edge" x="-10%" y="-20%" width="120%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="grain" />
+                  <feDisplacementMap in="SourceGraphic" in2="grain" scale="3" />
+                </filter>
+                <filter id="hero-wall-paint" x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.28" numOctaves="3" seed="13" result="wallGrain" />
+                  <feColorMatrix in="wallGrain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .45 .45 .45 0 .18" result="paintDensity" />
+                  <feComposite in="SourceGraphic" in2="paintDensity" operator="in" result="porousPaint" />
+                  <feDisplacementMap in="porousPaint" in2="wallGrain" scale="1.4" />
+                </filter>
+                <mask id="hero-brush-mask" maskUnits="userSpaceOnUse">
+                  <g fill="none" stroke="white" strokeLinecap="round" filter="url(#hero-brush-edge)">
+                    <path className="hero-brush-stroke" d="M220 27 C158 19 82 25 18 34" strokeWidth="54" pathLength="1" />
+                    <path className="hero-brush-stroke" d="M18 75 C84 65 159 72 222 76" strokeWidth="54" pathLength="1" />
+                    <path className="hero-brush-stroke" d="M220 116 C151 107 82 116 19 116" strokeWidth="54" pathLength="1" />
+                    <path className="hero-brush-stroke" d="M19 157 C88 149 158 156 221 158" strokeWidth="54" pathLength="1" />
+                    <path className="hero-brush-stroke" d="M221 200 C154 193 82 201 19 204" strokeWidth="56" pathLength="1" />
+                  </g>
+                </mask>
+              </defs>
+              <image href="/logo-transparent.png" width="240" height="240" filter="url(#hero-wall-paint)" mask="url(#hero-brush-mask)" />
+            </svg>
+            </div>
+          </div>
           <h1><span className="wall-line">حين تنمو الأسرة،</span><em className="wall-line">يزدهر المجتمع.</em></h1>
           <div className="wall-rule" aria-hidden="true"><span /></div>
           <p className="wall-description">نؤمن أن الأسرة الواعية والمتماسكة هي بداية الأثر الجميل. في جمعية رواء للتنمية الأسرية، نضع الإنسان والأسرة في قلب اهتمامنا.</p>
@@ -110,7 +137,7 @@ export default function FamilyJourney() {
           aria-label="أب وابنه ينتقلان معًا من بداية الرحلة إلى التعرف على الجمعية"
         >
           <img className="journey-pose pose-lift" src="/family-lift.webp" alt="أب يرفع ابنه بسعادة" style={{ opacity: liftOpacity }} />
-          <img className="journey-pose pose-explain" src="/family-explain.webp" alt="أب يشرح لابنه عن الجمعية بإشارة هادئة" style={{ opacity: explainOpacity }} />
+          <img className="journey-pose pose-explain" src="/family-explain-child-face.png" alt="أب يشرح لابنه عن الجمعية بإشارة هادئة" style={{ opacity: explainOpacity }} />
         </div>
 
         <div
@@ -118,9 +145,9 @@ export default function FamilyJourney() {
           style={{ opacity: aboutEnter, transform: `translate3d(0, ${(1 - aboutEnter) * 52}px, 0)`, pointerEvents: aboutEnter < 0.5 ? "none" : "auto" }}
         >
           <div className="eyebrow"><span className="eyebrow-line" /> من نحن</div>
-          <h2><span>رواء... اسم يحمل معنى</span><em>النماء والعطاء</em></h2>
+          <h2><span>بناء الأسرة المكية</span><em>وتمكينها</em></h2>
           <div className="wall-rule about-wall-rule" aria-hidden="true"><span style={{ transform: `scaleX(${aboutEnter})` }} /></div>
-          <p>جمعية رواء للتنمية الأسرية جمعية تُعنى بالأسرة، وتعمل على تعزيز الوعي والتمكين والتماسك الأسري. نؤمن أن كل خطوة تُعين الأسرة على النمو تصنع أثرًا يمتد إلى المجتمع كله.</p>
+          <p>وُلدت فكرة جمعية رواء في مكة المكرمة من رؤية تهتم برعاية الأسرة وحمايتها. وهي جمعية غير ربحية تعمل على بناء الأسرة المكية وتمكينها لمواطنة مسؤولة ببرامج متخصصة وفريق عمل متخصص، وتسعى إلى تقديم حلول إبداعية لتحديات الأسر المعاصرة.</p>
           <a className="button button-primary journey-about-button" href="/about/">تعرّف على رواء</a>
         </div>
 

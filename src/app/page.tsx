@@ -7,7 +7,7 @@ import BookShowcase from "@/components/BookShowcase";
 
 const pagePreviews = [
   { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "مساحة لقصص ومحتوى مرئي يقرّب أفكار التنمية الأسرية، وتُضاف إليها أعمال رواء عند نشرها.", href: "/videos/", action: "استكشف المرئيات" },
-  { id: "books", title: "كتب", eyebrow: "معرفة تبقى", description: "مساحة لكتب الجمعية وإصداراتها؛ تُضاف المواد إليها عند نشرها.", href: "/books/", action: "استكشف الكتب" },
+  { id: "books", title: "إصدارات", eyebrow: "معرفة تبقى", description: "مساحة لإصدارات الجمعية ومصادرها المعرفية؛ تُضاف المواد إليها عند نشرها.", href: "/books/", action: "استكشف الإصدارات" },
   { id: "news", title: "أخبار", eyebrow: "ما يستجد في رواء", description: "تابعوا مستجدات الجمعية وروابط حساباتها الرسمية من صفحة الأخبار.", href: "/news/", action: "تابع الأخبار" },
 ];
 
@@ -60,7 +60,7 @@ export default function Home() {
         <div className="section-shell">
           <div className="governance-showcase-heading">
             <div><span className="section-kicker">الشفافية والاطلاع</span><h2>الحوكمة <span>في رواء</span></h2></div>
-            <p>ملفات الجمعية المتاحة، مرتبة بوضوح لسهولة الاطلاع عليها.</p>
+            {/* <p>ملفات الجمعية المتاحة، مرتبة بوضوح لسهولة الاطلاع عليها.</p> */}
           </div>
           <GovernanceDocuments />
           <a className="governance-page-link" href="/governance/">استكشف صفحة الحوكمة</a>
