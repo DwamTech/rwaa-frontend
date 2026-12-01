@@ -288,17 +288,9 @@ export default function UnderConstruction() {
         <rect width="1920" height="1080" filter="url(#grain)" opacity=".12" pointerEvents="none" />
       </svg>
       <div className="construction-overlay">
-        <div className="construction-topbar">
-          <div className="construction-brand">
-            <img src="/logo-transparent.png" alt="شعار جمعية رواء" width="54" height="62" />
-            <span>جمعية رواء <small>للتنمية الأسرية</small></span>
-          </div>
-          <span className="construction-status"><span aria-hidden="true" />نعمل على الموقع</span>
-        </div>
         <div className="construction-message">
-          <span className="construction-kicker">قريبًا</span>
           <h1>تجربة رواء الجديدة قيد الإعداد</h1>
-          <p>نعمل على مساحة رقمية تليق برسالتنا في تنمية الأسرة. يسعدنا لقاؤكم هنا قريبًا.</p>
+          <p>نعمل على مساحة رقمية تليق برسالتنا في تنمية الأسرة. يسعدنا لقاؤكم عند إطلاق الموقع.</p>
           <button type="button" onClick={() => setRun((n) => n + 1)} aria-label="إعادة تشغيل مشهد البناء">إعادة مشاهدة المشهد</button>
         </div>
       </div>
