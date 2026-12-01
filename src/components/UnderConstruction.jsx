@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /* ---------- timeline (seconds) ---------- */
 const FLOOR = 860;            // ground line
@@ -74,7 +74,6 @@ function Container({ id, base, dark, light }) {
 /* ---------- component ---------- */
 export default function UnderConstruction() {
   const svgRef = useRef(null);
-  const [run, setRun] = useState(0);
 
   useEffect(() => {
     const root = svgRef.current;
@@ -84,7 +83,7 @@ export default function UnderConstruction() {
       cyl: $("cyl"), spreader: $("spreader"), c1: $("c1"), c2: $("c2"),
       tw: [$("tw1"), $("tw2"), $("tw3"), $("tw4"), $("tw5"), $("tw6")],
       sw: [$("sw1"), $("sw2")],
-      clip: $("titleClip"), fill: $("progFill"), titleG: $("titleG"), track: $("progTrack"), sh: $("stackerShadow"),
+      sh: $("stackerShadow"),
     };
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -138,15 +137,6 @@ export default function UnderConstruction() {
       place(el.c1, p1[0], p1[1] + settle(0, 10.5));
       place(el.c2, p2[0], p2[1] + settle(0, 17));
 
-      // title wipe right -> left, then progress line
-      const w = ease(Math.min(1, Math.max(0, (t - 19.2) / 1.6)));
-      el.clip.setAttribute("x", 1660 - 1400 * w);
-      el.clip.setAttribute("width", 1400 * w);
-      const pr = ease(Math.min(1, Math.max(0, (t - 20.2) / 2.2))) * 0.6;
-      el.fill.setAttribute("x", 1650 - 1360 * pr);
-      el.fill.setAttribute("width", 1360 * pr);
-      el.titleG.setAttribute("opacity", w > 0 ? 1 : 0);
-      el.track.setAttribute("opacity", w > 0 ? 1 : 0);
     }
 
     const fixed = new URLSearchParams(window.location.search).get("t");
@@ -160,7 +150,7 @@ export default function UnderConstruction() {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [run]);
+  }, []);
 
   return (
     <main className="under-construction-page">
@@ -196,7 +186,6 @@ export default function UnderConstruction() {
             <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" />
             <feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0" />
           </filter>
-          <clipPath id="titleClipPath"><rect id="titleClip" x="1660" y="100" width="0" height="300" /></clipPath>
         </defs>
 
         {/* studio backdrop and concrete floor */}
@@ -274,26 +263,17 @@ export default function UnderConstruction() {
           </g>
         </g>
 
-        {/* title */}
-        <g id="titleG" opacity="0" clipPath="url(#titleClipPath)">
-          <text className="construction-title" x="1650" y="300" textAnchor="start" fontSize="150" direction="rtl" fill="#0f3a2a">
-            <tspan fill="#0f3a2a">الموقع تحت </tspan><tspan fill="#c9971c">الإنشاء</tspan>
-          </text>
-        </g>
-        <rect id="progTrack" x="290" y="352" width="1360" height="6" rx="3" fill="#8c8c94" opacity="0" />
-        <rect id="progFill" x="1650" y="352" width="0" height="6" rx="3" fill="#c9971c" />
-
         {/* film look */}
         <rect width="1920" height="1080" fill="url(#vig)" pointerEvents="none" />
         <rect width="1920" height="1080" filter="url(#grain)" opacity=".12" pointerEvents="none" />
       </svg>
-      <div className="construction-overlay">
-        <div className="construction-message">
-          <h1>تجربة رواء الجديدة قيد الإعداد</h1>
-          <p>نعمل على مساحة رقمية تليق برسالتنا في تنمية الأسرة. يسعدنا لقاؤكم عند إطلاق الموقع.</p>
-          <button type="button" onClick={() => setRun((n) => n + 1)} aria-label="إعادة تشغيل مشهد البناء">إعادة مشاهدة المشهد</button>
-        </div>
+      <div className="construction-headline">
+        <h1>الموقع تحت <strong>الإنشاء</strong></h1>
+        <span className="construction-headline-line" aria-hidden="true" />
       </div>
+      <div className="construction-safety-tape" aria-hidden="true" />
+      <span className="construction-work-sign construction-work-sign-left" aria-hidden="true">منطقة عمل</span>
+      <span className="construction-work-sign construction-work-sign-right" aria-hidden="true">منطقة عمل</span>
     </main>
   );
 }
