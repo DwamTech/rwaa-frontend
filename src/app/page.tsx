@@ -76,8 +76,8 @@ export default function Home() {
           </div>
           {preview.id === "videos" ? <div className="home-preview-visual">
             <VideoMonitors />
-          </div> : <div className="home-preview-visual" aria-hidden="true">
-            <span className="home-preview-visual-label">{preview.id === "books" ? "مكتبة رواء" : "جمعية رواء للتنمية الأسرية"}</span>
+          </div> : preview.id === "books" ? null : <div className="home-preview-visual" aria-hidden="true">
+            <span className="home-preview-visual-label">جمعية رواء للتنمية الأسرية</span>
             <strong>{preview.title}</strong>
             <span className="home-preview-visual-line" />
           </div>}
