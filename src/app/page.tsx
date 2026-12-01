@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import GovernanceDocuments from "@/components/GovernanceDocuments";
 
 const pagePreviews = [
-  { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "لقطات ومواد مرئية تقرّب أفكار التنمية الأسرية، مع روابط لقنوات رواء الرسمية.", href: "/videos/", action: "شاهد المرئيات" },
+  { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "مساحة لقصص ومحتوى مرئي يقرّب أفكار التنمية الأسرية، وتُضاف إليها أعمال رواء عند نشرها.", href: "/videos/", action: "استكشف المرئيات" },
   { id: "books", title: "كتب", eyebrow: "معرفة تبقى", description: "مساحة لكتب الجمعية وإصداراتها؛ تُضاف المواد إليها عند نشرها.", href: "/books/", action: "استكشف الكتب" },
   { id: "news", title: "أخبار", eyebrow: "ما يستجد في رواء", description: "تابعوا مستجدات الجمعية وروابط حساباتها الرسمية من صفحة الأخبار.", href: "/news/", action: "تابع الأخبار" },
 ];
@@ -73,11 +73,16 @@ export default function Home() {
             <p>{preview.description}</p>
             <a href={preview.href} className="home-preview-link">{preview.action}</a>
           </div>
-          <div className="home-preview-visual" aria-hidden="true">
+          {preview.id === "videos" ? <a className="home-preview-visual" href={preview.href} aria-label="استكشف صفحة المرئيات">
+            <span className="home-preview-video-play" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m18 12 20 12-20 12V12Z" fill="currentColor" /></svg></span>
+            <span className="home-preview-visual-label">حكايات تُروى بالصورة</span>
+            <strong>{preview.title}</strong>
+            <span className="home-preview-visual-line" />
+          </a> : <div className="home-preview-visual" aria-hidden="true">
             <span className="home-preview-visual-label">جمعية رواء للتنمية الأسرية</span>
             <strong>{preview.title}</strong>
             <span className="home-preview-visual-line" />
-          </div>
+          </div>}
         </div>
       </section>)}
 
