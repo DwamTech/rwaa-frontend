@@ -1,10 +1,31 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 const files = [
   { title: "درجة الحوكمة 2025", description: "الدرجة المعتمدة لحوكمة الجمعية.", href: "/documents/governance-2025.pdf", type: "حوكمة", year: "2025" },
   { title: "التقرير السنوي 2025", description: "التقرير السنوي لجمعية رواء للتنمية الأسرية.", href: "/documents/annual-2025.pdf", type: "تقارير", year: "2025" },
 ];
 
 export default function GovernanceDocuments() {
-  return <div className="governance-files">
+  const listRef = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !listRef.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.12 });
+    observer.observe(listRef.current);
+    setReady(true);
+    return () => observer.disconnect();
+  }, []);
+
+  return <div ref={listRef} className={`governance-files${ready ? " is-ready" : ""}${visible ? " is-visible" : ""}`}>
     {files.map((file) => <a className="governance-file" href={file.href} key={file.href} target="_blank" rel="noopener noreferrer" aria-label={`عرض ${file.title} بصيغة PDF`}>
       <div className="governance-file-cover" aria-hidden="true">
         <span className="governance-cover-brand">رواء <small>للتنمية الأسرية</small></span>
