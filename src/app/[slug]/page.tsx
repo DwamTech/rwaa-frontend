@@ -80,7 +80,14 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
       </section>
       <section className={`inner-content${slug === "governance" ? " governance-page-content" : ""}`}>
         <div className="section-shell">
-          {slug === "governance" && <GovernanceDocuments />}
+          {slug === "governance" && <>
+            <div className="governance-page-heading">
+              <span className="section-kicker">مكتبة الحوكمة</span>
+              <h2>الملفات والتقارير المتاحة</h2>
+              <p>جميع ملفات الحوكمة المنشورة لدى الجمعية، متاحة للاطلاع بصيغة PDF.</p>
+            </div>
+            <GovernanceDocuments />
+          </>}
           {page.links.length > 0 && <div className="inner-card-grid">
             {page.links.map((link) => <a className="inner-card" href={link.href} key={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>
               <h2>{link.title}</h2>
