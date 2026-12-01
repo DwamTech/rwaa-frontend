@@ -1,9 +1,9 @@
 import FamilyJourney from "@/components/FamilyJourney";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
+import GovernanceDocuments from "@/components/GovernanceDocuments";
 
 const pagePreviews = [
-  { id: "governance", title: "الحوكمة", eyebrow: "وضوح وثقة", description: "تعرّفوا على وثائق الحوكمة والتقارير المتاحة للجمعية في مساحة مستقلة يسهل الوصول إليها.", href: "/governance/", action: "استكشف الحوكمة" },
   { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "لقطات ومواد مرئية تقرّب أفكار التنمية الأسرية، مع روابط لقنوات رواء الرسمية.", href: "/videos/", action: "شاهد المرئيات" },
   { id: "books", title: "كتب", eyebrow: "معرفة تبقى", description: "مساحة لكتب الجمعية وإصداراتها؛ تُضاف المواد إليها عند نشرها.", href: "/books/", action: "استكشف الكتب" },
   { id: "news", title: "أخبار", eyebrow: "ما يستجد في رواء", description: "تابعوا مستجدات الجمعية وروابط حساباتها الرسمية من صفحة الأخبار.", href: "/news/", action: "تابع الأخبار" },
@@ -51,6 +51,17 @@ export default function Home() {
             </div>
             <figure className="focus-visual"><img src="/family-together.webp" alt="أسرة تجتمع حول كتاب في أجواء دافئة" loading="lazy" /><figcaption><span>كل خطوة تبدأ من الأسرة</span><small>ومنها يمتد الأثر</small></figcaption></figure>
           </div>
+        </div>
+      </section>
+
+      <section className="governance-showcase" id="governance">
+        <div className="section-shell">
+          <div className="governance-showcase-heading">
+            <div><span className="section-kicker">الشفافية والاطلاع</span><h2>الحوكمة <span>في رواء</span></h2></div>
+            <p>ملفات الجمعية المتاحة، مرتبة بوضوح لسهولة الاطلاع عليها.</p>
+          </div>
+          <GovernanceDocuments />
+          <a className="governance-page-link" href="/governance/">استكشف صفحة الحوكمة</a>
         </div>
       </section>
 

@@ -254,3 +254,33 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 @media(max-width:760px){.home-preview{padding:64px 0}.home-preview-grid{grid-template-columns:1fr;gap:27px}.home-preview-copy{max-width:none}.home-preview-copy h2{font-size:37px}.home-preview-copy p{font-size:16px}.home-preview-visual,.home-preview-videos .home-preview-visual,.home-preview-news .home-preview-visual{order:0;min-height:245px;padding:26px}.home-preview-visual strong{font-size:61px}.home-preview-link{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.home-preview-link{transition:none}}
 
+/* Governance files appear as a curated PDF library on the homepage and its page. */
+.governance-showcase{padding:100px 0 105px;background:radial-gradient(circle at 94% 5%,#d6eee7 0,transparent 32%),linear-gradient(125deg,#f4faf7,#fffaf1)}
+.governance-showcase-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:31px}
+.governance-showcase-heading h2{margin:8px 0 0;color:#17463f;font-size:clamp(34px,3.6vw,48px);line-height:1.45}
+.governance-showcase-heading h2 span{color:#0d9a90}
+.governance-showcase-heading p{max-width:330px;margin:0;color:#61776e;font-size:16px;line-height:1.9}
+.governance-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px}
+.governance-file{display:grid;grid-template-columns:175px minmax(0,1fr);min-height:234px;overflow:hidden;border:1px solid #dce9e3;border-radius:22px;background:#fff;box-shadow:0 18px 42px #22574812;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.governance-file:hover,.governance-file:focus-visible{transform:translateY(-5px);border-color:#97cec2;box-shadow:0 23px 48px #22574821}
+.governance-file-cover{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;overflow:hidden;padding:20px;background:linear-gradient(145deg,#0d9187,#075e59);color:#fff}
+.governance-file:nth-child(2) .governance-file-cover{background:linear-gradient(145deg,#9e8860,#4e5948)}
+.governance-file-cover:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;left:-105px;top:-70px;border:1px solid #ffffff73;border-radius:50%;box-shadow:0 0 0 27px #ffffff13,0 0 0 55px #ffffff0b}
+.governance-cover-brand{font-size:18px;font-weight:800;line-height:1.2}
+.governance-cover-brand small{display:block;font-size:10px;font-weight:700}
+.governance-cover-year{position:absolute;left:19px;top:21px;font-size:12px;font-weight:800;color:#eef8f4}
+.governance-file-cover svg{width:61px;height:61px;margin:8px 0 0;opacity:.94}
+.governance-cover-format{font-size:12px;font-weight:800;letter-spacing:.12em}
+.governance-file-info{display:flex;flex-direction:column;align-items:flex-start;padding:24px 25px}
+.governance-file-type{padding:3px 11px;border-radius:99px;background:#e7f6f1;color:#0e8278;font-size:12px;font-weight:800}
+.governance-file-info h3{margin:13px 0 5px;color:#1c4a42;font-size:21px;line-height:1.5}
+.governance-file-info p{margin:0;color:#6b7b75;font-size:14px;line-height:1.85}
+.governance-file-action{margin-top:auto;padding-top:11px;border-bottom:1px solid #8bbeb0;color:#087d76;font-size:14px;font-weight:800}
+.governance-page-link{display:inline-flex;align-items:center;min-height:45px;margin-top:27px;padding:7px 21px;border-radius:10px;background:#0b8e84;color:#fff;font-size:14px;font-weight:800;transition:background .2s ease,transform .2s ease}
+.governance-page-link:hover,.governance-page-link:focus-visible{background:#087d76;transform:translateY(-2px)}
+.governance-page-content{background:linear-gradient(135deg,#f1f9f5,#fdfbf7)}
+@media(max-width:950px){.governance-files{grid-template-columns:1fr}}
+@media(max-width:760px){.governance-showcase{padding:70px 0 78px}.governance-showcase-heading{display:block;margin-bottom:24px}.governance-showcase-heading p{margin-top:10px}.governance-file{grid-template-columns:145px minmax(0,1fr);min-height:215px}.governance-file-cover{padding:16px}.governance-file-info{padding:19px}.governance-file-info h3{font-size:19px}}
+@media(max-width:420px){.governance-file{grid-template-columns:112px minmax(0,1fr)}.governance-file-cover{padding:13px}.governance-cover-brand{font-size:15px}.governance-cover-year{left:10px;top:39px}.governance-file-cover svg{width:45px;height:45px}.governance-file-info{padding:15px}.governance-file-info h3{font-size:17px}.governance-file-info p{font-size:13px}.governance-file-type{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.governance-file,.governance-page-link{transition:none}}
+

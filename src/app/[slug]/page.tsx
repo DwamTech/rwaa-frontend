@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
+import GovernanceDocuments from "@/components/GovernanceDocuments";
 
 type PageLink = { title: string; description: string; href: string; action: string; external?: boolean };
 type PageDetails = { eyebrow: string; title: string; description: string; links: PageLink[]; empty?: string };
@@ -19,11 +20,8 @@ const pages: Record<string, PageDetails> = {
   governance: {
     eyebrow: "الشفافية والحوكمة",
     title: "الحوكمة",
-    description: "تتيح الجمعية وثائق الحوكمة والتقارير المتوفرة للاطلاع عليها مباشرة.",
-    links: [
-      { title: "درجة الحوكمة 2025", description: "الدرجة المعتمدة لحوكمة الجمعية.", href: "/documents/governance-2025.pdf", action: "عرض الملف", external: true },
-      { title: "التقرير السنوي 2025", description: "اطّلعوا على التقرير السنوي للجمعية.", href: "/documents/annual-2025.pdf", action: "عرض التقرير", external: true },
-    ],
+    description: "تصفحوا ملفات الحوكمة والتقارير المتاحة بصيغة PDF في مكتبة واضحة وسهلة الاستخدام.",
+    links: [],
   },
   videos: {
     eyebrow: "محتوى مرئي",
@@ -80,8 +78,9 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
           <p>{page.description}</p>
         </div>
       </section>
-      <section className="inner-content">
+      <section className={`inner-content${slug === "governance" ? " governance-page-content" : ""}`}>
         <div className="section-shell">
+          {slug === "governance" && <GovernanceDocuments />}
           {page.links.length > 0 && <div className="inner-card-grid">
             {page.links.map((link) => <a className="inner-card" href={link.href} key={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>
               <h2>{link.title}</h2>
