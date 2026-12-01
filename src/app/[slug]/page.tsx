@@ -71,7 +71,7 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
   return (
     <main className="inner-page">
       <FloatingHeader />
-      <section className="inner-hero">
+      <section className={`inner-hero${slug === "governance" ? " governance-inner-hero" : ""}`}>
         <div className="section-shell inner-hero-content">
           <span className="inner-eyebrow">{page.eyebrow}</span>
           <h1>{page.title}</h1>
@@ -83,7 +83,7 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
           {slug === "governance" && <>
             <div className="governance-page-heading">
               <span className="section-kicker">مكتبة الحوكمة</span>
-              <h2>الملفات والتقارير المتاحة</h2>
+              <h2>الملفات والتقارير </h2>
               <p>جميع ملفات الحوكمة المنشورة لدى الجمعية، متاحة للاطلاع بصيغة PDF.</p>
             </div>
             <GovernanceDocuments />
