@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
 import GovernanceDocuments from "@/components/GovernanceDocuments";
+import VideosGallery from "@/components/VideosGallery";
 
 type PageLink = { title: string; description: string; href: string; action: string; external?: boolean };
 type PageDetails = { eyebrow: string; title: string; description: string; links: PageLink[]; empty?: string };
@@ -27,10 +28,7 @@ const pages: Record<string, PageDetails> = {
     eyebrow: "محتوى مرئي",
     title: "مرئيات",
     description: "شاهدوا المواد المرئية المنشورة عبر قنوات جمعية رواء الرسمية.",
-    links: [
-      { title: "قناة يوتيوب", description: "مقاطع الجمعية وموادها المرئية على يوتيوب.", href: "https://www.youtube.com/@rwaa2023?sub_confirmation=1", action: "زيارة القناة", external: true },
-      { title: "حساب تيك توك", description: "تابعوا المرئيات القصيرة على تيك توك.", href: "https://www.tiktok.com/@rwaa1444", action: "زيارة الحساب", external: true },
-    ],
+    links: [],
   },
   books: {
     eyebrow: "مكتبة رواء",
@@ -78,7 +76,7 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
           <p>{page.description}</p>
         </div>
       </section>
-      <section className={`inner-content${slug === "governance" ? " governance-page-content" : ""}`}>
+      <section className={`inner-content${slug === "governance" ? " governance-page-content" : slug === "videos" ? " videos-page-content" : ""}`}>
         <div className="section-shell">
           {slug === "governance" && <>
             <div className="governance-page-heading">
@@ -88,6 +86,7 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
             </div>
             <GovernanceDocuments />
           </>}
+          {slug === "videos" && <VideosGallery />}
           {page.links.length > 0 && <div className="inner-card-grid">
             {page.links.map((link) => <a className="inner-card" href={link.href} key={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>
               <h2>{link.title}</h2>
