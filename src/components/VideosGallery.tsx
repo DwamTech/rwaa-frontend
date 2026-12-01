@@ -1,0 +1,24 @@
+import { videos } from "@/data/videos";
+import VideoMonitors from "@/components/VideoMonitors";
+
+export default function VideosGallery() {
+  return <div className="videos-library">
+    <div className="videos-library-heading">
+      <span className="section-kicker">مكتبة المرئيات</span>
+      <h2>قصص ومعرفة تُروى بالصورة</h2>
+      <p>مساحة تجمع إنتاج رواء المرئي في مكان واحد.</p>
+    </div>
+    <div className="videos-library-monitors"><VideoMonitors /></div>
+    {videos.length > 0 && <div className="videos-gallery">
+      {videos.map((video) => <article className="video-item" key={`${video.kind}-${video.kind === "youtube" ? video.id : video.src}`}>
+        <div className="video-frame">
+          {video.kind === "youtube"
+            ? <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}`} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+            : <video controls preload="metadata" poster={video.poster} src={video.src} aria-label={video.title} />}
+        </div>
+        <h3>{video.title}</h3>
+        <p>{video.description}</p>
+      </article>)}
+    </div>}
+  </div>;
+}
