@@ -1,4 +1,5 @@
 import { videos } from "@/data/videos";
+import VideoMonitors from "@/components/VideoMonitors";
 
 export default function VideosGallery() {
   return <div className="videos-library">
@@ -7,6 +8,7 @@ export default function VideosGallery() {
       <h2>قصص ومعرفة تُروى بالصورة</h2>
       <p>مساحة تجمع إنتاج رواء المرئي في مكان واحد.</p>
     </div>
+    <div className="videos-library-monitors"><VideoMonitors /></div>
     {videos.length > 0 ? <div className="videos-gallery">
       {videos.map((video) => <article className="video-item" key={`${video.kind}-${video.kind === "youtube" ? video.id : video.src}`}>
         <div className="video-frame">

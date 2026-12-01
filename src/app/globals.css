@@ -289,17 +289,17 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .home-preview-visual strong{font-size:clamp(52px,7vw,90px);line-height:1.25;font-weight:800;letter-spacing:-.05em}
 .home-preview-visual-line{width:70px;height:4px;margin-top:12px;border-radius:99px;background:#f79b20}
 .home-preview-governance .home-preview-visual{background:linear-gradient(135deg,#0c8178,#063e3b)}
-.home-preview-videos .home-preview-grid{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:42px}
+.home-preview-videos .home-preview-grid{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:14px}
 .home-preview-videos .home-preview-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:35px;width:min(1600px,calc(100% - 80px));max-width:none;margin:auto}
 .home-preview-videos .home-preview-eyebrow{grid-column:1/-1;color:#9be0d3}
 .home-preview-videos .home-preview-copy h2{grid-column:1;margin-bottom:4px;color:#fff}
 .home-preview-videos .home-preview-copy p{grid-column:1;max-width:760px;color:#d3e9e2}
 .home-preview-videos .home-preview-link{grid-column:2;grid-row:2/4;margin:0;border-color:#f79b20;background:#f79b20;color:#243631}
 .home-preview-videos .home-preview-link:hover,.home-preview-videos .home-preview-link:focus-visible{background:#ffb449;box-shadow:0 12px 25px #f79b2038}
-.home-preview-videos .home-preview-visual{min-height:clamp(300px,37vw,760px);padding:0;border-radius:0;background:transparent;box-shadow:none}
+.home-preview-videos .home-preview-visual{min-height:clamp(270px,32vw,680px);padding:0;border-radius:0;background:transparent;box-shadow:none}
 .home-preview-videos .home-preview-visual:after{display:none}
-.home-preview-videos .home-preview-visual:before{display:block;z-index:1;left:5%;right:5%;top:auto;bottom:18%;width:auto;height:2px;border:0;border-radius:0;background:linear-gradient(90deg,transparent,#8fd1c488,transparent);box-shadow:0 13px 28px #6ab3a533}
-.home-video-monitors{position:absolute;z-index:2;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(16px,2vw,38px);padding:26px clamp(26px,5vw,100px)}
+.home-preview-videos .home-preview-visual:before{display:block;z-index:1;left:5%;right:5%;top:auto;bottom:24%;width:auto;height:2px;border:0;border-radius:0;background:linear-gradient(90deg,transparent,#8fd1c488,transparent);box-shadow:0 13px 28px #6ab3a533}
+.home-video-monitors{position:absolute;z-index:2;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(16px,2vw,38px);padding:26px clamp(26px,5vw,100px)}
 .home-video-monitor{min-width:0;filter:drop-shadow(0 17px 19px #001c1c8a);transition:transform .35s ease}
 .home-video-monitor:hover,.home-video-monitor:focus-visible{transform:translateY(-8px)}
 .home-video-monitor:focus-visible{outline:3px solid #f79b20;outline-offset:7px;border-radius:10px}
@@ -312,10 +312,15 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .home-video-monitor-caption{position:absolute;z-index:1;right:9px;bottom:6px;max-width:calc(100% - 18px);overflow:hidden;color:#fff;font-size:clamp(11px,.9vw,15px);font-weight:800;text-overflow:ellipsis;white-space:nowrap}
 .home-video-monitor-neck{display:block;width:14%;height:24px;margin:auto;background:linear-gradient(90deg,#64736e,#c6d1ca 48%,#5f6d69)}
 .home-video-monitor-base{display:block;width:45%;height:7px;margin:auto;border-radius:50% 50% 4px 4px;background:linear-gradient(#aab7af,#52625f);box-shadow:0 3px 7px #001b1b8f}
+.videos-library-monitors{position:relative;min-height:clamp(300px,33vw,480px);margin-top:30px;overflow:hidden;border-radius:24px;background:radial-gradient(circle at 50% 10%,#21877b75,transparent 60%),linear-gradient(145deg,#0a5650,#052d2d);box-shadow:0 24px 55px #174a4026}
+.videos-library-monitors:after{content:"";position:absolute;right:6%;left:6%;bottom:18%;height:2px;background:linear-gradient(90deg,transparent,#a9d9cd82,transparent)}
+.videos-library-monitors .home-video-monitors{align-items:center;padding:25px clamp(22px,4vw,55px)}
+.videos-library-monitors + .videos-empty-state{margin-top:30px}
 .home-preview-books .home-preview-visual{background:linear-gradient(0deg,#2d332ec9,#796b4b33),url('/family-together.webp') center 65%/cover}
 .home-preview-news .home-preview-visual{order:-1;background:linear-gradient(120deg,#073d3a,#127a73 60%,#c48a43)}
 @media(max-width:760px){.home-preview{padding:64px 0}.home-preview-grid,.home-preview-videos .home-preview-grid{grid-template-columns:1fr;gap:27px}.home-preview-copy,.home-preview-videos .home-preview-copy{max-width:none}.home-preview-videos .home-preview-copy{display:block}.home-preview-copy h2{font-size:37px}.home-preview-copy p{font-size:16px}.home-preview-visual,.home-preview-videos .home-preview-visual,.home-preview-news .home-preview-visual{order:0;min-height:245px;padding:26px}.home-preview-videos .home-preview-visual{min-height:280px}.home-video-monitors{gap:8px;padding:20px 13px}.home-video-monitor-frame{padding:3px 3px 7px;border-width:1px;border-radius:6px}.home-video-monitor-play{width:25px;height:25px}.home-video-monitor-play svg{width:13px;height:13px}.home-video-monitor-neck{height:13px}.home-video-monitor-base{height:5px}.home-preview-visual strong{font-size:61px}.home-preview-link,.home-preview-videos .home-preview-link{margin-top:20px}}
-@media(max-width:760px){.home-preview-videos{padding:68px 0 0}.home-preview-videos .home-preview-copy{width:calc(100% - 36px)}.home-preview-videos .home-preview-visual{min-height:clamp(185px,36vw,280px)}.home-preview-videos .home-preview-visual:before{bottom:20%}}
+@media(max-width:760px){.home-preview-videos{padding:68px 0 0}.home-preview-videos .home-preview-grid{gap:10px}.home-preview-videos .home-preview-copy{width:calc(100% - 36px)}.home-preview-videos .home-preview-visual{min-height:clamp(175px,34vw,260px)}.home-preview-videos .home-preview-visual:before{bottom:28%}}
+@media(max-width:760px){.videos-library-monitors{min-height:clamp(190px,38vw,260px);margin-top:22px;border-radius:15px}.videos-library-monitors .home-video-monitors{gap:8px;padding:20px 12px}.videos-library-monitors + .videos-empty-state{margin-top:24px}}
 @media(prefers-reduced-motion:reduce){.home-preview-link,.home-preview-videos .home-preview-visual,.home-video-monitor{transition:none}}
 
 /* Governance files appear as a curated PDF library on the homepage and its page. */
