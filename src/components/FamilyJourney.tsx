@@ -99,7 +99,7 @@ export default function FamilyJourney() {
           <p className="wall-description">نؤمن أن الأسرة الواعية والمتماسكة هي بداية الأثر الجميل. في جمعية رواء للتنمية الأسرية، نضع الإنسان والأسرة في قلب اهتمامنا.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#about">اكتشف الجمعية</a>
-            <a className="button button-outline" href="#documents">تصفّح وثائقنا</a>
+            <a className="button button-outline" href="/governance/">الاطلاع على الحوكمة</a>
           </div>
           
         </div>
@@ -121,7 +121,7 @@ export default function FamilyJourney() {
           <h2><span>رواء... اسم يحمل معنى</span><em>النماء والعطاء</em></h2>
           <div className="wall-rule about-wall-rule" aria-hidden="true"><span style={{ transform: `scaleX(${aboutEnter})` }} /></div>
           <p>جمعية رواء للتنمية الأسرية جمعية تُعنى بالأسرة، وتعمل على تعزيز الوعي والتمكين والتماسك الأسري. نؤمن أن كل خطوة تُعين الأسرة على النمو تصنع أثرًا يمتد إلى المجتمع كله.</p>
-          <a className="button button-primary journey-about-button" href="/documents/intro.pdf" target="_blank" rel="noopener noreferrer">اطّلع على الدليل التعريفي</a>
+          <a className="button button-primary journey-about-button" href="/about/">تعرّف على رواء</a>
         </div>
 
       </div>

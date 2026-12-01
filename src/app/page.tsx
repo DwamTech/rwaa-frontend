@@ -2,6 +2,13 @@ import FamilyJourney from "@/components/FamilyJourney";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
 
+const pagePreviews = [
+  { id: "governance", title: "الحوكمة", eyebrow: "وضوح وثقة", description: "تعرّفوا على وثائق الحوكمة والتقارير المتاحة للجمعية في مساحة مستقلة يسهل الوصول إليها.", href: "/governance/", action: "استكشف الحوكمة" },
+  { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "لقطات ومواد مرئية تقرّب أفكار التنمية الأسرية، مع روابط لقنوات رواء الرسمية.", href: "/videos/", action: "شاهد المرئيات" },
+  { id: "books", title: "كتب", eyebrow: "معرفة تبقى", description: "مساحة لكتب الجمعية وإصداراتها؛ تُضاف المواد إليها عند نشرها.", href: "/books/", action: "استكشف الكتب" },
+  { id: "news", title: "أخبار", eyebrow: "ما يستجد في رواء", description: "تابعوا مستجدات الجمعية وروابط حساباتها الرسمية من صفحة الأخبار.", href: "/news/", action: "تابع الأخبار" },
+];
+
 function LeafIcon() {
   return <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M47 14C25 14 13 24 13 41c0 7 5 12 12 12 17 0 27-14 22-39Z" stroke="currentColor" strokeWidth="2"/><path d="M14 50c7-13 17-21 31-27" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>;
 }
@@ -46,6 +53,22 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {pagePreviews.map((preview) => <section className={`home-preview home-preview-${preview.id}`} id={preview.id} key={preview.id}>
+        <div className="section-shell home-preview-grid">
+          <div className="home-preview-copy">
+            <span className="home-preview-eyebrow">{preview.eyebrow}</span>
+            <h2>{preview.title}</h2>
+            <p>{preview.description}</p>
+            <a href={preview.href} className="home-preview-link">{preview.action}</a>
+          </div>
+          <div className="home-preview-visual" aria-hidden="true">
+            <span className="home-preview-visual-label">جمعية رواء للتنمية الأسرية</span>
+            <strong>{preview.title}</strong>
+            <span className="home-preview-visual-line" />
+          </div>
+        </div>
+      </section>)}
 
       <section className="quote-section" aria-label="ما نؤمن به">
         <div className="section-shell quote-panel">
