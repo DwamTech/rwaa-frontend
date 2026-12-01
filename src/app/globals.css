@@ -213,6 +213,7 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .inner-hero{position:relative;isolation:isolate;overflow:hidden;min-height:440px;background:#123f3d url('/inner-pages-hero.webp') center 78%/cover no-repeat;color:#fff}
 .governance-inner-hero{background-image:url('/governance-library.webp');background-position:center 56%}
 .videos-inner-hero{background-image:url('/videos-hero.webp');background-position:center 60%}
+.books-inner-hero{background-image:url('/books-reading-room.webp');background-position:center 55%}
 .inner-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(270deg,#092f31c9 0%,#0b3d3dae 39%,#103d3b4a 68%,#103d3b08 100%)}
 .inner-hero:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:90px;background:linear-gradient(0deg,#0a343457,transparent)}
 .inner-hero-content{position:relative;padding-top:168px;padding-bottom:88px}
@@ -228,6 +229,15 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .inner-card p{margin:0 0 18px;color:#61776e;font-size:15px;line-height:1.9}
 .inner-card span{margin-top:auto;color:#087d76;font-size:14px;font-weight:800}
 .inner-empty{max-width:660px;margin:0;padding:27px 30px;border:1px solid #dceae4;border-radius:18px;background:#fff;color:#5f776e;font-size:16px;line-height:2}
+.books-page-content{background:radial-gradient(circle at 92% 4%,#e2f2eb,transparent 40%),radial-gradient(circle at 5% 94%,#f1e9d9,transparent 42%),#f9fbf9}
+.books-collection-heading{max-width:720px;padding-right:22px;border-right:3px solid var(--orange)}
+.books-collection-heading h2{margin:6px 0 4px;color:#17463f;font-size:clamp(31px,3.5vw,45px);line-height:1.4}
+.books-collection-heading p{margin:0;color:#56736b;font-size:16px;line-height:1.9}
+.books-collection-display{position:relative;display:grid;place-items:center;min-height:470px;margin-top:32px;padding:36px;overflow:hidden;border:1px solid #d8e7df;border-radius:28px;background:radial-gradient(circle at 50% 20%,#ffffffee,transparent 60%),linear-gradient(145deg,#e7f3ed,#f4f0e7);box-shadow:0 23px 55px #204c3d14}
+.books-collection-display:before{content:"";position:absolute;inset:auto 8% 11%;height:2px;background:linear-gradient(90deg,transparent,#8db8a78c,transparent)}
+.books-collection-display .home-books-art{width:min(900px,100%);filter:drop-shadow(0 18px 25px #143b3450)}
+.books-collection-status{margin:22px 0 0;padding-right:15px;border-right:2px solid #b9cbbd;color:#60766e;font-size:14px;line-height:1.9}
+@media(max-width:760px){.books-inner-hero{background-position:34% 60%}.books-collection-display{min-height:240px;margin-top:24px;padding:20px 12px;border-radius:17px}.books-collection-heading p{font-size:15px}.books-collection-status{font-size:13px}}
 @media(max-width:760px){.inner-hero{min-height:410px;background-position:33% 80%}.governance-inner-hero{background-position:22% 60%}.videos-inner-hero{background-position:10% 60%}.inner-hero:before{background:linear-gradient(270deg,#092f31dd 0%,#0b3d3dba 65%,#103d3b80 100%)}.inner-hero-content{padding-top:142px;padding-bottom:70px}.inner-hero p{font-size:16px}.inner-content{padding:54px 0 68px}.inner-card{min-height:188px;padding:23px}.inner-empty{padding:23px}}
 @media(prefers-reduced-motion:reduce){.inner-card{transition:none}}
 
@@ -333,7 +343,7 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .home-preview-news .home-preview-visual{order:-1;background:linear-gradient(120deg,#073d3a,#127a73 60%,#c48a43)}
 @media(max-width:760px){.home-preview{padding:64px 0}.home-preview-grid,.home-preview-videos .home-preview-grid{grid-template-columns:1fr;gap:27px}.home-preview-copy,.home-preview-videos .home-preview-copy{max-width:none}.home-preview-videos .home-preview-copy{display:block}.home-preview-copy h2{font-size:37px}.home-preview-copy p{font-size:16px}.home-preview-visual,.home-preview-videos .home-preview-visual,.home-preview-news .home-preview-visual{order:0;min-height:245px;padding:26px}.home-preview-videos .home-preview-visual{min-height:280px}.home-video-monitors{gap:8px;padding:20px 13px}.home-video-monitor-frame{padding:3px 3px 7px;border-width:1px;border-radius:6px}.home-video-monitor-play{width:25px;height:25px}.home-video-monitor-play svg{width:13px;height:13px}.home-video-monitor-neck{height:13px}.home-video-monitor-base{height:5px}.home-preview-visual strong{font-size:61px}.home-preview-link,.home-preview-videos .home-preview-link{margin-top:20px}}
 @media(max-width:760px){.home-preview-videos{padding:68px 0 0}.home-preview-videos .home-preview-grid{gap:10px}.home-preview-videos .home-preview-copy{width:calc(100% - 36px)}.home-preview-videos .home-preview-visual{min-height:clamp(175px,34vw,260px)}.home-preview-videos .home-preview-visual:before{bottom:28%}}
-@media(max-width:760px){.home-preview-books{padding:55px 0 30px;background:linear-gradient(180deg,#07332fe8,#0a3837c9 67%,#082f2e8a),url('/books-reading-room.webp') 38% 70%/cover no-repeat}.home-preview-books .home-preview-grid{gap:8px}.home-preview-books .home-preview-copy{width:calc(100% - 36px);padding-right:17px}.home-preview-books .home-preview-copy h2{font-size:42px}.home-books-models{width:calc(100% - 36px);filter:drop-shadow(0 12px 15px #031b1b7a)}.home-books-models img{width:min(330px,90%)}}
+@media(max-width:760px){.home-preview-books{padding:55px 0 30px;background:linear-gradient(180deg,#07332fe8,#0a3837c9 67%,#082f2e8a),url('/books-reading-room.webp') 38% 70%/cover no-repeat}.home-preview-books .home-preview-grid{gap:8px}.home-preview-books .home-preview-copy{width:calc(100% - 36px);padding-right:17px}.home-preview-books .home-preview-copy h2{font-size:42px}.home-books-models{width:calc(100% - 36px);filter:drop-shadow(0 12px 15px #031b1b7a)}.home-books-models .home-books-art{width:min(330px,90%)}}
 @media(max-width:760px){.videos-library-monitors{min-height:clamp(190px,38vw,260px);margin-top:22px}.videos-library-monitors .home-video-monitors{gap:8px;padding:20px 12px}}
 @media(prefers-reduced-motion:reduce){.home-preview-link,.home-preview-videos .home-preview-visual,.home-video-monitor{transition:none}}
 

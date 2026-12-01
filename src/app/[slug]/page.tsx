@@ -4,6 +4,7 @@ import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
 import GovernanceDocuments from "@/components/GovernanceDocuments";
 import VideosGallery from "@/components/VideosGallery";
+import BooksCollection from "@/components/BooksCollection";
 
 type PageLink = { title: string; description: string; href: string; action: string; external?: boolean };
 type PageDetails = { eyebrow: string; title: string; description: string; links: PageLink[]; empty?: string };
@@ -35,7 +36,6 @@ const pages: Record<string, PageDetails> = {
     title: "كتب",
     description: "مساحة مخصصة لكتب الجمعية وإصداراتها.",
     links: [],
-    empty: "لا توجد كتب مضافة إلى الموقع حاليًا. ستظهر هنا عند نشرها.",
   },
   news: {
     eyebrow: "آخر المستجدات",
@@ -69,14 +69,14 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
   return (
     <main className="inner-page">
       <FloatingHeader />
-      <section className={`inner-hero${slug === "governance" ? " governance-inner-hero" : slug === "videos" ? " videos-inner-hero" : ""}`}>
+      <section className={`inner-hero${slug === "governance" ? " governance-inner-hero" : slug === "videos" ? " videos-inner-hero" : slug === "books" ? " books-inner-hero" : ""}`}>
         <div className="section-shell inner-hero-content">
           <span className="inner-eyebrow">{page.eyebrow}</span>
           <h1>{page.title}</h1>
           <p>{page.description}</p>
         </div>
       </section>
-      <section className={`inner-content${slug === "governance" ? " governance-page-content" : slug === "videos" ? " videos-page-content" : ""}`}>
+      <section className={`inner-content${slug === "governance" ? " governance-page-content" : slug === "videos" ? " videos-page-content" : slug === "books" ? " books-page-content" : ""}`}>
         <div className="section-shell">
           {slug === "governance" && <>
             <div className="governance-page-heading">
@@ -87,6 +87,7 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
             <GovernanceDocuments />
           </>}
           {slug === "videos" && <VideosGallery />}
+          {slug === "books" && <BooksCollection />}
           {page.links.length > 0 && <div className="inner-card-grid">
             {page.links.map((link) => <a className="inner-card" href={link.href} key={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>
               <h2>{link.title}</h2>

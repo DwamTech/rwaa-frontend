@@ -3,6 +3,7 @@ import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
 import GovernanceDocuments from "@/components/GovernanceDocuments";
 import VideoMonitors from "@/components/VideoMonitors";
+import BookShowcase from "@/components/BookShowcase";
 
 const pagePreviews = [
   { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "مساحة لقصص ومحتوى مرئي يقرّب أفكار التنمية الأسرية، وتُضاف إليها أعمال رواء عند نشرها.", href: "/videos/", action: "استكشف المرئيات" },
@@ -76,7 +77,7 @@ export default function Home() {
           </div>
           {preview.id === "videos" ? <div className="home-preview-visual">
             <VideoMonitors />
-          </div> : preview.id === "books" ? <div className="home-books-models" aria-hidden="true"><div className="home-books-art"><img src="/books-3d.webp" alt="" loading="lazy" />{[0, 1, 2].map((book) => <span className={`home-book-brand home-book-brand-${book + 1}`} key={book}><span className="home-book-brand-mark"><img src="/logo-transparent.png" alt="" /></span><span className="home-book-brand-name">جمعية رواء<small>للتنمية الأسرية</small></span></span>)}</div></div> : <div className="home-preview-visual" aria-hidden="true">
+          </div> : preview.id === "books" ? <div className="home-books-models" aria-hidden="true"><BookShowcase /></div> : <div className="home-preview-visual" aria-hidden="true">
             <span className="home-preview-visual-label">جمعية رواء للتنمية الأسرية</span>
             <strong>{preview.title}</strong>
             <span className="home-preview-visual-line" />
