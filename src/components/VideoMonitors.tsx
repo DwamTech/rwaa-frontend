@@ -11,7 +11,7 @@ export default function VideoMonitors() {
         <div className="home-video-monitor-frame">
           <div className="home-video-monitor-screen">
             <img src={poster} alt="" loading="lazy" />
-            <span className="home-video-monitor-play"><svg viewBox="0 0 32 32" fill="none"><path d="m12 7 15 9-15 9V7Z" fill="currentColor" /></svg></span>
+            {video && <span className="home-video-monitor-play"><svg viewBox="0 0 32 32" fill="none"><path d="m12 7 15 9-15 9V7Z" fill="currentColor" /></svg></span>}
             {video && <span className="home-video-monitor-caption">{video.title}</span>}
           </div>
         </div>
