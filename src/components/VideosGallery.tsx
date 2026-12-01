@@ -1,11 +1,4 @@
-type VideoItem = {
-  title: string;
-  description: string;
-  poster?: string;
-} & ({ kind: "youtube"; id: string } | { kind: "file"; src: string });
-
-// Add published videos here; the page switches from its empty state to the gallery automatically.
-const videos: VideoItem[] = [];
+import { videos } from "@/data/videos";
 
 export default function VideosGallery() {
   return <div className="videos-library">

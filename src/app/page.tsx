@@ -2,6 +2,7 @@ import FamilyJourney from "@/components/FamilyJourney";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
 import GovernanceDocuments from "@/components/GovernanceDocuments";
+import VideoMonitors from "@/components/VideoMonitors";
 
 const pagePreviews = [
   { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "مساحة لقصص ومحتوى مرئي يقرّب أفكار التنمية الأسرية، وتُضاف إليها أعمال رواء عند نشرها.", href: "/videos/", action: "استكشف المرئيات" },
@@ -74,10 +75,8 @@ export default function Home() {
             <a href={preview.href} className="home-preview-link">{preview.action}</a>
           </div>
           {preview.id === "videos" ? <a className="home-preview-visual" href={preview.href} aria-label="استكشف صفحة المرئيات">
-            <span className="home-preview-video-play" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m18 12 20 12-20 12V12Z" fill="currentColor" /></svg></span>
-            <span className="home-preview-visual-label">حكايات تُروى بالصورة</span>
-            <strong>{preview.title}</strong>
-            <span className="home-preview-visual-line" />
+            <span className="home-video-stage-label">مرئيات رواء</span>
+            <VideoMonitors />
           </a> : <div className="home-preview-visual" aria-hidden="true">
             <span className="home-preview-visual-label">جمعية رواء للتنمية الأسرية</span>
             <strong>{preview.title}</strong>

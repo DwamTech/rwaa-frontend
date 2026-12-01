@@ -278,18 +278,30 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .home-preview-videos .home-preview-copy p{color:#d3e9e2}
 .home-preview-videos .home-preview-link{border-color:#f79b20;background:#f79b20;color:#243631}
 .home-preview-videos .home-preview-link:hover,.home-preview-videos .home-preview-link:focus-visible{background:#ffb449;box-shadow:0 12px 25px #f79b2038}
-.home-preview-videos .home-preview-visual{min-height:430px;background:linear-gradient(0deg,#062d2bd9 0%,#0a4d4314 58%),url('/videos-hero.webp') center 60%/cover;transition:transform .35s ease,box-shadow .35s ease}
+.home-preview-videos .home-preview-visual{min-height:430px;background:radial-gradient(circle at 50% 20%,#24877c73,transparent 58%),linear-gradient(145deg,#0a625b,#052f2e);transition:transform .35s ease,box-shadow .35s ease}
 .home-preview-videos .home-preview-visual:hover,.home-preview-videos .home-preview-visual:focus-visible{transform:translateY(-5px);box-shadow:0 28px 60px #001b1a5e}
 .home-preview-videos .home-preview-visual:focus-visible{outline:3px solid #f79b20;outline-offset:4px}
 .home-preview-videos .home-preview-visual:before{display:none}
-.home-preview-videos .home-preview-visual-label{color:#e4f6f0}
-.home-preview-video-play{position:absolute;top:39%;left:50%;display:grid;place-items:center;width:82px;height:82px;border:1px solid #ffffffa8;border-radius:50%;background:#fdfdffdb;color:#0b8178;box-shadow:0 0 0 12px #ffffff24,0 18px 45px #08282455;transform:translate(-50%,-50%);transition:transform .35s ease,background .35s ease}
-.home-preview-video-play svg{width:34px;height:34px;margin-left:3px}
-.home-preview-videos .home-preview-visual:hover .home-preview-video-play,.home-preview-videos .home-preview-visual:focus-visible .home-preview-video-play{transform:translate(-50%,-50%) scale(1.08);background:#fff}
+.home-video-stage-label{position:absolute;z-index:3;top:23px;right:25px;color:#dff5ee;font-size:13px;font-weight:800}
+.home-video-monitors{position:absolute;inset:0;z-index:2}
+.home-video-monitor{position:absolute;width:34%;filter:drop-shadow(0 17px 19px #001c1c8a);transition:transform .35s ease}
+.home-video-monitor-1{top:32%;left:3%;transform:perspective(700px) rotateY(8deg) rotate(-3deg)}
+.home-video-monitor-2{z-index:2;top:24%;left:28%;width:44%}
+.home-video-monitor-3{top:32%;right:3%;transform:perspective(700px) rotateY(-8deg) rotate(3deg)}
+.home-preview-videos .home-preview-visual:hover .home-video-monitor-2,.home-preview-videos .home-preview-visual:focus-visible .home-video-monitor-2{transform:translateY(-7px)}
+.home-video-monitor-frame{padding:6px 6px 12px;border:2px solid #526563;border-radius:10px;background:linear-gradient(145deg,#172b2a,#071817);box-shadow:inset 0 1px 0 #a8c4bd69,0 5px 13px #001d1d73}
+.home-video-monitor-screen{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:3px;background:#134d49}
+.home-video-monitor-screen:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#022d2c87,transparent 60%);pointer-events:none}
+.home-video-monitor-screen img{width:100%;height:100%;object-fit:cover}
+.home-video-monitor-play{position:absolute;z-index:1;top:50%;left:50%;display:grid;place-items:center;width:37px;height:37px;border:1px solid #ffffffc2;border-radius:50%;background:#fdfdffe0;color:#0b8178;transform:translate(-50%,-50%)}
+.home-video-monitor-play svg{width:19px;height:19px;margin-left:2px}
+.home-video-monitor-caption{position:absolute;z-index:1;right:9px;bottom:6px;max-width:calc(100% - 18px);overflow:hidden;color:#fff;font-size:10px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.home-video-monitor-neck{display:block;width:14%;height:24px;margin:auto;background:linear-gradient(90deg,#64736e,#c6d1ca 48%,#5f6d69)}
+.home-video-monitor-base{display:block;width:45%;height:7px;margin:auto;border-radius:50% 50% 4px 4px;background:linear-gradient(#aab7af,#52625f);box-shadow:0 3px 7px #001b1b8f}
 .home-preview-books .home-preview-visual{background:linear-gradient(0deg,#2d332ec9,#796b4b33),url('/family-together.webp') center 65%/cover}
 .home-preview-news .home-preview-visual{order:-1;background:linear-gradient(120deg,#073d3a,#127a73 60%,#c48a43)}
-@media(max-width:760px){.home-preview{padding:64px 0}.home-preview-grid,.home-preview-videos .home-preview-grid{grid-template-columns:1fr;gap:27px}.home-preview-copy,.home-preview-videos .home-preview-copy{max-width:none}.home-preview-copy h2{font-size:37px}.home-preview-copy p{font-size:16px}.home-preview-visual,.home-preview-videos .home-preview-visual,.home-preview-news .home-preview-visual{order:0;min-height:245px;padding:26px}.home-preview-videos .home-preview-visual{min-height:310px}.home-preview-video-play{width:66px;height:66px}.home-preview-visual strong{font-size:61px}.home-preview-link{margin-top:20px}}
-@media(prefers-reduced-motion:reduce){.home-preview-link,.home-preview-videos .home-preview-visual,.home-preview-video-play{transition:none}}
+@media(max-width:760px){.home-preview{padding:64px 0}.home-preview-grid,.home-preview-videos .home-preview-grid{grid-template-columns:1fr;gap:27px}.home-preview-copy,.home-preview-videos .home-preview-copy{max-width:none}.home-preview-copy h2{font-size:37px}.home-preview-copy p{font-size:16px}.home-preview-visual,.home-preview-videos .home-preview-visual,.home-preview-news .home-preview-visual{order:0;min-height:245px;padding:26px}.home-preview-videos .home-preview-visual{min-height:310px}.home-video-monitor-1,.home-video-monitor-3{top:35%}.home-video-monitor-2{top:27%}.home-video-monitor-play{width:29px;height:29px}.home-video-monitor-play svg{width:15px;height:15px}.home-video-monitor-neck{height:16px}.home-preview-visual strong{font-size:61px}.home-preview-link{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.home-preview-link,.home-preview-videos .home-preview-visual,.home-video-monitor{transition:none}}
 
 /* Governance files appear as a curated PDF library on the homepage and its page. */
 .governance-showcase{padding:100px 0 105px;background:linear-gradient(90deg,#fffcf169 0%,#f8fcf4cf 55%,#f8fcf3e6 100%),url('/governance-atrium.webp') center/cover no-repeat}
