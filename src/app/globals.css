@@ -212,6 +212,7 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .inner-page{min-height:100vh;display:flex;flex-direction:column}
 .inner-hero{position:relative;isolation:isolate;overflow:hidden;min-height:440px;background:#123f3d url('/inner-pages-hero.webp') center 78%/cover no-repeat;color:#fff}
 .governance-inner-hero{background-image:url('/governance-library.webp');background-position:center 56%}
+.videos-inner-hero{background-image:url('/videos-hero.webp');background-position:center 60%}
 .inner-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(270deg,#092f31c9 0%,#0b3d3dae 39%,#103d3b4a 68%,#103d3b08 100%)}
 .inner-hero:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:90px;background:linear-gradient(0deg,#0a343457,transparent)}
 .inner-hero-content{position:relative;padding-top:168px;padding-bottom:88px}
@@ -227,7 +228,7 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .inner-card p{margin:0 0 18px;color:#61776e;font-size:15px;line-height:1.9}
 .inner-card span{margin-top:auto;color:#087d76;font-size:14px;font-weight:800}
 .inner-empty{max-width:660px;margin:0;padding:27px 30px;border:1px solid #dceae4;border-radius:18px;background:#fff;color:#5f776e;font-size:16px;line-height:2}
-@media(max-width:760px){.inner-hero{min-height:410px;background-position:33% 80%}.governance-inner-hero{background-position:22% 60%}.inner-hero:before{background:linear-gradient(270deg,#092f31dd 0%,#0b3d3dba 65%,#103d3b80 100%)}.inner-hero-content{padding-top:142px;padding-bottom:70px}.inner-hero p{font-size:16px}.inner-content{padding:54px 0 68px}.inner-card{min-height:188px;padding:23px}.inner-empty{padding:23px}}
+@media(max-width:760px){.inner-hero{min-height:410px;background-position:33% 80%}.governance-inner-hero{background-position:22% 60%}.videos-inner-hero{background-position:10% 60%}.inner-hero:before{background:linear-gradient(270deg,#092f31dd 0%,#0b3d3dba 65%,#103d3b80 100%)}.inner-hero-content{padding-top:142px;padding-bottom:70px}.inner-hero p{font-size:16px}.inner-content{padding:54px 0 68px}.inner-card{min-height:188px;padding:23px}.inner-empty{padding:23px}}
 @media(prefers-reduced-motion:reduce){.inner-card{transition:none}}
 
 /* Homepage introductions for the pages in the main navigation. */

@@ -71,7 +71,7 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
   return (
     <main className="inner-page">
       <FloatingHeader />
-      <section className={`inner-hero${slug === "governance" ? " governance-inner-hero" : ""}`}>
+      <section className={`inner-hero${slug === "governance" ? " governance-inner-hero" : slug === "videos" ? " videos-inner-hero" : ""}`}>
         <div className="section-shell inner-hero-content">
           <span className="inner-eyebrow">{page.eyebrow}</span>
           <h1>{page.title}</h1>
