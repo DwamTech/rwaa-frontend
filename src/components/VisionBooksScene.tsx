@@ -33,7 +33,7 @@ function RisingWords({ text }: { text: string }) {
   return <span className="vision-rising-words" aria-label={text}>{text.split(" ").map((word, index) => <span className="vision-rising-word" aria-hidden="true" style={{ "--word-delay": `${index * 85}ms` } as CSSProperties} key={`${word}-${index}`}>{word}</span>)}</span>;
 }
 
-function OpenBook() {
+function OpenBook({ title }: { title: string }) {
   return <div className="vision-open-book" aria-hidden="true">
     <img className="vision-book-open-photo" src="/vision-open-book.webp" alt="" />
     <img className="vision-book-closed-photo" src="/vision-closed-book.webp" alt="" />
@@ -42,6 +42,7 @@ function OpenBook() {
     <span className="vision-book-flutter vision-book-flutter-three" />
     <span className="vision-book-flutter vision-book-flutter-four" />
     <span className="vision-book-flutter vision-book-flutter-five" />
+    <span className="vision-book-glyphs">{Array.from(title).map((letter, index, letters) => <span className="vision-book-glyph" style={{ "--glyph-x": `${(index - (letters.length - 1) / 2) * 25}px`, "--glyph-mid-x": `${(index - (letters.length - 1) / 2) * 16}px`, "--glyph-delay": `${index * 75}ms` } as CSSProperties} key={`${letter}-${index}`}>{letter}</span>)}</span>
   </div>;
 }
 
@@ -84,7 +85,7 @@ export default function VisionBooksScene() {
             <h3><RisingWords text={chapter.title} /></h3>
             {"text" in chapter ? <p><RisingWords text={chapter.text} /></p> : <ul>{chapter.goals.map((goal, goalIndex) => <li style={{ "--goal-delay": `${goalIndex * 170}ms` } as CSSProperties} key={goal}>{goal}</li>)}</ul>}
           </div>
-          <OpenBook />
+          <OpenBook title={chapter.title} />
         </article>)}
       </div>
     </div>
