@@ -54,10 +54,20 @@ export default function Home() {
 
       <section className="quote-section" aria-labelledby="giving-title">
         <div className="section-shell quote-panel">
-          <div className="quote-content">
-            <span className="quote-kicker">ساهموا مع رواء</span>
-            <h2 id="giving-title">عطاؤكم ينمّي <strong>أسرةً ومستقبلًا</strong></h2>
-            <p>اختاروا مجال الدعم المناسب، ثم انسخوا رقم الآيبان لإتمام مساهمتكم البنكية بسهولة.</p>
+          <div className="giving-header">
+            <div className="quote-content">
+              <span className="quote-kicker">ساهموا مع رواء</span>
+              <h2 id="giving-title">عطاؤكم ينمّي <strong>أسرةً ومستقبلًا</strong></h2>
+              <p>اختاروا مجال الدعم المناسب، ثم انسخوا رقم الآيبان لإتمام مساهمتكم البنكية بسهولة.</p>
+            </div>
+            <div className="giving-card-scene" aria-hidden="true">
+              <div className="giving-card-glow" />
+              <div className="giving-card">
+                <div className="giving-card-top"><span>بطاقة العطاء</span><img src="/logo-transparent.png" alt="" /></div>
+                <span className="giving-card-chip"><i /><i /><i /><i /></span>
+                <div className="giving-card-bottom"><strong>رواء</strong><span>للتنمية الأسرية</span></div>
+              </div>
+            </div>
           </div>
           <div className="quote-ornament" aria-hidden="true"><span /><span /><span /></div>
           <BankAccounts />

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 const banks = [
   {
     name: "مصرف الراجحي",
-    mark: "الراجحي",
+    logo: "/social/alrajhi-logo.svg",
     className: "rajhi",
     accounts: [
       { name: "العام", iban: "SA8680000103608010548002" },
@@ -16,7 +16,7 @@ const banks = [
   },
   {
     name: "البنك الأهلي السعودي",
-    mark: "SNB",
+    logo: "/social/snb-logo.svg",
     className: "snb",
     accounts: [{ name: "العام", iban: "SA9010000001600000760107" }],
   },
@@ -58,7 +58,7 @@ export default function BankAccounts() {
     </div>
     <div className="bank-groups">
       {banks.map((bank) => <div className={`bank-group bank-group-${bank.className}`} key={bank.className}>
-        <div className="bank-group-heading"><span className="bank-mark" aria-hidden="true">{bank.mark}</span><h3>{bank.name}</h3></div>
+        <div className="bank-group-heading"><img className="bank-logo" src={bank.logo} alt="" /><h3>{bank.name}</h3></div>
         <div className="bank-account-grid">
           {bank.accounts.map((account) => {
             const key = `${bank.className}-${account.name}`;
