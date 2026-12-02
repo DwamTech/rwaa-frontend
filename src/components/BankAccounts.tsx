@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const banks = [
   {
@@ -24,6 +24,22 @@ const banks = [
 
 export default function BankAccounts() {
   const [copied, setCopied] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !sectionRef.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.1 });
+    observer.observe(sectionRef.current);
+    setReady(true);
+    return () => observer.disconnect();
+  }, []);
 
   async function copyIban(iban: string, key: string) {
     try {
@@ -35,10 +51,10 @@ export default function BankAccounts() {
     }
   }
 
-  return <div className="bank-accounts" aria-labelledby="bank-accounts-title">
+  return <div ref={sectionRef} className={`bank-accounts${ready ? " is-ready" : ""}${visible ? " is-visible" : ""}`} aria-labelledby="bank-accounts-title">
     <div className="bank-accounts-heading">
-      <div><span className="bank-accounts-eyebrow">ساهموا في الأثر</span><h2 id="bank-accounts-title">الحسابات البنكية</h2></div>
-      <p>اختاروا الحساب المناسب وانسخوا رقم الآيبان بضغطة واحدة.</p>
+      <div><span className="bank-accounts-eyebrow">طرق المساهمة</span><h2 id="bank-accounts-title">الحسابات البنكية</h2></div>
+      <p>حسابات لمجالات دعم مختلفة، متاحة للنسخ مباشرة.</p>
     </div>
     <div className="bank-groups">
       {banks.map((bank) => <div className={`bank-group bank-group-${bank.className}`} key={bank.className}>

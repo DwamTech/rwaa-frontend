@@ -52,12 +52,12 @@ export default function Home() {
         </div>
       </section>)}
 
-      <section className="quote-section" aria-label="ما نؤمن به">
+      <section className="quote-section" aria-labelledby="giving-title">
         <div className="section-shell quote-panel">
           <div className="quote-content">
-            <span className="quote-kicker">إيماننا بالأسرة</span>
-            <blockquote><p>نؤمن أن <strong>كل أسرة تستحق فرصة للنمو،</strong> وكل خطوة نحو وعي أكبر تصنع فارقًا.</p></blockquote>
-            <span className="quote-credit">جمعية رواء للتنمية الأسرية</span>
+            <span className="quote-kicker">ساهموا مع رواء</span>
+            <h2 id="giving-title">عطاؤكم ينمّي <strong>أسرةً ومستقبلًا</strong></h2>
+            <p>اختاروا مجال الدعم المناسب، ثم انسخوا رقم الآيبان لإتمام مساهمتكم البنكية بسهولة.</p>
           </div>
           <div className="quote-ornament" aria-hidden="true"><span /><span /><span /></div>
           <BankAccounts />
