@@ -36,7 +36,6 @@ function RisingWords({ text }: { text: string }) {
 function OpenBook({ title }: { title: string }) {
   return <div className="vision-open-book" aria-hidden="true">
     <img className="vision-book-open-photo" src="/vision-open-book.webp" alt="" />
-    <img className="vision-book-closed-photo" src="/vision-closed-book.webp" alt="" />
     <span className="vision-book-flutter vision-book-flutter-one" />
     <span className="vision-book-flutter vision-book-flutter-two" />
     <span className="vision-book-flutter vision-book-flutter-three" />
