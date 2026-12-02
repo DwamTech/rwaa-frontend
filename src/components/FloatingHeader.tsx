@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-type IconName = "home" | "family" | "programs" | "news" | "editions" | "video" | "files" | "join" | "member" | "volunteer" | "careers" | "track";
+type IconName = "home" | "family" | "programs" | "news" | "contact" | "editions" | "video" | "files" | "join" | "member" | "volunteer" | "careers" | "track";
 
 function NavIcon({ name }: { name: IconName }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -11,6 +11,7 @@ function NavIcon({ name }: { name: IconName }) {
     family: <><circle cx="8" cy="7" r="2" /><circle cx="16" cy="7" r="2" /><path d="M3 19v-3a5 5 0 0 1 10 0v3H3Zm10 0h8v-3a5 5 0 0 0-8-4" /></>,
     programs: <><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M3 9h18M8 2v4m8-4v4M8 14h3m-3 3h6" /></>,
     news: <><path d="M4 4h13a2 2 0 0 1 2 2v13H6a2 2 0 0 1-2-2V4Z" /><path d="M19 8h1a1 1 0 0 1 1 1v9a1 1 0 0 1-2 0M8 9h7M8 13h7M8 17h4" /></>,
+    contact: <><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3-.6L4 20l1.6-5.2a8 8 0 0 1-.6-3.3 7.5 7.5 0 0 1 15 0Z" /><path d="M9 11.5h7m-7 3h4" /></>,
     editions: <><path d="M12 6c-2.5-1.5-5-2-9-1v14c4-1 6.5-.5 9 1 2.5-1.5 5-2 9-1V5c-4-1-6.5-.5-9 1Zm0 0v14" /></>,
     video: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m10 9 5 3-5 3V9Z" /></>,
     files: <><path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm7 0v5h4M9 13h6m-6 4h6" /></>,
@@ -28,6 +29,7 @@ const mainLinks = [
   { href: "/about/", label: "من نحن", icon: "family" },
   { href: "/programs/", label: "البرامج والأنشطة", icon: "programs" },
   { href: "/news/", label: "أخبارنا", icon: "news" },
+  { href: "/contact/", label: "تواصل معنا", icon: "contact" },
 ];
 
 const editions = [
