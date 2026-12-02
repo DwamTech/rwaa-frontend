@@ -43,7 +43,6 @@ export default function ContactPage() {
           <p>تابعوا أخبارنا وقصصنا، تواصلوا معنا مباشرة، أو تعرّفوا على مواقع رواء وأكاديمياتها.</p>
           <a href="#social-channels" className="contact-hero-link">استكشفوا قنواتنا <ArrowIcon /></a>
         </div>
-        <div className="contact-hero-emblem" aria-hidden="true"><span className="contact-emblem-ring" /><img src="/logo-transparent.png" alt="" /><span className="contact-emblem-caption">رواء تجمعنا</span></div>
       </div>
     </section>
 
