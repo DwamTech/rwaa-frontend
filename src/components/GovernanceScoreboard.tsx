@@ -11,6 +11,7 @@ const indicators = [
 export default function GovernanceScoreboard() {
   const boardRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
     const board = boardRef.current;
@@ -21,17 +22,36 @@ export default function GovernanceScoreboard() {
     }
 
     let frame = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start = performance.now();
-      const animate = (now: number) => {
-        const elapsed = Math.min((now - start) / 1750, 1);
-        setProgress(1 - (1 - elapsed) ** 3);
-        if (elapsed < 1) frame = requestAnimationFrame(animate);
-      };
+    let running = false;
+    let cycleStart = 0;
+    let lastPaint = 0;
+    const animate = (now: number) => {
+      if (!cycleStart) cycleStart = now;
+      const phase = (now - cycleStart) % 6800;
+      const nextProgress = phase < 2200
+        ? 1 - (1 - phase / 2200) ** 3
+        : phase < 5600
+          ? 1
+          : (1 - (phase - 5600) / 1200) ** 3;
+      if (now - lastPaint > 32) {
+        setProgress(nextProgress);
+        lastPaint = now;
+      }
       frame = requestAnimationFrame(animate);
-    }, { threshold: 0.2 });
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) {
+        running = true;
+        cycleStart = 0;
+        setActive(true);
+        frame = requestAnimationFrame(animate);
+      } else if (!entry.isIntersecting && running) {
+        running = false;
+        cancelAnimationFrame(frame);
+        setActive(false);
+        setProgress(1);
+      }
+    }, { threshold: 0.15 });
     observer.observe(board);
     return () => {
       observer.disconnect();
@@ -39,7 +59,7 @@ export default function GovernanceScoreboard() {
     };
   }, []);
 
-  return <div className={`governance-scoreboard${progress > 0 ? " is-active" : ""}`} ref={boardRef} role="group" aria-label="نتائج تقييم الحوكمة لعام 2025">
+  return <div className={`governance-scoreboard${active ? " is-active" : ""}`} ref={boardRef} role="group" aria-label="نتائج تقييم الحوكمة لعام 2025">
     <div className="governance-score-primary" role="group" aria-label="نتيجة تقييم الحوكمة للجمعيات المتوسطة: 95.85 من 100">
       <span className="governance-score-eyebrow">النتيجة العامة</span>
       <div className="governance-score-ring governance-score-ring-primary" style={{ "--score": `${95.85 * progress}%` } as CSSProperties}>

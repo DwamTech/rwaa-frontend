@@ -466,8 +466,9 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 @media(prefers-reduced-motion:reduce){.governance-showcase:before,.governance-files.is-visible .governance-file{animation:none}.governance-file,.governance-page-link,.governance-file-cover:after,.governance-file-cover svg{transition:none}.governance-files.is-ready:not(.is-visible) .governance-file{opacity:1;transform:none}}
 
 /* National Center governance results on the homepage. */
-.governance-showcase{padding:78px 0 84px;background:radial-gradient(circle at 8% 8%,#5ab9cc1c,transparent 32%),radial-gradient(circle at 90% 90%,#29bcae1e,transparent 35%),linear-gradient(145deg,#f8fcfb,#eaf5f4)}
-.governance-showcase:before{right:-190px;top:-270px;width:530px;height:530px;border-color:#0b647018;border-radius:50%;box-shadow:0 0 0 62px #177d8808,0 0 0 124px #177d8805;animation:none}
+.governance-showcase{padding:78px 0 84px;background:radial-gradient(ellipse at 10% 75%,#7fc6d027,transparent 38%),radial-gradient(circle at 88% 5%,#5bd2c734,transparent 36%),linear-gradient(125deg,#fbfdfc 0%,#e9f7f4 53%,#e8f2f7 100%)}
+.governance-showcase:before{right:-190px;top:-270px;width:530px;height:530px;border-color:#0b647028;border-radius:50%;box-shadow:0 0 0 62px #177d880b,0 0 0 124px #4385d108;animation:none}
+.governance-showcase:after{content:"";position:absolute;z-index:0;inset:0;opacity:.3;background-image:radial-gradient(#0c6471 1px,transparent 1.5px);background-size:30px 30px;mask-image:radial-gradient(ellipse at 8% 82%,#000 0,transparent 43%);pointer-events:none}
 .governance-showcase-heading{align-items:center;margin-bottom:27px}
 .governance-showcase-heading-copy{max-width:670px}
 .governance-showcase-kicker{display:inline-flex;align-items:center;gap:9px;color:#118e8c;font-size:13px;font-weight:900}.governance-showcase-kicker:before{content:"";width:23px;height:2px;background:#3a85d1}
