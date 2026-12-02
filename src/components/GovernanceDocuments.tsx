@@ -27,11 +27,18 @@ export default function GovernanceDocuments() {
 
   return <div ref={listRef} className={`governance-files${ready ? " is-ready" : ""}${visible ? " is-visible" : ""}`}>
     {files.map((file) => <a className="governance-file" href={file.href} key={file.href} target="_blank" rel="noopener noreferrer" aria-label={`عرض ${file.title} بصيغة PDF`}>
-      <div className="governance-file-cover" aria-hidden="true">
-        <span className="governance-cover-brand">رواء <small>للتنمية الأسرية</small></span>
-        <span className="governance-cover-year">{file.year}</span>
-        <svg viewBox="0 0 64 64" fill="none"><path d="M17 7h21l10 10v38H17a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z" stroke="currentColor" strokeWidth="2"/><path d="M38 7v11h10M22 31h20M22 39h20M22 47h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-        <span className="governance-cover-format">PDF</span>
+      <div className={`governance-file-cover ${file.type === "حوكمة" ? "governance-file-cover-score" : "governance-file-cover-report"}`} aria-hidden="true">
+        <div className="governance-cover-paper">
+          <div className="governance-cover-paper-head">
+            <img src={file.type === "حوكمة" ? "/social/national-center-transparent.png" : "/logo-transparent.png"} alt="" />
+            <span>{file.year}</span>
+          </div>
+          <span className="governance-cover-paper-rule" />
+          <strong>{file.type === "حوكمة" ? "درجة الحوكمة" : "التقرير السنوي"}</strong>
+          <span className="governance-cover-paper-name">جمعية رواء للتنمية الأسرية</span>
+          {file.type === "حوكمة" ? <span className="governance-cover-paper-score">95.85<small>درجة التقييم</small></span> : <span className="governance-cover-paper-report-art"><i /><i /><i /></span>}
+          <span className="governance-cover-paper-foot">{file.year}<b>PDF</b></span>
+        </div>
       </div>
       <div className="governance-file-info">
         <span className="governance-file-type">{file.type}</span>
