@@ -39,7 +39,7 @@ export default function GovernanceScoreboard() {
     };
   }, []);
 
-  return <div className="governance-scoreboard" ref={boardRef} role="group" aria-label="نتائج تقييم الحوكمة لعام 2025">
+  return <div className={`governance-scoreboard${progress > 0 ? " is-active" : ""}`} ref={boardRef} role="group" aria-label="نتائج تقييم الحوكمة لعام 2025">
     <div className="governance-score-primary" role="group" aria-label="نتيجة تقييم الحوكمة للجمعيات المتوسطة: 95.85 من 100">
       <span className="governance-score-eyebrow">النتيجة العامة</span>
       <div className="governance-score-ring governance-score-ring-primary" style={{ "--score": `${95.85 * progress}%` } as CSSProperties}>
