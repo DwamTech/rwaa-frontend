@@ -40,6 +40,8 @@ function OpenBook() {
     <span className="vision-book-flutter vision-book-flutter-one" />
     <span className="vision-book-flutter vision-book-flutter-two" />
     <span className="vision-book-flutter vision-book-flutter-three" />
+    <span className="vision-book-flutter vision-book-flutter-four" />
+    <span className="vision-book-flutter vision-book-flutter-five" />
   </div>;
 }
 
@@ -61,11 +63,11 @@ export default function VisionBooksScene() {
   }, []);
 
   return <section className={`vision-scene${visible ? " is-visible" : ""}`} id="focus" aria-labelledby="vision-scene-title">
-    <img className="vision-scene-photo" src="/vision-family-reading.webp" alt="أب وأم يقرآن كتابًا مفتوحًا لطفليهما في المنزل" loading="lazy" />
+    <img className="vision-scene-photo" src="/vision-family-reading-covered.webp" alt="أب وأم يقرآن كتابًا مفتوحًا لطفليهما في المنزل" loading="lazy" />
     <div className="vision-scene-glow" aria-hidden="true" />
     <div className="section-shell vision-scene-intro">
       <div className="vision-scene-heading">
-        <span className="vision-scene-kicker">من كتاب رواء</span>
+        {/* <span className="vision-scene-kicker">من كتاب رواء</span> */}
         <h2 id="vision-scene-title">من البيت تبدأ <em>حكاية الأثر</em></h2>
         <p>نقرأ مع الأسرة صفحة اليوم، ونكتب معها مستقبلًا أكثر وعيًا وتماسكًا. في كل فصل من حكايتنا رؤية تقودنا، ورسالة نعمل بها، وأهداف تتحول إلى أثر.</p>
         <span className="vision-scene-rule" aria-hidden="true" />
@@ -78,7 +80,7 @@ export default function VisionBooksScene() {
         {chapters.map((chapter, index) => <article className={`vision-chapter vision-chapter-${chapter.tone}`} style={{ "--chapter-delay": `${index * 2.2}s` } as CSSProperties} key={chapter.title}>
           <div className="vision-chapter-light" aria-hidden="true" />
           <div className="vision-chapter-copy">
-            <span className="vision-chapter-number">{chapter.number} / رواء</span>
+            {/* <span className="vision-chapter-number">{chapter.number} / رواء</span> */}
             <h3><RisingWords text={chapter.title} /></h3>
             {"text" in chapter ? <p><RisingWords text={chapter.text} /></p> : <ul>{chapter.goals.map((goal, goalIndex) => <li style={{ "--goal-delay": `${goalIndex * 170}ms` } as CSSProperties} key={goal}>{goal}</li>)}</ul>}
           </div>
