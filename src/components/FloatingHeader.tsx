@@ -29,7 +29,6 @@ const mainLinks = [
   { href: "/about/", label: "من نحن", icon: "family" },
   { href: "/programs/", label: "البرامج والأنشطة", icon: "programs" },
   { href: "/news/", label: "أخبارنا", icon: "news" },
-  { href: "/contact/", label: "تواصل معنا", icon: "contact" },
 ];
 
 const editions = [
@@ -86,11 +85,14 @@ export default function FloatingHeader() {
           </div>
         </nav>
 
-        <div className={`rawaa-nav-dropdown rawaa-join-dropdown${openDropdown === "join" ? " is-open" : ""}`} onMouseEnter={() => setOpenDropdown("join")} onMouseLeave={() => setOpenDropdown(null)} onFocus={() => setOpenDropdown("join")} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null); }}>
-          <button type="button" className="rawaa-join-trigger" aria-haspopup="true" aria-expanded={openDropdown === "join"} onMouseDown={(event) => event.preventDefault()}><NavIcon name="join" />انضم إلينا <span className="rawaa-chevron" aria-hidden="true" /></button>
-          <div className="rawaa-nav-panel rawaa-join-panel">
-            <span className="rawaa-nav-panel-kicker">كن جزءًا من الأثر</span>
-            {joinLinks.map((link) => <a key={link.href} href={link.href}><NavIcon name={link.icon as IconName} /><span><strong>{link.label}</strong><small>{link.detail}</small></span></a>)}
+        <div className="rawaa-header-actions">
+          <a className={`rawaa-contact-trigger${active("/contact/") ? " is-active" : ""}`} href="/contact/" aria-current={active("/contact/") ? "page" : undefined}><NavIcon name="contact" />تواصل معنا</a>
+          <div className={`rawaa-nav-dropdown rawaa-join-dropdown${openDropdown === "join" ? " is-open" : ""}`} onMouseEnter={() => setOpenDropdown("join")} onMouseLeave={() => setOpenDropdown(null)} onFocus={() => setOpenDropdown("join")} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null); }}>
+            <button type="button" className="rawaa-join-trigger" aria-haspopup="true" aria-expanded={openDropdown === "join"} onMouseDown={(event) => event.preventDefault()}><NavIcon name="join" />انضم إلينا <span className="rawaa-chevron" aria-hidden="true" /></button>
+            <div className="rawaa-nav-panel rawaa-join-panel">
+              <span className="rawaa-nav-panel-kicker">كن جزءًا من الأثر</span>
+              {joinLinks.map((link) => <a key={link.href} href={link.href}><NavIcon name={link.icon as IconName} /><span><strong>{link.label}</strong><small>{link.detail}</small></span></a>)}
+            </div>
           </div>
         </div>
 
