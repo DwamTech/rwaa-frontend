@@ -1,7 +1,7 @@
 import FamilyJourney from "@/components/FamilyJourney";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
-import GovernanceDocuments from "@/components/GovernanceDocuments";
+import GovernanceScoreboard from "@/components/GovernanceScoreboard";
 import VideoMonitors from "@/components/VideoMonitors";
 import BookShowcase from "@/components/BookShowcase";
 import VisionBooksScene from "@/components/VisionBooksScene";
@@ -24,11 +24,11 @@ export default function Home() {
       <section className="governance-showcase" id="governance">
         <div className="section-shell">
           <div className="governance-showcase-heading">
-            <div><span className="section-kicker">الشفافية والاطلاع</span><h2>الحوكمة <span>في رواء</span></h2></div>
-            {/* <p>ملفات الجمعية المتاحة، مرتبة بوضوح لسهولة الاطلاع عليها.</p> */}
+            <div className="governance-showcase-heading-copy"><span className="governance-showcase-kicker">نتائج التقييم</span><h2>درجة الحوكمة <span>2025</span></h2><p>مؤشرات تقييم جمعية رواء وفق معايير المركز الوطني لتنمية القطاع غير الربحي.</p></div>
+            <img className="governance-national-logo" src="/social/national-center-transparent.png" alt="شعار المركز الوطني لتنمية القطاع غير الربحي" width="650" height="285" loading="lazy" />
           </div>
-          <GovernanceDocuments />
-          <a className="governance-page-link" href="/governance/">استكشف صفحة الحوكمة</a>
+          <GovernanceScoreboard />
+          <div className="governance-showcase-actions"><a className="governance-page-link" href="/documents/governance-2025.pdf" target="_blank" rel="noopener noreferrer">عرض تقرير درجة الحوكمة</a><a className="governance-showcase-more" href="/governance/">جميع ملفات الحوكمة</a></div>
         </div>
       </section>
 
