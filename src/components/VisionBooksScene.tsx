@@ -42,7 +42,7 @@ function OpenBook({ title }: { title: string }) {
     <span className="vision-book-flutter vision-book-flutter-three" />
     <span className="vision-book-flutter vision-book-flutter-four" />
     <span className="vision-book-flutter vision-book-flutter-five" />
-    <span className="vision-book-glyphs">{Array.from(title).map((letter, index, letters) => <span className="vision-book-glyph" style={{ "--glyph-x": `${(index - (letters.length - 1) / 2) * 25}px`, "--glyph-mid-x": `${(index - (letters.length - 1) / 2) * 16}px`, "--glyph-delay": `${index * 55}ms` } as CSSProperties} key={`${letter}-${index}`}>{letter}</span>)}</span>
+    <span className="vision-book-glyphs">{Array.from(title).map((letter, index, letters) => <span className="vision-book-glyph" style={{ "--glyph-x": `${(index - (letters.length - 1) / 2) * 25}px`, "--glyph-mid-x": `${(index - (letters.length - 1) / 2) * 16}px`, "--glyph-delay": `${index * 20}ms` } as CSSProperties} key={`${letter}-${index}`}>{letter}</span>)}</span>
   </div>;
 }
 
