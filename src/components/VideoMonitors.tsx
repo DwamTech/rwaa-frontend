@@ -6,10 +6,11 @@ export default function VideoMonitors() {
       const video = videos[index];
       const poster = video ? videoPoster(video) || monitorPlaceholders[index] : monitorPlaceholders[index];
       const href = video ? `/videos/${video.slug}/` : `/videos/screen-${index + 1}/`;
+      const preview = video?.preview || (video?.kind === "file" ? video.src : undefined);
       return <a className={`home-video-monitor home-video-monitor-${index + 1}`} href={href} aria-label={video ? `عرض صفحة فيديو ${video.title}` : `عرض صفحة الشاشة ${index + 1} قيد الإعداد`} key={index}>
         <div className="home-video-monitor-frame">
           <div className="home-video-monitor-screen">
-            <img src={poster} alt="" loading="lazy" />
+            {preview ? <video src={preview} poster={poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" /> : <img className="home-video-monitor-preview" src={poster} alt="" loading="lazy" />}
             {video && <span className="home-video-monitor-play"><svg viewBox="0 0 32 32" fill="none"><path d="m12 7 15 9-15 9V7Z" fill="currentColor" /></svg></span>}
             {video && <span className="home-video-monitor-caption">{video.title}</span>}
           </div>

@@ -324,6 +324,11 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .home-video-monitor-screen{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:3px;background:#134d49}
 .home-video-monitor-screen:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#022d2c87,transparent 60%);pointer-events:none}
 .home-video-monitor-screen img{width:100%;height:100%;object-fit:cover}
+.home-video-monitor-screen video{display:block;width:100%;height:100%;object-fit:cover}
+.home-video-monitor-preview{animation:monitor-preview-pan 12s ease-in-out infinite alternate;will-change:transform}
+.home-video-monitor-2 .home-video-monitor-preview{animation-duration:15s;animation-direction:alternate-reverse;object-position:60% center}
+.home-video-monitor-3 .home-video-monitor-preview{animation-duration:14s;object-position:80% center}
+@keyframes monitor-preview-pan{from{transform:scale(1.08) translateX(2%)}to{transform:scale(1.22) translateX(-2%)}}
 .home-video-monitor-play{position:absolute;z-index:1;top:50%;left:50%;display:grid;place-items:center;width:37px;height:37px;border:1px solid #ffffffc2;border-radius:50%;background:#fdfdffe0;color:#0b8178;transform:translate(-50%,-50%)}
 .home-video-monitor-play svg{width:19px;height:19px;margin-left:2px}
 .home-video-monitor-caption{position:absolute;z-index:1;right:9px;bottom:6px;max-width:calc(100% - 18px);overflow:hidden;color:#fff;font-size:clamp(11px,.9vw,15px);font-weight:800;text-overflow:ellipsis;white-space:nowrap}
@@ -373,7 +378,7 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 @media(max-width:760px){.home-preview-books{padding:55px 0 30px;background:linear-gradient(180deg,#07332fe8,#0a3837c9 67%,#082f2e8a),url('/books-reading-room.webp') 38% 70%/cover no-repeat}.home-preview-books .home-preview-grid{gap:8px}.home-preview-books .home-preview-copy{width:calc(100% - 36px);padding-right:17px}.home-preview-books .home-preview-copy h2{font-size:42px}.home-books-models{width:calc(100% - 36px);filter:drop-shadow(0 12px 15px #031b1b7a)}.home-books-models .home-books-art{width:min(330px,90%)}}
 @media(max-width:760px){.home-book-brand-name{font-size:clamp(8px,2.6vw,13px)}}
 @media(max-width:760px){.videos-library-monitors{min-height:clamp(190px,38vw,260px);margin-top:22px}.videos-library-monitors .home-video-monitors{gap:8px;padding:20px 12px}}
-@media(prefers-reduced-motion:reduce){.home-preview-link,.home-preview-videos .home-preview-visual,.home-video-monitor{transition:none}}
+@media(prefers-reduced-motion:reduce){.home-preview-link,.home-preview-videos .home-preview-visual,.home-video-monitor{transition:none}.home-video-monitor-preview{animation:none}}
 @media(prefers-reduced-motion:reduce){.home-book-cover,.home-book-paper{transition:none}.home-book:hover .home-book-paper span{animation:none}}
 
 /* Primary navigation and participation pages. */
