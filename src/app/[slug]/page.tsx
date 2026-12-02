@@ -6,6 +6,7 @@ import GovernanceDocuments from "@/components/GovernanceDocuments";
 import VideosGallery from "@/components/VideosGallery";
 import BooksCollection from "@/components/BooksCollection";
 import NewsNewspapers from "@/components/NewsNewspapers";
+import AboutProfile from "@/components/AboutProfile";
 
 type PageLink = { title: string; description: string; href: string; action: string; external?: boolean };
 type PageDetails = { eyebrow: string; title: string; description: string; links: PageLink[]; empty?: string };
@@ -63,6 +64,10 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const page = pages[slug];
   if (!page) notFound();
+
+  if (slug === "about") {
+    return <main className="inner-page"><FloatingHeader /><AboutProfile /><SiteFooter /></main>;
+  }
 
   return (
     <main className="inner-page">
