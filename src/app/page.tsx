@@ -6,6 +6,7 @@ import GovernancePdfDownload from "@/components/GovernancePdfDownload";
 import VideoMonitors from "@/components/VideoMonitors";
 import BookShowcase from "@/components/BookShowcase";
 import VisionBooksScene from "@/components/VisionBooksScene";
+import BankAccounts from "@/components/BankAccounts";
 
 const pagePreviews = [
   { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "مساحة لقصص ومحتوى مرئي يقرّب أفكار التنمية الأسرية، وتُضاف إليها أعمال رواء عند نشرها.", href: "/videos/", action: "استكشف المرئيات" },
@@ -59,6 +60,7 @@ export default function Home() {
             <span className="quote-credit">جمعية رواء للتنمية الأسرية</span>
           </div>
           <div className="quote-ornament" aria-hidden="true"><span /><span /><span /></div>
+          <BankAccounts />
         </div>
       </section>
 
