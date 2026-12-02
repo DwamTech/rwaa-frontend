@@ -92,7 +92,7 @@ export default function GovernancePdfDownload() {
     }
   };
 
-  return <button className={`governance-download-button is-${status}`} type="button" onClick={download} aria-disabled={status !== "idle"} style={{ "--download-progress": `${progress}%` } as CSSProperties}>
-    <span>{status === "loading" ? `${progress}%` : status === "done" ? "تم" : status === "error" ? "تعذر التحميل" : "تحميل"}</span>
+  return <button className={`governance-download-button is-${status}`} type="button" onClick={download} aria-disabled={status !== "idle"} aria-label={status === "loading" ? `جارٍ تحميل التقرير: ${progress}%` : status === "done" ? "اكتمل تحميل التقرير" : status === "error" ? "تعذر تحميل التقرير" : "تحميل تقرير درجة الحوكمة"}>
+    {status === "loading" ? <span className="governance-download-ring" style={{ "--download-progress": `${progress}%` } as CSSProperties} aria-hidden="true"><span className="governance-download-ring-core">{progress}%</span></span> : <span>{status === "done" ? "تم" : status === "error" ? "تعذر التحميل" : "تحميل"}</span>}
   </button>;
 }
