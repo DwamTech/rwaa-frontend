@@ -1,0 +1,95 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+
+const chapters = [
+  {
+    number: "01",
+    title: "الرؤية",
+    text: "أنموذج ملهم لبناء مجتمع مكي حيوي بخدمات أسرية نوعية ومستدامة.",
+    tone: "teal",
+  },
+  {
+    number: "02",
+    title: "الرسالة",
+    text: "جمعية غير ربحية لبناء الأسرة المكية وتمكينها لمواطنة مسؤولة ببرامج متخصصة وفريق عمل متخصص.",
+    tone: "amber",
+  },
+  {
+    number: "03",
+    title: "الأهداف",
+    goals: [
+      "وقاية الأسرة من الأفكار والممارسات السلبية.",
+      "المساهمة في بناء القيم في الأسرة وتحصينها ضد الأفكار المتطرفة.",
+      "تقديم الاستشارات الأسرية والزوجية.",
+      "تثقيف الوالدين في المجال الأسري وتربية الأبناء.",
+      "إجراء الدراسات والبحوث حول المشكلات الأسرية وطرق علاجها.",
+    ],
+    tone: "sand",
+  },
+] as const;
+
+function RisingWords({ text }: { text: string }) {
+  return <span className="vision-rising-words" aria-label={text}>{text.split(" ").map((word, index) => <span className="vision-rising-word" aria-hidden="true" style={{ "--word-delay": `${index * 85}ms` } as CSSProperties} key={`${word}-${index}`}>{word}</span>)}</span>;
+}
+
+function OpenBook() {
+  return <div className="vision-open-book" aria-hidden="true">
+    <span className="vision-book-shadow" />
+    <span className="vision-book-cover" />
+    <span className="vision-book-leaves vision-book-leaves-right" />
+    <span className="vision-book-leaves vision-book-leaves-left" />
+    <span className="vision-book-page vision-book-page-right" />
+    <span className="vision-book-page vision-book-page-left" />
+    <span className="vision-book-spine" />
+  </div>;
+}
+
+export default function VisionBooksScene() {
+  const libraryRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const library = libraryRef.current;
+    if (!library) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.12 });
+    observer.observe(library);
+    return () => observer.disconnect();
+  }, []);
+
+  return <section className={`vision-scene${visible ? " is-visible" : ""}`} id="focus" aria-labelledby="vision-scene-title">
+    <div className="vision-scene-glow" aria-hidden="true" />
+    <div className="section-shell vision-scene-intro">
+      <div className="vision-scene-heading">
+        <span className="vision-scene-kicker">من كتاب رواء</span>
+        <h2 id="vision-scene-title">من البيت تبدأ <em>حكاية الأثر</em></h2>
+        <p>نقرأ مع الأسرة صفحة اليوم، ونكتب معها مستقبلًا أكثر وعيًا وتماسكًا. في كل فصل من حكايتنا رؤية تقودنا، ورسالة نعمل بها، وأهداف تتحول إلى أثر.</p>
+        <span className="vision-scene-rule" aria-hidden="true" />
+      </div>
+      <figure className="vision-family-photo">
+        <img src="/vision-family-reading.webp" alt="أب وأم يقرآن كتابًا مفتوحًا لطفليهما في المنزل" loading="lazy" />
+        <figcaption>حين نقرأ معًا، تنمو الحكاية.</figcaption>
+      </figure>
+    </div>
+
+    <div ref={libraryRef} className="section-shell vision-library" aria-label="رؤية الجمعية ورسالتها وأهدافها">
+      <div className="vision-library-heading"><span>ثلاثة فصول تصنع الأثر</span><i aria-hidden="true" /></div>
+      <div className="vision-books-grid">
+        {chapters.map((chapter, index) => <article className={`vision-chapter vision-chapter-${chapter.tone}`} style={{ "--chapter-delay": `${index * 1.55}s` } as CSSProperties} key={chapter.title}>
+          <div className="vision-chapter-light" aria-hidden="true" />
+          <div className="vision-chapter-copy">
+            <span className="vision-chapter-number">{chapter.number} / رواء</span>
+            <h3><RisingWords text={chapter.title} /></h3>
+            {"text" in chapter ? <p><RisingWords text={chapter.text} /></p> : <ul>{chapter.goals.map((goal, goalIndex) => <li style={{ "--goal-delay": `${goalIndex * 170}ms` } as CSSProperties} key={goal}>{goal}</li>)}</ul>}
+          </div>
+          <OpenBook />
+        </article>)}
+      </div>
+    </div>
+  </section>;
+}
