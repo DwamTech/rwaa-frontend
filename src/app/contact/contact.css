@@ -1,8 +1,8 @@
 .contact-page{background:#f7faf8;color:#174a43}
-.contact-hero{position:relative;isolation:isolate;overflow:hidden;min-height:510px;background:#073e3a url('/contact-hero-family.webp') center bottom/cover no-repeat;color:#fff}
+.contact-hero{position:relative;isolation:isolate;overflow:hidden;min-height:620px;background:#073e3a url('/contact-hero-family-v2.webp') center 50%/cover no-repeat;color:#fff}
 .contact-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,transparent 8%,#052e2c24 42%,#052e2c70 100%);pointer-events:none}
 .contact-hero:after{content:"";position:absolute;z-index:-1;width:540px;height:540px;left:-170px;bottom:-370px;border:1px solid #ffffff3d;border-radius:50%;box-shadow:0 0 0 50px #ffffff0a,0 0 0 100px #ffffff08}
-.contact-hero-inner{position:relative;display:flex;align-items:center;min-height:510px;padding-top:160px;padding-bottom:85px}
+.contact-hero-inner{position:relative;display:flex;align-items:center;min-height:620px;padding-top:160px;padding-bottom:85px}
 .contact-hero-copy{max-width:740px}
 .contact-eyebrow{display:inline-flex;align-items:center;gap:10px;color:#aee8d9;font-size:14px;font-weight:800}
 .contact-eyebrow:before{content:"";width:25px;height:2px;background:#f79b20;border-radius:10px}
