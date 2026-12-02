@@ -466,14 +466,15 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 @media(prefers-reduced-motion:reduce){.governance-showcase:before,.governance-files.is-visible .governance-file{animation:none}.governance-file,.governance-page-link,.governance-file-cover:after,.governance-file-cover svg{transition:none}.governance-files.is-ready:not(.is-visible) .governance-file{opacity:1;transform:none}}
 
 /* National Center governance results on the homepage. */
+.governance-showcase .section-shell{width:min(1450px,calc(100% - 48px))}
 .governance-showcase{padding:78px 0 84px;background:radial-gradient(ellipse at 10% 75%,#7fc6d027,transparent 38%),radial-gradient(circle at 88% 5%,#5bd2c734,transparent 36%),linear-gradient(125deg,#fbfdfc 0%,#e9f7f4 53%,#e8f2f7 100%)}
 .governance-showcase:before{right:-190px;top:-270px;width:530px;height:530px;border-color:#0b647028;border-radius:50%;box-shadow:0 0 0 62px #177d880b,0 0 0 124px #4385d108;animation:none}
 .governance-showcase:after{content:"";position:absolute;z-index:0;inset:0;opacity:.3;background-image:radial-gradient(#0c6471 1px,transparent 1.5px);background-size:30px 30px;mask-image:radial-gradient(ellipse at 8% 82%,#000 0,transparent 43%);pointer-events:none}
 .governance-showcase-heading{align-items:center;margin-bottom:27px}
-.governance-showcase-heading-copy{max-width:670px}
+.governance-showcase-heading-copy{max-width:800px}
 .governance-showcase-kicker{display:inline-flex;align-items:center;gap:9px;color:#118e8c;font-size:13px;font-weight:900}.governance-showcase-kicker:before{content:"";width:23px;height:2px;background:#3a85d1}
 .governance-showcase-heading h2{margin:7px 0 6px;color:#074d5b;font-size:clamp(38px,4vw,56px);line-height:1.3}.governance-showcase-heading h2 span{color:#20a99f}
-.governance-showcase-heading p{max-width:600px;color:#54737a;font-size:15px;line-height:1.8}
+.governance-showcase-heading p{max-width:730px;color:#54737a;font-size:15px;line-height:1.8}
 .governance-national-logo{display:block;flex:none;width:clamp(210px,23vw,290px);height:auto;object-fit:contain}
 .governance-scoreboard{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);overflow:hidden;border:1px solid #ffffff3e;border-radius:30px;background:radial-gradient(circle at 84% 5%,#258d9360,transparent 43%),linear-gradient(135deg,#073f4c,#064854 55%,#07323e);box-shadow:0 30px 65px #06434c26;color:#f5fbfa}
 .governance-score-primary{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:30px 26px 32px;border-inline-end:1px solid #ffffff22;text-align:center}
@@ -498,6 +499,7 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .governance-download-ring:before{content:"";position:absolute;inset:-4px;border:2px solid transparent;border-top-color:#a8eee3;border-right-color:#42c9b9;border-radius:50%;opacity:.75;animation:governance-ring-orbit 3.6s linear infinite;pointer-events:none}
 .governance-download-ring-core{position:absolute;inset:7px;display:grid;place-items:center;border-radius:50%;background:#075765;color:#eafff9;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.governance-showcase{padding:58px 0 64px}.governance-showcase-heading{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px}.governance-national-logo{width:175px}.governance-showcase-heading h2{font-size:clamp(32px,6vw,42px)}.governance-scoreboard{grid-template-columns:1fr}.governance-score-primary{padding:28px 22px;border-inline-end:0;border-bottom:1px solid #ffffff22}.governance-score-indicators{padding:21px 24px}.governance-score-indicator{min-height:95px}}
+@media(max-width:760px){.governance-showcase .section-shell{width:calc(100% - 28px)}}
 @media(max-width:540px){.governance-showcase-heading{flex-direction:column-reverse;align-items:flex-start}.governance-national-logo{width:190px}.governance-showcase-heading p{font-size:14px}.governance-scoreboard{border-radius:24px}.governance-score-ring-primary{width:185px}.governance-score-indicator{gap:16px;min-height:84px}.governance-score-indicator>span{font-size:15px}.governance-score-ring-small{width:68px}.governance-showcase-actions{align-items:stretch}.governance-showcase-actions a,.governance-showcase-actions button{justify-content:center;flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.governance-scoreboard.is-active .governance-score-ring:before{animation:none;opacity:0}}
 @media(prefers-reduced-motion:reduce){.governance-download-button{transition:none}.governance-download-ring:before{animation:none}}
