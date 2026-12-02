@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { monitorPlaceholders, videoPoster, videos } from "@/data/videos";
+import { monitorPlaceholders, monitorPreviewVideo, videoPoster, videos } from "@/data/videos";
 
 const slotNames = ["الأولى", "الثانية", "الثالثة"];
 
@@ -51,7 +51,7 @@ export default async function VideoPage({ params }: { params: Promise<{ videoSlu
         <div className="video-detail-player">
           {video?.kind === "youtube" ? <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
             : video?.kind === "file" ? <video controls preload="metadata" poster={poster} src={video.src} aria-label={video.title} />
-              : <div className="video-detail-placeholder"><img src={poster} alt="" /><span>سيظهر الفيديو هنا عند نشره</span></div>}
+              : <video controls preload="metadata" poster={poster} src={monitorPreviewVideo} aria-label="فيديو العائلة في مرئيات رواء" />}
         </div>
         <a className="video-detail-all" href="/videos/">العودة إلى جميع المرئيات</a>
       </div>

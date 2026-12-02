@@ -1,4 +1,4 @@
-import { monitorPlaceholders, videos, videoPoster } from "@/data/videos";
+import { monitorPlaceholders, monitorPreviewVideo, videos, videoPoster } from "@/data/videos";
 
 export default function VideoMonitors() {
   return <div className="home-video-monitors">
@@ -6,7 +6,7 @@ export default function VideoMonitors() {
       const video = videos[index];
       const poster = video ? videoPoster(video) || monitorPlaceholders[index] : monitorPlaceholders[index];
       const href = video ? `/videos/${video.slug}/` : `/videos/screen-${index + 1}/`;
-      const preview = video?.preview || (video?.kind === "file" ? video.src : undefined);
+      const preview = video?.preview || (video?.kind === "file" ? video.src : monitorPreviewVideo);
       return <a className={`home-video-monitor home-video-monitor-${index + 1}`} href={href} aria-label={video ? `عرض صفحة فيديو ${video.title}` : `عرض صفحة الشاشة ${index + 1} قيد الإعداد`} key={index}>
         <div className="home-video-monitor-frame">
           <div className="home-video-monitor-screen">
