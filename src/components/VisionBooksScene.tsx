@@ -42,7 +42,7 @@ function OpenBook({ title }: { title: string }) {
     <span className="vision-book-flutter vision-book-flutter-three" />
     <span className="vision-book-flutter vision-book-flutter-four" />
     <span className="vision-book-flutter vision-book-flutter-five" />
-    <span className="vision-book-glyphs">{Array.from(title).map((letter, index, letters) => <span className="vision-book-glyph" style={{ "--glyph-x": `${(index - (letters.length - 1) / 2) * 25}px`, "--glyph-mid-x": `${(index - (letters.length - 1) / 2) * 16}px`, "--glyph-delay": `${index * 75}ms` } as CSSProperties} key={`${letter}-${index}`}>{letter}</span>)}</span>
+    <span className="vision-book-glyphs">{Array.from(title).map((letter, index, letters) => <span className="vision-book-glyph" style={{ "--glyph-x": `${(index - (letters.length - 1) / 2) * 25}px`, "--glyph-mid-x": `${(index - (letters.length - 1) / 2) * 16}px`, "--glyph-delay": `${index * 55}ms` } as CSSProperties} key={`${letter}-${index}`}>{letter}</span>)}</span>
   </div>;
 }
 
@@ -78,7 +78,7 @@ export default function VisionBooksScene() {
     <div ref={libraryRef} className="section-shell vision-library" aria-label="رؤية الجمعية ورسالتها وأهدافها">
       <div className="vision-library-heading"><span>ثلاثة فصول تصنع الأثر</span><i aria-hidden="true" /></div>
       <div className="vision-books-grid">
-        {chapters.map((chapter, index) => <article className={`vision-chapter vision-chapter-${chapter.tone}`} style={{ "--chapter-delay": `${index * 2.2}s` } as CSSProperties} key={chapter.title}>
+        {chapters.map((chapter, index) => <article className={`vision-chapter vision-chapter-${chapter.tone}`} style={{ "--chapter-delay": `${index * 2.85}s` } as CSSProperties} key={chapter.title}>
           <div className="vision-chapter-light" aria-hidden="true" />
           <div className="vision-chapter-copy">
             {/* <span className="vision-chapter-number">{chapter.number} / رواء</span> */}
