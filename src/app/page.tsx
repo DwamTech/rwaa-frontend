@@ -7,11 +7,11 @@ import VideoMonitors from "@/components/VideoMonitors";
 import BookShowcase from "@/components/BookShowcase";
 import VisionBooksScene from "@/components/VisionBooksScene";
 import BankAccounts from "@/components/BankAccounts";
+import NewsNewspapers from "@/components/NewsNewspapers";
 
 const pagePreviews = [
   { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "مساحة لقصص ومحتوى مرئي يقرّب أفكار التنمية الأسرية، وتُضاف إليها أعمال رواء عند نشرها.", href: "/videos/", action: "استكشف المرئيات" },
   { id: "books", title: "إصدارات", eyebrow: "معرفة تبقى", description: "مساحة لإصدارات الجمعية ومصادرها المعرفية؛ تُضاف المواد إليها عند نشرها.", href: "/books/", action: "استكشف الإصدارات" },
-  { id: "news", title: "أخبار", eyebrow: "ما يستجد في رواء", description: "تابعوا مستجدات الجمعية وروابط حساباتها الرسمية من صفحة الأخبار.", href: "/news/", action: "تابع الأخبار" },
 ];
 
 export default function Home() {
@@ -51,6 +51,13 @@ export default function Home() {
           </div>}
         </div>
       </section>)}
+
+      <section className="home-news-scene" id="news" aria-labelledby="home-news-title">
+        <div className="section-shell">
+          <div className="home-news-heading"><div><span className="home-preview-eyebrow">من صحف رواء</span><h2 id="home-news-title">أخبارنا</h2><p>ثلاث حكايات من مسيرة الجمعية، افتحوا الجريدة لقراءة تفاصيل كل خبر.</p></div><a href="/news/" className="home-news-all">جميع الأخبار <span aria-hidden="true">←</span></a></div>
+          <NewsNewspapers />
+        </div>
+      </section>
 
       <section className="quote-section" aria-labelledby="giving-title">
         <div className="section-shell quote-panel">

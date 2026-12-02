@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import GovernanceDocuments from "@/components/GovernanceDocuments";
 import VideosGallery from "@/components/VideosGallery";
 import BooksCollection from "@/components/BooksCollection";
+import NewsNewspapers from "@/components/NewsNewspapers";
 
 type PageLink = { title: string; description: string; href: string; action: string; external?: boolean };
 type PageDetails = { eyebrow: string; title: string; description: string; links: PageLink[]; empty?: string };
@@ -39,12 +40,9 @@ const pages: Record<string, PageDetails> = {
   },
   news: {
     eyebrow: "آخر المستجدات",
-    title: "أخبار",
-    description: "تابعوا أخبار جمعية رواء وتحديثاتها من خلال حساباتها الرسمية.",
-    links: [
-      { title: "أخبار رواء على إكس", description: "اطّلعوا على التحديثات المنشورة عبر حساب الجمعية.", href: "https://x.com/rwaa2023", action: "زيارة الحساب", external: true },
-    ],
-    empty: "ستظهر الأخبار هنا عند إضافتها إلى الموقع.",
+    title: "أخبار رواء",
+    description: "اقرأوا أخبار الجمعية وشراكاتها من خلال جريدتنا المصوّرة، واختاروا الخبر للاطلاع على تفاصيله ومصدره.",
+    links: [],
   },
 };
 
@@ -69,14 +67,14 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
   return (
     <main className="inner-page">
       <FloatingHeader />
-      <section className={`inner-hero${slug === "governance" ? " governance-inner-hero" : slug === "videos" ? " videos-inner-hero" : slug === "books" ? " books-inner-hero" : ""}`}>
+      <section className={`inner-hero${slug === "governance" ? " governance-inner-hero" : slug === "videos" ? " videos-inner-hero" : slug === "books" ? " books-inner-hero" : slug === "news" ? " news-inner-hero" : ""}`}>
         <div className="section-shell inner-hero-content">
           <span className="inner-eyebrow">{page.eyebrow}</span>
           <h1>{page.title}</h1>
           <p>{page.description}</p>
         </div>
       </section>
-      <section className={`inner-content${slug === "governance" ? " governance-page-content" : slug === "videos" ? " videos-page-content" : slug === "books" ? " books-page-content" : ""}`}>
+      <section className={`inner-content${slug === "governance" ? " governance-page-content" : slug === "videos" ? " videos-page-content" : slug === "books" ? " books-page-content" : slug === "news" ? " news-page-content" : ""}`}>
         <div className="section-shell">
           {slug === "governance" && <>
             <div className="governance-page-heading">
@@ -88,6 +86,7 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
           </>}
           {slug === "videos" && <VideosGallery />}
           {slug === "books" && <BooksCollection />}
+          {slug === "news" && <NewsNewspapers />}
           {page.links.length > 0 && <div className="inner-card-grid">
             {page.links.map((link) => <a className="inner-card" href={link.href} key={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>
               <h2>{link.title}</h2>
