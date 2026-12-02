@@ -35,13 +35,11 @@ function RisingWords({ text }: { text: string }) {
 
 function OpenBook() {
   return <div className="vision-open-book" aria-hidden="true">
-    <span className="vision-book-shadow" />
-    <span className="vision-book-cover" />
-    <span className="vision-book-leaves vision-book-leaves-right" />
-    <span className="vision-book-leaves vision-book-leaves-left" />
-    <span className="vision-book-page vision-book-page-right" />
-    <span className="vision-book-page vision-book-page-left" />
-    <span className="vision-book-spine" />
+    <img className="vision-book-open-photo" src="/vision-open-book.webp" alt="" />
+    <img className="vision-book-closed-photo" src="/vision-closed-book.webp" alt="" />
+    <span className="vision-book-flutter vision-book-flutter-one" />
+    <span className="vision-book-flutter vision-book-flutter-two" />
+    <span className="vision-book-flutter vision-book-flutter-three" />
   </div>;
 }
 
@@ -63,6 +61,7 @@ export default function VisionBooksScene() {
   }, []);
 
   return <section className={`vision-scene${visible ? " is-visible" : ""}`} id="focus" aria-labelledby="vision-scene-title">
+    <img className="vision-scene-photo" src="/vision-family-reading.webp" alt="أب وأم يقرآن كتابًا مفتوحًا لطفليهما في المنزل" loading="lazy" />
     <div className="vision-scene-glow" aria-hidden="true" />
     <div className="section-shell vision-scene-intro">
       <div className="vision-scene-heading">
@@ -71,16 +70,12 @@ export default function VisionBooksScene() {
         <p>نقرأ مع الأسرة صفحة اليوم، ونكتب معها مستقبلًا أكثر وعيًا وتماسكًا. في كل فصل من حكايتنا رؤية تقودنا، ورسالة نعمل بها، وأهداف تتحول إلى أثر.</p>
         <span className="vision-scene-rule" aria-hidden="true" />
       </div>
-      <figure className="vision-family-photo">
-        <img src="/vision-family-reading.webp" alt="أب وأم يقرآن كتابًا مفتوحًا لطفليهما في المنزل" loading="lazy" />
-        <figcaption>حين نقرأ معًا، تنمو الحكاية.</figcaption>
-      </figure>
     </div>
 
     <div ref={libraryRef} className="section-shell vision-library" aria-label="رؤية الجمعية ورسالتها وأهدافها">
       <div className="vision-library-heading"><span>ثلاثة فصول تصنع الأثر</span><i aria-hidden="true" /></div>
       <div className="vision-books-grid">
-        {chapters.map((chapter, index) => <article className={`vision-chapter vision-chapter-${chapter.tone}`} style={{ "--chapter-delay": `${index * 1.55}s` } as CSSProperties} key={chapter.title}>
+        {chapters.map((chapter, index) => <article className={`vision-chapter vision-chapter-${chapter.tone}`} style={{ "--chapter-delay": `${index * 2.2}s` } as CSSProperties} key={chapter.title}>
           <div className="vision-chapter-light" aria-hidden="true" />
           <div className="vision-chapter-copy">
             <span className="vision-chapter-number">{chapter.number} / رواء</span>

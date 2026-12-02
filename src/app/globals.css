@@ -515,3 +515,47 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 @media(max-width:760px){.vision-scene{padding:72px 0 85px}.vision-scene .section-shell{width:min(100% - 36px,540px)}.vision-scene-intro{grid-template-columns:1fr;gap:28px}.vision-scene-heading h2{font-size:clamp(36px,8vw,48px)}.vision-scene-heading p{font-size:15px}.vision-family-photo{height:300px;border-radius:23px}.vision-family-photo figcaption{right:20px;bottom:17px;font-size:15px}.vision-library{margin-top:40px}.vision-books-grid{grid-template-columns:1fr;gap:28px}.vision-chapter{min-height:0;padding:22px 18px 0;border:1px solid #d9eee524;border-radius:22px;background:linear-gradient(150deg,#16454080,#0b2c2d80)}.vision-chapter-copy{min-height:0}.vision-chapter p,.vision-chapter ul{max-width:none}.vision-chapter li{font-size:13px}.vision-open-book{margin-top:24px}.vision-chapter-light{bottom:0}}
 @media(max-width:430px){.vision-family-photo{height:250px}.vision-open-book{width:220px;height:135px}.vision-chapter h3{font-size:35px}.vision-chapter p{font-size:14px;line-height:1.85}}
 @media(prefers-reduced-motion:reduce){.vision-scene-glow,.vision-scene.is-visible .vision-open-book,.vision-scene.is-visible .vision-chapter-number,.vision-scene.is-visible .vision-chapter h3 .vision-rising-word,.vision-scene.is-visible .vision-chapter p .vision-rising-word,.vision-scene.is-visible .vision-chapter li,.vision-scene.is-visible .vision-chapter-light,.vision-scene.is-visible .vision-book-page-right{animation:none}.vision-chapter-number,.vision-rising-word,.vision-chapter li,.vision-open-book,.vision-chapter-light{opacity:1;filter:none;transform:none}.vision-family-photo img{transition:none}}
+
+/* Compact cinematic stage with a photographic family backdrop and physical books. */
+.vision-scene{padding:55px 0 58px;background:#081f21}
+.vision-scene-photo{position:absolute;z-index:-2;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 43%;opacity:.72}
+.vision-scene:before{z-index:-1;opacity:1;mask-image:none;background:linear-gradient(90deg,#081d1ea8 0%,#082122bc 42%,#071b1cf0 100%),linear-gradient(0deg,#071c1ef9 0%,transparent 47%)}
+.vision-scene-glow{opacity:.32}
+.vision-scene-intro{display:block;min-height:0}
+.vision-scene-heading{max-width:550px}
+.vision-scene-heading h2{margin:12px 0 8px;font-size:clamp(36px,3.7vw,52px);line-height:1.3}
+.vision-scene-heading p{max-width:530px;font-size:14px;line-height:1.75}
+.vision-scene-rule{margin-top:17px}
+.vision-library{margin-top:26px;padding-top:0}
+.vision-library-heading{margin-bottom:10px}
+.vision-chapter{min-height:425px;padding-top:10px}
+.vision-chapter-copy{min-height:277px}
+.vision-chapter h3{margin:8px 0 6px;font-size:clamp(29px,2.6vw,39px)}
+.vision-chapter p{max-width:350px;font-size:14px;line-height:1.7}
+.vision-chapter ul{gap:4px}.vision-chapter li{font-size:12px;line-height:1.48}
+.vision-chapter-light{bottom:2px;height:220px}
+.vision-open-book{width:min(280px,98%);height:137px;margin:0 auto 0;opacity:1;transform:none;filter:drop-shadow(0 15px 11px #000b)}
+.vision-book-open-photo,.vision-book-closed-photo{position:absolute;display:block;object-fit:contain;backface-visibility:hidden}
+.vision-book-open-photo{z-index:1;inset:0;width:100%;height:100%;opacity:0;transform:scaleX(.35) rotateX(28deg);transform-origin:center 80%}
+.vision-book-closed-photo{z-index:3;top:0;left:50%;width:56%;height:100%;opacity:1;transform:translateX(-50%) rotateZ(-5deg);transform-origin:18% 80%}
+.vision-scene.is-visible .vision-open-book{animation:none;opacity:1;transform:none}
+.vision-scene.is-visible .vision-book-open-photo{animation:vision-photo-book-unfold 1.15s cubic-bezier(.16,.85,.24,1) calc(var(--chapter-delay) + .15s) both}
+.vision-scene.is-visible .vision-book-closed-photo{animation:vision-photo-book-close .9s cubic-bezier(.25,.8,.25,1) var(--chapter-delay) both}
+@keyframes vision-photo-book-unfold{0%{opacity:0;transform:scaleX(.35) rotateX(28deg)}30%{opacity:.8}72%{opacity:1;transform:scaleX(1.04) rotateX(-3deg)}100%{opacity:1;transform:scaleX(1) rotateX(0)}}
+@keyframes vision-photo-book-close{0%,15%{opacity:1;transform:translateX(-50%) rotateZ(-5deg) rotateY(0)}72%{opacity:.8;transform:translateX(-50%) translateY(-14px) rotateZ(-10deg) rotateY(-74deg)}100%{opacity:0;transform:translateX(-50%) translateY(-16px) rotateZ(-10deg) rotateY(-90deg)}}
+.vision-book-flutter{position:absolute;z-index:2;top:8%;right:7%;width:43%;height:76%;opacity:0;transform-origin:5% 75%;border-radius:4px 12px 9px 4px;background:linear-gradient(105deg,#e4d3b4 0%,#fffdf3 22%,#fffaf0 80%,#d4bc91 100%);box-shadow:0 4px 9px #30291970,inset 0 1px 0 #fff;clip-path:polygon(0 0,96% 4%,100% 92%,13% 100%,0 92%)}
+.vision-book-flutter:before{content:"";position:absolute;inset:23% 16% 18%;opacity:.19;background:repeating-linear-gradient(to bottom,#857566 0 1px,transparent 1px 11px)}
+.vision-scene.is-visible .vision-book-flutter{animation:vision-paper-flutter .88s cubic-bezier(.28,.65,.2,1) both}
+.vision-scene.is-visible .vision-book-flutter-one{animation-delay:calc(var(--chapter-delay) + .62s)}
+.vision-scene.is-visible .vision-book-flutter-two{animation-delay:calc(var(--chapter-delay) + .81s)}
+.vision-scene.is-visible .vision-book-flutter-three{animation-delay:calc(var(--chapter-delay) + 1s)}
+@keyframes vision-paper-flutter{0%{opacity:0;transform:rotateY(0) translateY(0)}12%{opacity:.9}48%{opacity:.94;transform:rotateY(-75deg) translateY(-16px)}78%{opacity:.8;transform:rotateY(-19deg) translateY(-4px)}100%{opacity:0;transform:rotateY(0) translateY(0)}}
+.vision-scene.is-visible .vision-chapter-number{animation-delay:calc(var(--chapter-delay) + 1.2s)}
+.vision-scene.is-visible .vision-chapter h3 .vision-rising-word{animation-delay:calc(var(--chapter-delay) + 1.58s + var(--word-delay))}
+.vision-scene.is-visible .vision-chapter p .vision-rising-word{animation-delay:calc(var(--chapter-delay) + 1.9s + var(--word-delay))}
+.vision-scene.is-visible .vision-chapter li{animation-delay:calc(var(--chapter-delay) + 1.9s + var(--goal-delay))}
+@media(max-width:1000px){.vision-chapter{min-height:435px}.vision-chapter-copy{min-height:288px}.vision-chapter li{font-size:11px}.vision-open-book{width:min(245px,98%);height:128px}}
+@media(min-width:761px) and (max-width:900px){.vision-scene .section-shell{width:calc(100% - 44px)}.vision-books-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vision-chapter{min-height:348px;padding:15px 18px 0;border:1px solid #d9eee526;border-radius:18px;background:#0927288f}.vision-chapter-copy{min-height:205px}.vision-chapter p{font-size:14px}.vision-chapter-sand{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 230px;align-items:center;min-height:245px;gap:20px}.vision-chapter-sand .vision-chapter-copy{min-height:0}.vision-chapter-sand .vision-open-book{width:230px;height:120px}.vision-chapter li{font-size:13px}}
+@media(max-width:760px){.vision-scene{padding:55px 0 65px}.vision-scene-photo{object-position:34% top;opacity:.48}.vision-scene:before{background:linear-gradient(180deg,#082021b8,#071c1fe8 30%,#071c1f 80%),linear-gradient(90deg,#071c1f54,#071c1fbf)}.vision-scene-heading{max-width:none}.vision-scene-heading h2{font-size:38px}.vision-library{margin-top:32px}.vision-books-grid{gap:17px}.vision-chapter{min-height:0;padding:18px 18px 4px}.vision-chapter-copy{min-height:0}.vision-chapter p{font-size:14px}.vision-chapter li{font-size:13px}.vision-open-book{width:min(270px,90%);height:140px;margin-top:14px}}
+@media(max-width:430px){.vision-scene{padding:45px 0 55px}.vision-scene-heading h2{font-size:34px}.vision-scene-heading p{font-size:13px}.vision-library{margin-top:25px}.vision-chapter{padding:14px 16px 0}.vision-open-book{width:220px;height:118px}}
+@media(prefers-reduced-motion:reduce){.vision-scene.is-visible .vision-book-open-photo,.vision-scene.is-visible .vision-book-closed-photo,.vision-scene.is-visible .vision-book-flutter{animation:none}.vision-book-open-photo{opacity:1;transform:none}.vision-book-closed-photo,.vision-book-flutter{opacity:0}.vision-scene.is-visible .vision-chapter-number,.vision-scene.is-visible .vision-chapter h3 .vision-rising-word,.vision-scene.is-visible .vision-chapter p .vision-rising-word,.vision-scene.is-visible .vision-chapter li{animation:none}}
