@@ -63,20 +63,20 @@ export default function JoinFlow({ kind }: { kind: Kind }) {
   return <>
     <section className="join-hero">
       <div className="section-shell join-hero-inner">
-        <div><span className="join-kicker">جمعية رواء للتنمية الأسرية</span><h1>{detail?.title || "متابعة الطلب"}</h1><p>{detail?.description || "راجعي الرقم المرجعي الذي حفظته على هذا الجهاز، وتابعي إتمام التواصل مع الجمعية."}</p></div>
+        <div><span className="join-kicker">جمعية رواء للتنمية الأسرية</span><h1>{detail?.title || "متابعة الطلب"}</h1><p>{detail?.description || "راجعي الرقم المرجعي ، وتابعي إتمام التواصل مع الجمعية."}</p></div>
         <div className="join-hero-art" aria-hidden="true"><span /><span /><img src="/logo-transparent.png" alt="" /></div>
       </div>
     </section>
     <section className="join-content"><div className="section-shell join-layout">
-      <aside className="join-aside"><span className="join-aside-number">01 / 06</span><h2>خطوة منك،<br /><em>وأثر يمتد.</em></h2><p>نرحب بمن يشاركنا الاهتمام ببناء الأسرة وتمكينها.</p><div className="join-aside-line" /><a href="/join/track/">لديك رقم مرجعي؟ تابعيه هنا ←</a></aside>
+      <aside className="join-aside"><span className="join-aside-number">01 / 06</span><h2>خطوة منك،<br /><em>وأثر يمتد.</em></h2><p>نرحب بمن يشاركنا الاهتمام ببناء الأسرة وتمكينها.</p><div className="join-aside-line" /></aside>
       <div className="join-card">
         {kind === "track" ? <>
           <span className="join-card-eyebrow">رقم الطلب</span><h2>متابعة طلب محفوظ</h2>
-          <p className="join-card-intro">اكتبي الرقم المرجعي الذي ظهر بعد تجهيز طلبك على هذا المتصفح.</p>
+          
           <div className="join-track-row"><label className="join-field"><span>الرقم المرجعي</span><input value={lookup} onChange={(event) => setLookup(event.target.value)} placeholder="RW-..." dir="ltr" /></label><button type="button" className="join-primary" onClick={track}>بحث عن الطلب</button></div>
           {found === null && <div className="join-notice">لم نجد هذا الرقم على الجهاز الحالي. تأكدي من الرقم أو استخدمي الجهاز الذي حفظتِ عليه الطلب.</div>}
           {found && <div className="join-result"><span>طلب {labels[found.kind]}</span><strong>{found.id}</strong><p>تم تجهيز الطلب محليًا بتاريخ {new Date(found.date).toLocaleDateString("ar-SA")}. لم يُرسل إلى الجمعية بعد؛ أكملي التواصل عبر القنوات الرسمية.</p></div>}
-          <div className="join-info-note">المتابعة هنا تخص الأرقام المحفوظة على هذا المتصفح فقط. ستصبح حالة الطلب الفعلية متاحة بعد ربط الموقع بنظام استقبال الطلبات.</div>
+          
         </> : reference ? <>
           <span className="join-card-eyebrow">اكتمل تجهيز النموذج</span><h2>احتفظي بالرقم المرجعي</h2><div className="join-reference" dir="ltr">{reference}</div>
           <p className="join-card-intro">تم حفظ نوع الطلب ورقمه على هذا الجهاز فقط. بيانات النموذج لم تُرسل إلى الجمعية بعد. تواصلي مع رواء عبر قنواتها الرسمية لإتمام التقديم.</p>
@@ -110,7 +110,7 @@ export default function JoinFlow({ kind }: { kind: Kind }) {
           </div>}
           {error && <p className="join-error" role="alert">{error}</p>}
           <div className="join-actions">{step > 0 && <button type="button" className="join-secondary" onClick={() => { setError(""); setStep((current) => current - 1); }}>السابق</button>}<button type="button" className="join-primary" onClick={step === 5 ? save : next}>{step === 5 ? "تجهيز رقم مرجعي" : "حفظ ومتابعة"}</button></div>
-          <p className="join-info-note">النموذج جاهز للربط بنظام استقبال الطلبات. لا تُحفظ بياناتك الشخصية أو تُرسل أثناء هذه النسخة.</p>
+          
         </>}
       </div>
     </div></section>
