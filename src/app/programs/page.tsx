@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
+import ProgramImageViewer from "./ProgramImageViewer";
 import styles from "./ProgramsPage.module.css";
 
 export const metadata: Metadata = { title: "البرامج والأنشطة | جمعية رواء للتنمية الأسرية" };
@@ -53,10 +53,7 @@ export default function ProgramsPage() {
         <div className={styles.grid}>{group.map((program, index) => {
           const number = groupIndex * 4 + index + 1;
           return <article className={styles.card} id={`program-${number}`} key={program.title}>
-            <div className={`${styles.cardVisual} ${photoPrograms.has(number) ? styles.cardVisualPhoto : styles.cardVisualPoster}`}>
-              {photoPrograms.has(number) && <Image className={styles.photoBackdrop} src={`/programs/program-${String(number).padStart(2, "0")}.webp`} alt="" aria-hidden="true" fill sizes="190px" />}
-              <Image src={`/programs/program-${String(number).padStart(2, "0")}.webp`} alt={`صورة برنامج ${program.title}`} fill sizes="(max-width: 570px) 90vw, 190px" />
-            </div>
+            <ProgramImageViewer number={number} title={program.title} photo={photoPrograms.has(number)} />
             <div className={styles.cardContent}>
               <div className={styles.cardTop}><span className={styles.cardNumber}>{String(number).padStart(2, "0")}</span><span className={styles.cardMark} aria-hidden="true"><span /></span></div>
               <div className={styles.cardBody}><h3>{program.title}</h3><p>{program.description}</p></div>
