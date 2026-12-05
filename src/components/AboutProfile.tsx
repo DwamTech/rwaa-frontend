@@ -136,9 +136,11 @@ export default function AboutProfile() {
 
     <section className={`${styles.section} ${styles.messageSection}`}>
       <div className={styles.messageInner}>
-        <div className={styles.sectionHeading}><span className={styles.accent} /><h2>كلمة رئيس مجلس الإدارة</h2></div>
-        <div className={styles.messageText}>{chairmanMessage.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-        <strong className={styles.signature}>أ. محمد بن عابد بن سالم القرشي</strong>
+        <div className={styles.messageLayout}>
+          <div className={styles.messageIntro}><div className={styles.sectionHeading}><span className={styles.accent} /><h2>كلمة رئيس مجلس الإدارة</h2></div></div>
+          <div className={styles.messageText}>{chairmanMessage.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+          <strong className={styles.signature}>أ. محمد بن عابد بن سالم القرشي</strong>
+        </div>
       </div>
     </section>
 
