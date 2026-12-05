@@ -20,9 +20,17 @@ export default function AboutProfile() {
   return <>
     <section className={styles.hero} aria-labelledby="about-title">
       <div className={styles.heroContent}>
-        <span className={styles.eyebrow}>الملف التعريفي</span>
-        <h1 id="about-title">من نحن</h1>
-        <span className={styles.heroRule} aria-hidden="true" />
+        <div className={styles.heroCopy}>
+          <span className={styles.eyebrow}>الملف التعريفي</span>
+          <h1 id="about-title">من نحن</h1>
+          <span className={styles.heroRule} aria-hidden="true" />
+          <p>جمعية رواء للتنمية الأسرية</p>
+          <span className={styles.heroPlace}>مكة المكرمة</span>
+        </div>
+        <div className={styles.heroVisual} aria-hidden="true">
+          <Image src="/vision-family-reading-covered.webp" alt="" fill priority sizes="(max-width: 760px) 100vw, 48vw" />
+          <span className={styles.heroVisualRing} />
+        </div>
       </div>
     </section>
 
