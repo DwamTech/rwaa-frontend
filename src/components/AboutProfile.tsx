@@ -110,15 +110,19 @@ export default function AboutProfile() {
       <div className={styles.shell}>
         <div className={styles.subsectionHeading}><h2 id="structure-title">الهيكل التنظيمي</h2></div>
         <div className={styles.orgChart}>
-          <div className={styles.orgCore}>
-            <span>الجمعية العمومية</span><span>مجلس الإدارة</span><span>المدير التنفيذي</span>
+          <div className={styles.orgTop}>
+            <div className={styles.orgCore}>
+              <span>الجمعية العمومية</span><span>مجلس الإدارة</span><span>المدير التنفيذي</span>
+            </div>
+            <div className={styles.orgSupport}><span>سكرتير تنفيذي</span><span>الجودة والتطوير</span></div>
           </div>
-          <div className={styles.orgSupport}><span>سكرتير تنفيذي</span><span>الجودة والتطوير</span></div>
-          <div className={styles.departmentGrid}>
-            {departments.map((department) => <div className={styles.department} key={department.title}>
-              <h3>{department.title}</h3>
-              <ul>{department.children.map((child) => <li key={child}>{child}</li>)}</ul>
-            </div>)}
+          <div className={styles.orgBranches}>
+            <div className={styles.departmentGrid}>
+              {departments.map((department) => <div className={styles.department} key={department.title}>
+                <h3>{department.title}</h3>
+                <ul>{department.children.map((child) => <li key={child}>{child}</li>)}</ul>
+              </div>)}
+            </div>
           </div>
         </div>
       </div>
@@ -131,7 +135,7 @@ export default function AboutProfile() {
           <article><span>رسالتنا</span><p>جمعية غير ربحية لبناء الأسرة المكية وتمكينها لمواطنة مسؤولة ببرامج متخصصة وفريق عمل متخصص</p></article>
         </div>
         <div className={styles.goalsValues}>
-          <div><h2>أهدافنا</h2><ol>{goals.map((goal) => <li key={goal}>{goal}</li>)}</ol></div>
+          <div><h2>أهدافنا</h2><ol>{goals.map((goal, index) => <li key={goal}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{goal}</li>)}</ol></div>
           <div><h2>قيمنا</h2><ul>{values.map((value) => <li key={value}>{value}</li>)}</ul></div>
         </div>
       </div>
