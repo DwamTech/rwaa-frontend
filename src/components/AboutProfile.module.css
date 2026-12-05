@@ -12,8 +12,8 @@
 .heroVisual img{object-fit:cover;object-position:48% 44%;transform:scale(1.04);transition:transform 1s cubic-bezier(.2,.7,.2,1)}.heroVisual:hover img{transform:scale(1.1)}
 .heroVisualRing{position:absolute;z-index:2;inset:13px;border:1px solid #ffffff7d;border-radius:190px 190px 23px 23px;pointer-events:none}
 .chapterNav{position:relative;z-index:4;margin-top:-35px;padding:0;background:linear-gradient(to bottom,transparent 0 35px,#f8fbfa 35px 100%)}
-.chapterNavInner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;width:min(1340px,calc(100% - 72px));margin:auto;padding:20px;border:1px solid #d7e9e3;border-radius:30px;background:#fdfdff;box-shadow:0 25px 65px #003e3826}
-.chapterNav a{position:relative;display:flex;align-items:center;min-height:76px;gap:12px;padding:13px 19px;overflow:hidden;border:1px solid #e0ede8;border-radius:18px;background:linear-gradient(125deg,#f8fcfa,#eff7f3);color:#174b46;transition:transform .28s,box-shadow .28s,background .28s,color .28s}
+.chapterNavInner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;width:min(1340px,calc(100% - 72px));margin:auto}
+.chapterNav a{position:relative;display:flex;align-items:center;min-height:76px;gap:12px;padding:13px 19px;overflow:hidden;border:1px solid #e0ede8;border-radius:18px;background:linear-gradient(125deg,#f8fcfa,#eff7f3);box-shadow:0 10px 28px #003e3815;color:#174b46;transition:transform .28s,box-shadow .28s,background .28s,color .28s}
 .chapterNav a::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#f79b20;opacity:.7;transition:width .28s,opacity .28s}.chapterNav a:nth-child(3n+2)::before{background:#11a89f}.chapterNav a:nth-child(3n)::before{background:#ad9c7c}
 .chapterNumber{position:relative;z-index:1;flex:none;color:#0b9a91;font-size:12px;font-weight:900;letter-spacing:.1em}.chapterLabel{position:relative;z-index:1;font-size:15px;font-weight:900;line-height:1.35}.chapterArrow{position:relative;z-index:1;margin-inline-start:auto;color:#0d8b83;font-family:Arial,sans-serif;font-size:22px;line-height:1;transition:transform .28s}
 .chapterNav a:hover,.chapterNav a:focus-visible{transform:translateY(-4px);box-shadow:0 14px 27px #00483f1a;background:#e9f6f1;outline:none}.chapterNav a:hover::before,.chapterNav a:focus-visible::before{width:7px;opacity:1}.chapterNav a:hover .chapterArrow,.chapterNav a:focus-visible .chapterArrow{transform:translate(-3px,3px)}
@@ -33,7 +33,7 @@
 @media(prefers-reduced-motion:reduce){.heroRule{animation:none}.chapterNav a,.boardCard,.milestones li{transition:none}}
 
 @media(max-width:900px){.chapterNavInner{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.chapterNav{top:auto;margin-top:-24px;background:linear-gradient(to bottom,transparent 0 24px,#f8fbfa 24px 100%)}.chapterNavInner{width:calc(100% - 32px);gap:8px;padding:10px;border-radius:20px}.chapterNav a{min-height:66px;padding:11px 12px;gap:8px;border-radius:13px}.chapterNumber{font-size:10px}.chapterLabel{font-size:13px}.chapterArrow{font-size:17px}}
+@media(max-width:760px){.chapterNav{top:auto;margin-top:-24px;background:linear-gradient(to bottom,transparent 0 24px,#f8fbfa 24px 100%)}.chapterNavInner{width:calc(100% - 32px);gap:8px}.chapterNav a{min-height:66px;padding:11px 12px;gap:8px;border-radius:13px}.chapterNumber{font-size:10px}.chapterLabel{font-size:13px}.chapterArrow{font-size:17px}}
 @media(max-width:400px){.chapterNav a{padding:10px 9px;gap:6px}.chapterLabel{font-size:12px}.chapterArrow{font-size:15px}}
 
 @media(max-width:1000px){.heroContent{gap:30px}.heroVisual{height:350px}.hero h1{font-size:clamp(65px,8vw,95px)}}
