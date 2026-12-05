@@ -35,38 +35,53 @@ export default function ContactPage() {
     <FloatingHeader />
 
     <section className="contact-hero" aria-labelledby="contact-title">
-      <div className="contact-hero-orbit" aria-hidden="true"><span /><span /></div>
       <div className="section-shell contact-hero-inner">
         <div className="contact-hero-copy">
-          <span className="contact-eyebrow">رواء أقرب إليكم</span>
-          <h1 id="contact-title">تواصلوا معنا <em>حيثما كنتم</em></h1>
-          <p>تابعوا أخبارنا وقصصنا، تواصلوا معنا مباشرة، أو تعرّفوا على مواقع رواء وأكاديمياتها.</p>
-          <a href="#social-channels" className="contact-hero-link">استكشفوا قنواتنا <ArrowIcon /></a>
+          <span className="contact-eyebrow">جمعية رواء للتنمية الأسرية</span>
+          <h1 id="contact-title">مساحةٌ للتواصل<span>وأثرٌ يستمر.</span></h1>
+          <p>يسعدنا أن نسمع منكم، وأن نشارككم أخبار رواء ومواقعها وقنواتها الرسمية.</p>
+          <div className="contact-hero-actions">
+            <a className="contact-hero-primary" href="https://wa.me/966554336647" target="_blank" rel="noopener noreferrer"><img src="/social/whatsapp.svg" alt="" />راسلوا رواء <ArrowIcon /></a>
+            <a className="contact-hero-secondary" href="#social-channels">حساباتنا الرسمية <ArrowIcon /></a>
+          </div>
+        </div>
+      </div>
+      <span className="contact-hero-line" aria-hidden="true" />
+    </section>
+
+    <section className="contact-direct-section" aria-labelledby="contact-direct-title">
+      <div className="section-shell contact-direct-panel">
+        <div className="contact-section-heading contact-direct-heading">
+          <span>01 / تواصل مباشر</span><h2 id="contact-direct-title">نبدأ الحديث من هنا</h2>
+          <p>اختاروا الطريقة الأقرب إليكم للتواصل مع الجمعية أو متابعة جديدها.</p>
+        </div>
+        <div className="contact-direct-grid">
+          <a className="contact-direct-card contact-direct-message" href="https://wa.me/966554336647" target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>للاستفسارات والتواصل</small><strong>تحدثوا معنا مباشرة</strong><span dir="ltr">+966 55 433 6647</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>
+          <a className="contact-direct-card contact-direct-channel" href="https://whatsapp.com/channel/0029Vb6xE892ZjCnusjMvi0S" target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>أخبار الجمعية في مكان واحد</small><strong>قناة رواء على واتساب</strong><span>انضموا وتابعوا المستجدات</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>
         </div>
       </div>
     </section>
 
-    <section className="contact-content" id="social-channels">
+    <section className="contact-social-section" id="social-channels" aria-labelledby="contact-social-title">
       <div className="section-shell">
-        <div className="contact-section-heading"><span>حساباتنا الرسمية</span><h2>كونوا أقرب إلى حكايات رواء</h2><p>اختاروا منصتكم المفضلة لمتابعة محتوى الجمعية ومستجداتها.</p></div>
+        <div className="contact-section-heading contact-social-heading"><span>02 / حساباتنا الرسمية</span><h2 id="contact-social-title">حكايات رواء أقرب إليكم</h2><p>تابعوا المحتوى والأنشطة عبر المنصة التي تفضلونها.</p></div>
         <div className="contact-social-grid">
-          {socialLinks.map((link, index) => <a className={`contact-social-card contact-social-${link.className}`} href={link.href} target="_blank" rel="noopener noreferrer" key={link.href} style={{ animationDelay: `${index * 90}ms` }} aria-label={`زيارة حساب رواء على ${link.name}`}>
-            <span className="contact-social-icon"><img src={`/social/${link.icon}.svg`} alt="" /></span>
+          {socialLinks.map((link, index) => <a className={`contact-social-card contact-social-${link.className}`} href={link.href} target="_blank" rel="noopener noreferrer" key={link.href} style={{ animationDelay: `${index * 80}ms` }} aria-label={`زيارة حساب رواء على ${link.name}`}>
+            <span className="contact-social-card-top"><span className="contact-social-icon"><img src={`/social/${link.icon}.svg`} alt="" /></span><span className="contact-social-index">{String(index + 1).padStart(2, "0")}</span></span>
             <span className="contact-social-text"><strong>{link.name}</strong><small dir="ltr">{link.handle}</small></span>
-            <span className="contact-social-arrow"><ArrowIcon /></span>
+            <span className="contact-social-action">زيارة الحساب <ArrowIcon /></span>
           </a>)}
         </div>
+      </div>
+    </section>
 
-        <div className="contact-section-heading contact-direct-heading"><span>تواصل مباشر</span><h2>رسالة واحدة تقرّبنا</h2><p>يسعدنا تواصلكم ومتابعتكم لقناة الجمعية.</p></div>
-        <div className="contact-direct-grid">
-          <a className="contact-direct-card contact-direct-message" href="https://wa.me/966554336647" target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span><small>للاستفسارات والتواصل</small><strong>راسلوا رواء على واتساب</strong></span><ArrowIcon /></a>
-          <a className="contact-direct-card contact-direct-channel" href="https://whatsapp.com/channel/0029Vb6xE892ZjCnusjMvi0S" target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span><small>لمتابعة أخبارنا</small><strong>انضموا إلى قناة واتساب</strong></span><ArrowIcon /></a>
-        </div>
-
-        <div className="contact-section-heading contact-locations-heading"><span>تفضلوا بزيارتنا</span><h2>مواقع رواء</h2><p>اعثروا على الموقع المناسب وافتحوا الاتجاهات مباشرة.</p></div>
+    <section className="contact-locations-section" id="contact-locations" aria-labelledby="contact-locations-title">
+      <div className="section-shell">
+        <div className="contact-section-heading contact-locations-heading"><span>03 / تفضلوا بزيارتنا</span><h2 id="contact-locations-title">مواقع رواء</h2><p>ثلاث وجهات تجمعنا بكم. اختاروا الموقع وافتحوا الاتجاهات مباشرة.</p></div>
         <div className="contact-location-grid">
           {locations.map((location, index) => <a className="contact-location-card" href={location.href} target="_blank" rel="noopener noreferrer" key={location.href} style={{ animationDelay: `${index * 100}ms` }}>
-            <span className="contact-location-icon"><PinIcon /></span><span className="contact-location-copy"><small>{location.detail}</small><strong>{location.name}</strong></span><span className="contact-location-action">عرض الموقع <ArrowIcon /></span>
+            <span className="contact-location-top"><span className="contact-location-icon"><PinIcon /></span><span className="contact-location-index">{String(index + 1).padStart(2, "0")}</span></span>
+            <span className="contact-location-copy"><small>{location.detail}</small><strong>{location.name}</strong></span><span className="contact-location-action">افتحوا الاتجاهات <ArrowIcon /></span>
           </a>)}
         </div>
       </div>
