@@ -34,10 +34,11 @@ export default function ContactPage() {
     </section>
 
     <section className="contact-direct-section" aria-labelledby="contact-direct-title">
-      <div className="section-shell contact-direct-panel">
+      <div className="section-shell contact-direct-layout">
         <div className="contact-section-heading contact-direct-heading">
           <span>01 / تواصل مباشر</span><h2 id="contact-direct-title">نبدأ الحديث من هنا</h2>
           <p>اختاروا الطريقة الأقرب إليكم للتواصل مع الجمعية أو متابعة جديدها.</p>
+          <div className="contact-direct-signal" aria-hidden="true"><span /><span /><span /><img src="/social/whatsapp.svg" alt="" /></div>
         </div>
         <div className="contact-direct-grid">
           <a className="contact-direct-card contact-direct-message" href="https://wa.me/966554336647" target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>للاستفسارات والتواصل</small><strong>تحدثوا معنا مباشرة</strong><span dir="ltr">+966 55 433 6647</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>
