@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AboutAudience from "./AboutAudience";
 import VisionBooksScene from "./VisionBooksScene";
 import {
   board, chairmanMessage, departments, familyReferences, futurePlans,
@@ -131,12 +132,7 @@ export default function AboutProfile() {
 
     <VisionBooksScene variant="about" />
 
-    <section className={`${styles.section} ${styles.audienceSection}`}>
-      <div className={`${styles.shell} ${styles.audienceLayout}`}>
-        <div><span className={styles.smallLabel}>الفئة المستهدفة</span><h2>الأسر بمنطقة مكة المكرمة</h2></div>
-        <div className={styles.audienceNumber}><span>عدد الأسر بمنطقة مكة المكرمة</span><strong>2,134,312</strong><span>أسرة</span><small>وزارة الاقتصاد والتخطيط</small></div>
-      </div>
-    </section>
+    <AboutAudience />
 
     <section className={`${styles.section} ${styles.messageSection}`}>
       <div className={styles.messageInner}>
