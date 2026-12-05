@@ -16,6 +16,10 @@ export default function SiteFooter() {
             <span className="footer-logo"><img src="/logo-transparent.png" alt="" /></span>
             <span className="footer-brand-name"><strong>جمعية رواء</strong><small>للتنمية الأسرية</small></span>
           </a>
+          <nav className="footer-legal-links" aria-label="روابط الشروط والخصوصية">
+            <a href="/terms/">الشروط والأحكام</a>
+            <a href="/privacy/">سياسة الخصوصية</a>
+          </nav>
         </div>
         <div className="footer-social">
           <span className="footer-social-title">تواصلوا معنا</span>
