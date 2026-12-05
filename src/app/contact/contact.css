@@ -78,3 +78,33 @@
 .contact-social-choice-icon{border:1px solid #e1ebe5;background:#fff;box-shadow:0 8px 18px #00372f14}.contact-social-choice-icon img{width:33px;height:33px}.contact-social-stage-icon{background:#fff;box-shadow:0 22px 42px #001b1d66,inset 0 1px #fff}.contact-social-stage-icon img{width:72px;height:72px}
 @media(max-width:1000px){.contact-social-stage-icon img{width:64px;height:64px}}
 @media(max-width:600px){.contact-social-choice-icon img{width:29px;height:29px}.contact-social-stage-icon img{width:53px;height:53px}}
+
+/* Direct contact: dark entry panel between the hero and social channels. */
+.contact-direct-section{isolation:isolate;overflow:hidden;padding-bottom:77px;background:radial-gradient(ellipse 48% 75% at 100% 10%,#105a55 0,transparent 74%),radial-gradient(ellipse 36% 65% at 0 100%,#17474b 0,transparent 75%),#062c31}
+.contact-direct-section::before{content:"";position:absolute;z-index:-1;left:-220px;bottom:-315px;width:690px;height:690px;border:1px solid #d9f2e014;border-radius:50%;box-shadow:0 0 0 70px #d9f2e008,0 0 0 140px #d9f2e005;pointer-events:none}
+.contact-direct-panel{isolation:isolate;overflow:hidden;margin-top:-70px;padding:44px 46px 46px;border:1px solid #86cbbc68;border-radius:28px;background:radial-gradient(circle at 8% 0,#168e7970 0,transparent 43%),linear-gradient(135deg,#0b4545 0,#073437 50%,#062b30 100%);box-shadow:0 30px 65px #001b1ec2,inset 0 1px #ffffff34;color:#fff}
+.contact-direct-panel::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#11a89f,#c3b69b 60%,#f79b20)}
+.contact-direct-panel::after{content:"";position:absolute;z-index:-1;top:-250px;left:-110px;width:600px;height:600px;border:1px solid #ffffff16;border-radius:50%;box-shadow:0 0 0 75px #ffffff06;pointer-events:none}
+.contact-direct-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.6fr);align-items:end;column-gap:45px;max-width:none;margin-bottom:29px;padding-bottom:24px;border-bottom:1px solid #c4e7d42e}
+.contact-direct-heading>span{grid-column:1/-1;color:#f7be7b;font-size:13px;letter-spacing:.035em}
+.contact-direct-heading h2{margin:8px 0 0;color:#fff;font-size:clamp(37px,3.8vw,57px);line-height:1.2}
+.contact-direct-heading p{max-width:390px;margin:0 0 3px;color:#c9e5db;font-size:16px;line-height:1.85}
+.contact-direct-grid{gap:16px}
+.contact-direct-card{min-height:205px;padding:27px 29px;border:1px solid #8bd4bf6b;border-radius:19px;background:radial-gradient(circle at 4% 0,#2aab9070,transparent 55%),linear-gradient(135deg,#117c70,#0a5658 70%,#0a494e);box-shadow:0 19px 38px #001b1f66,inset 0 1px #ffffff2c;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease,background .35s ease}
+.contact-direct-card::before{left:-85px;bottom:-130px;width:295px;height:295px;border-color:#ffffff27;box-shadow:0 0 0 42px #ffffff08}
+.contact-direct-card::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(115deg,transparent 30%,#ffffff12 50%,transparent 70%);transform:translateX(130%);transition:transform .65s ease;pointer-events:none}
+.contact-direct-card:hover::after,.contact-direct-card:focus-visible::after{transform:translateX(-130%)}
+.contact-direct-channel{border-color:#b6d3c34f;background:radial-gradient(circle at 0 0,#456f6680,transparent 55%),linear-gradient(135deg,#1d5050,#143d41 72%,#10353c);color:#fff;box-shadow:0 19px 38px #001b1f66,inset 0 1px #ffffff20}
+.contact-direct-channel::before{border-color:#ffffff20;box-shadow:0 0 0 42px #ffffff07}
+.contact-direct-card:hover,.contact-direct-card:focus-visible,.contact-direct-channel:hover{transform:translateY(-5px);border-color:#b0e8d2;box-shadow:0 26px 45px #00151899,inset 0 1px #ffffff4a}
+.contact-direct-icon,.contact-direct-channel .contact-direct-icon{width:69px;height:69px;border:1px solid #d7fae390;border-radius:18px;background:#ffffff20;box-shadow:inset 0 1px #ffffff51}
+.contact-direct-icon img{width:39px;height:39px}
+.contact-direct-copy small,.contact-direct-channel .contact-direct-copy small{color:#bcebd8}
+.contact-direct-copy strong{color:#fff;font-size:clamp(22px,2.1vw,29px)}
+.contact-direct-copy>span,.contact-direct-channel .contact-direct-copy>span{color:#d9eee3}
+.contact-direct-arrow,.contact-direct-channel .contact-direct-arrow{border-color:#d7f6e36e;background:#ffffff16;color:#fff}
+@media(max-width:900px){.contact-direct-heading{grid-template-columns:1fr;gap:6px}.contact-direct-heading>span{grid-column:auto}.contact-direct-heading p{max-width:640px;margin-top:2px}}
+@media(max-width:700px){.contact-direct-section{padding-bottom:62px}.contact-direct-panel{margin-top:-60px;padding:30px 23px 28px;border-radius:23px}.contact-direct-heading{margin-bottom:21px;padding-bottom:20px}.contact-direct-heading h2{font-size:clamp(32px,7vw,43px)}.contact-direct-heading p{font-size:14px}.contact-direct-card{min-height:160px;padding:21px}}
+@media(max-width:520px){.contact-direct-panel{padding:26px 17px 19px}.contact-direct-card{min-height:147px;gap:12px;padding:17px}.contact-direct-icon,.contact-direct-channel .contact-direct-icon{width:52px;height:52px;border-radius:14px}.contact-direct-icon img{width:30px;height:30px}.contact-direct-copy strong{font-size:18px}.contact-direct-copy>span,.contact-direct-channel .contact-direct-copy>span{font-size:12px}.contact-direct-arrow,.contact-direct-channel .contact-direct-arrow{width:31px;height:31px}}
+@media(prefers-reduced-motion:reduce){.contact-direct-card::after{transition:none}}
+.contact-direct-section{overflow:visible}.contact-direct-section::before{left:0;width:min(690px,100%)}
