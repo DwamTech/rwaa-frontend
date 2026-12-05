@@ -164,7 +164,7 @@ export default function AboutProfile() {
     <section className={`${styles.section} ${styles.partnersSection}`} id="partners">
       <div className={styles.shell}>
         <div className={styles.sectionHeading}><span className={styles.accent} /><h2>شركاء رواء</h2></div>
-        <div className={styles.partnersGrid}>{Array.from({ length: 14 }, (_, index) => <div className={styles.partner} key={index}><Image src={`/about/assets/partner-${index + 1}.webp`} alt={`شعار شريك رواء ${index + 1}`} width={280} height={210} sizes="(max-width: 600px) 42vw, 18vw" /></div>)}</div>
+        <div className={styles.partnersGrid}>{Array.from({ length: 14 }, (_, index) => <div className={styles.partner} key={index}><div className={styles.partnerLogo}><Image src={index === 4 ? "/social/national-center-transparent.png" : `/about/assets/partner-${index + 1}.webp`} alt={`شعار شريك رواء ${index + 1}`} width={280} height={210} sizes="(max-width: 600px) 42vw, 18vw" /></div></div>)}</div>
       </div>
     </section>
   </>;
