@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { goals as aboutGoals, values as aboutValues } from "./aboutContent";
 
 const chapters = [
   {
@@ -27,6 +28,13 @@ const chapters = [
     ],
     tone: "sand",
   },
+] as const;
+
+const aboutChapters = [
+  chapters[0],
+  chapters[1],
+  { number: "03", title: "الأهداف", goals: aboutGoals, tone: "sand" },
+  { number: "04", title: "القيم", values: aboutValues, tone: "values" },
 ] as const;
 
 function RisingWords({ text }: { text: string }) {
@@ -75,15 +83,15 @@ export default function VisionBooksScene({ variant = "home" }: { variant?: "home
       </div>
     </div>}
 
-    <div ref={libraryRef} className="section-shell vision-library" aria-label={isAbout ? "رؤية الجمعية ورسالتها" : "رؤية الجمعية ورسالتها وأهدافها"}>
-      {isAbout ? <h2 className="vision-about-title" id="vision-about-title">رؤيتنا ورسالتنا</h2> : <div className="vision-library-heading"><span>ثلاثة فصول تصنع الأثر</span><i aria-hidden="true" /></div>}
+    <div ref={libraryRef} className="section-shell vision-library" aria-label={isAbout ? "رؤية الجمعية ورسالتها وأهدافها وقيمها" : "رؤية الجمعية ورسالتها وأهدافها"}>
+      {isAbout ? <h2 className="vision-about-title" id="vision-about-title">رؤيتنا ورسالتنا وأهدافنا وقيمنا</h2> : <div className="vision-library-heading"><span>ثلاثة فصول تصنع الأثر</span><i aria-hidden="true" /></div>}
       <div className="vision-books-grid">
-        {(isAbout ? chapters.slice(0, 2) : chapters).map((chapter, index) => <article className={`vision-chapter vision-chapter-${chapter.tone}`} style={{ "--chapter-delay": `${index * 2.85}s` } as CSSProperties} key={chapter.title}>
+        {(isAbout ? aboutChapters : chapters).map((chapter, index) => <article className={`vision-chapter vision-chapter-${chapter.tone}`} style={{ "--chapter-delay": `${index * (isAbout ? 1.65 : 2.85)}s` } as CSSProperties} key={chapter.title}>
           <div className="vision-chapter-light" aria-hidden="true" />
           <div className="vision-chapter-copy">
             {/* <span className="vision-chapter-number">{chapter.number} / رواء</span> */}
             <h3><RisingWords text={chapter.title} /></h3>
-            {"text" in chapter ? <p><RisingWords text={isAbout ? chapter.text.replace(/\.$/, "") : chapter.text} /></p> : <ul>{chapter.goals.map((goal, goalIndex) => <li style={{ "--goal-delay": `${goalIndex * 170}ms` } as CSSProperties} key={goal}>{goal}</li>)}</ul>}
+            {"text" in chapter ? <p><RisingWords text={isAbout ? chapter.text.replace(/\.$/, "") : chapter.text} /></p> : <ul>{("goals" in chapter ? chapter.goals : chapter.values).map((item, itemIndex) => <li style={{ "--goal-delay": `${itemIndex * (isAbout ? 130 : 170)}ms` } as CSSProperties} key={item}>{item}</li>)}</ul>}
           </div>
           <OpenBook title={chapter.title} />
         </article>)}
