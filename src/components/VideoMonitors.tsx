@@ -5,7 +5,7 @@ export default function VideoMonitors() {
     {[0, 1, 2].map((index) => {
       const video = videos[index];
       const poster = video ? videoPoster(video) || monitorPlaceholders[index] : monitorPlaceholders[index];
-      const href = video ? `/videos/${video.slug}/` : `/videos/screen-${index + 1}/`;
+      const href = video ? `/videos/${video.slug}/#watch` : `/videos/screen-${index + 1}/#watch`;
       const preview = video?.preview || (video?.kind === "file" ? video.src : monitorPreviewVideo);
       return <a className={`home-video-monitor home-video-monitor-${index + 1}`} href={href} aria-label={video ? `عرض صفحة فيديو ${video.title}` : `عرض صفحة الشاشة ${index + 1} قيد الإعداد`} key={index}>
         <div className="home-video-monitor-frame">

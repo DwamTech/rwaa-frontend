@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
+import VideoDetailPlayer from "@/components/VideoDetailPlayer";
 import { monitorPlaceholders, monitorPreviewVideo, videoPoster, videos } from "@/data/videos";
 
 const slotNames = ["الأولى", "الثانية", "الثالثة"];
@@ -48,11 +49,12 @@ export default async function VideoPage({ params }: { params: Promise<{ videoSlu
     </section>
     <section className="inner-content video-detail-content">
       <div className="section-shell">
-        <div className="video-detail-player">
-          {video?.kind === "youtube" ? <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
-            : video?.kind === "file" ? <video controls preload="metadata" poster={poster} src={video.src} aria-label={video.title} />
-              : <video controls preload="metadata" poster={poster} src={monitorPreviewVideo} aria-label="فيديو العائلة في مرئيات رواء" />}
-        </div>
+        <VideoDetailPlayer
+          title={video?.title || "فيديو العائلة في مرئيات رواء"}
+          poster={poster}
+          youtubeId={video?.kind === "youtube" ? video.id : undefined}
+          src={video?.kind === "file" ? video.src : monitorPreviewVideo}
+        />
         <a className="video-detail-all" href="/videos/">العودة إلى جميع المرئيات</a>
       </div>
     </section>
