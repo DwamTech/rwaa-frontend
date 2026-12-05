@@ -82,7 +82,7 @@
 /* A two-column contact experience with a quiet animated signal. */
 .contact-direct-section{
   position:relative;isolation:isolate;overflow:hidden;
-  padding:31px 0 35px;
+  padding:20px 0 23px;
   background:radial-gradient(ellipse 43% 76% at 100% 25%,#12635a74,transparent 80%),radial-gradient(ellipse 34% 64% at 0 100%,#13515765,transparent 82%),linear-gradient(125deg,#082e33,#06262b 68%,#041f25);
   color:#fff;
 }
@@ -97,33 +97,33 @@
 }
 .contact-direct-layout{display:grid;grid-template-columns:minmax(300px,.72fr) minmax(0,1.28fr);align-items:center;gap:clamp(32px,5vw,80px)}
 .contact-direct-heading{position:relative;max-width:none;margin:0;padding:0 0 0 28px;border-left:1px solid #b5e0d238}
-.contact-direct-heading>span{display:inline-flex;align-items:center;min-height:33px;padding:5px 13px;border:1px solid #eeb97577;border-radius:99px;background:#eeb97518;color:#f5c188;font-size:12px}
-.contact-direct-heading h2{max-width:530px;margin:12px 0 7px;color:#fff;font-size:clamp(39px,3.6vw,54px);line-height:1.12}
-.contact-direct-heading p{max-width:395px;color:#c9e3d9;font-size:15px;line-height:1.7}
-.contact-direct-signal{position:absolute;left:30px;bottom:0;display:grid;place-items:center;width:62px;height:62px;border:1px solid #b3e8d34f;border-radius:50%;background:radial-gradient(circle,#24b99d29,transparent 72%)}
+.contact-direct-heading>span{display:inline-flex;align-items:center;min-height:27px;padding:3px 11px;border:1px solid #eeb97577;border-radius:99px;background:#eeb97518;color:#f5c188;font-size:11px}
+.contact-direct-heading h2{max-width:530px;margin:8px 0 4px;color:#fff;font-size:clamp(38px,3.4vw,50px);line-height:1.1}
+.contact-direct-heading p{max-width:395px;color:#c9e3d9;font-size:14px;line-height:1.55}
+.contact-direct-signal{position:absolute;top:0;left:0;display:grid;place-items:center;width:45px;height:45px;border:1px solid #b3e8d34f;border-radius:50%;background:radial-gradient(circle,#24b99d29,transparent 72%)}
 .contact-direct-signal::before,.contact-direct-signal::after{content:"";position:absolute;inset:-17px;border:1px solid #86d4bd36;border-radius:50%;animation:contact-signal 4s ease-out infinite}
 .contact-direct-signal::after{animation-delay:2s}
 .contact-direct-signal span:first-child{position:absolute;inset:14px;border:1px dashed #b4e8d354;border-radius:50%}
 .contact-direct-signal span:nth-child(2){position:absolute;top:1px;right:16px;width:8px;height:8px;border-radius:50%;background:#f79b20;box-shadow:0 0 16px #f79b20}
 .contact-direct-signal span:nth-child(3){position:absolute;bottom:10px;left:9px;width:5px;height:5px;border-radius:50%;background:#8ddcc5}
 .contact-direct-signal img{width:30px;height:30px;object-fit:contain}
-.contact-direct-grid{display:grid;grid-template-columns:1fr;gap:8px}
-.contact-direct-card{min-height:111px;padding:15px 21px;gap:15px;border:1px solid #8ee2c886;border-radius:19px;background:radial-gradient(circle at 0 0,#56d6aa59,transparent 49%),linear-gradient(125deg,#0e8b78,#096363 75%,#07565b);box-shadow:0 23px 48px #00191d88,inset 0 1px #ffffff4d;color:#fff;transition:transform .35s ease,border-color .35s ease}
+.contact-direct-grid{display:grid;grid-template-columns:1fr;gap:6px}
+.contact-direct-card{min-height:91px;padding:10px 17px;gap:12px;border:1px solid #8ee2c886;border-radius:17px;background:radial-gradient(circle at 0 0,#56d6aa59,transparent 49%),linear-gradient(125deg,#0e8b78,#096363 75%,#07565b);box-shadow:0 23px 48px #00191d88,inset 0 1px #ffffff4d;color:#fff;transition:transform .35s ease,border-color .35s ease}
 .contact-direct-card::before{left:-110px;bottom:-174px;width:385px;height:385px;border-color:#ffffff2a;box-shadow:0 0 0 51px #ffffff08,0 0 0 102px #ffffff05}
 .contact-direct-card::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff13 50%,transparent 70%);transform:translateX(125%);transition:transform .7s ease;pointer-events:none}
 .contact-direct-card:hover::after,.contact-direct-card:focus-visible::after{transform:translateX(-125%)}
 .contact-direct-card:hover,.contact-direct-card:focus-visible{transform:translateY(-5px);border-color:#b5f0d9;box-shadow:0 31px 55px #00191d99,inset 0 1px #ffffff61}
-.contact-direct-channel{min-height:105px;border-color:#a6d0c25c;background:radial-gradient(circle at 0 0,#568a7c50,transparent 47%),linear-gradient(125deg,#244d4c,#14383d 70%,#103138);box-shadow:0 16px 35px #00191d68,inset 0 1px #ffffff24;color:#fff}
+.contact-direct-channel{min-height:87px;border-color:#a6d0c25c;background:radial-gradient(circle at 0 0,#568a7c50,transparent 47%),linear-gradient(125deg,#244d4c,#14383d 70%,#103138);box-shadow:0 16px 35px #00191d68,inset 0 1px #ffffff24;color:#fff}
 .contact-direct-channel::before{border-color:#ffffff1e;box-shadow:0 0 0 51px #ffffff07}
 .contact-direct-channel:hover{box-shadow:0 27px 45px #00191d94}
-.contact-direct-icon,.contact-direct-channel .contact-direct-icon{width:54px;height:54px;border:1px solid #d3f8e28c;border-radius:16px;background:#ffffff20;box-shadow:inset 0 1px #ffffff5b}
-.contact-direct-icon img{width:31px;height:31px}
+.contact-direct-icon,.contact-direct-channel .contact-direct-icon{width:47px;height:47px;border:1px solid #d3f8e28c;border-radius:14px;background:#ffffff20;box-shadow:inset 0 1px #ffffff5b}
+.contact-direct-icon img{width:27px;height:27px}
 .contact-direct-copy{gap:2px}.contact-direct-copy small,.contact-direct-channel .contact-direct-copy small{color:#d1f1e1;font-size:12px}
-.contact-direct-copy strong{color:#fff;font-size:clamp(22px,2.1vw,29px)}
+.contact-direct-copy strong{color:#fff;font-size:clamp(21px,2vw,27px)}
 .contact-direct-copy>span,.contact-direct-channel .contact-direct-copy>span{color:#e2f4e9;font-size:13px}
 .contact-direct-arrow,.contact-direct-channel .contact-direct-arrow{width:38px;height:38px;border-color:#d5f4e186;background:#ffffff1c;color:#fff}
 @keyframes contact-signal{0%{transform:scale(.74);opacity:.65}80%,100%{transform:scale(1.42);opacity:0}}
-@media(max-width:1050px){.contact-direct-layout{grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:35px}.contact-direct-card{padding:25px}.contact-direct-icon,.contact-direct-channel .contact-direct-icon{width:62px;height:62px}.contact-direct-icon img{width:35px;height:35px}.contact-direct-copy strong{font-size:25px}}
-@media(max-width:800px){.contact-direct-section{padding:32px 0 36px}.contact-direct-layout{grid-template-columns:1fr;gap:17px}.contact-direct-heading{padding:0;border:0}.contact-direct-heading h2{max-width:none;margin:9px 0 5px;font-size:clamp(37px,5.5vw,47px)}.contact-direct-heading p{max-width:650px}.contact-direct-signal{top:-2px;bottom:auto;left:14px;width:62px;height:62px;opacity:.7}.contact-direct-signal img{width:29px;height:29px}}
-@media(max-width:600px){.contact-direct-section{padding:27px 0 31px}.contact-direct-layout{gap:13px}.contact-direct-heading h2{max-width:360px;font-size:clamp(34px,7.2vw,41px)}.contact-direct-heading p{font-size:13px;line-height:1.55}.contact-direct-signal{width:52px;height:52px;left:4px;opacity:.5}.contact-direct-signal img{width:24px;height:24px}.contact-direct-signal::before,.contact-direct-signal::after{inset:-8px}.contact-direct-grid{gap:8px}.contact-direct-card{min-height:105px;gap:11px;padding:12px}.contact-direct-channel{min-height:101px}.contact-direct-icon,.contact-direct-channel .contact-direct-icon{width:46px;height:46px;border-radius:13px}.contact-direct-icon img{width:26px;height:26px}.contact-direct-copy{gap:2px}.contact-direct-copy strong{font-size:18px}.contact-direct-copy>span,.contact-direct-channel .contact-direct-copy>span{font-size:12px}.contact-direct-arrow,.contact-direct-channel .contact-direct-arrow{width:31px;height:31px}}
+@media(max-width:1050px){.contact-direct-layout{grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:28px}.contact-direct-card{padding:12px 16px}.contact-direct-icon,.contact-direct-channel .contact-direct-icon{width:47px;height:47px}.contact-direct-icon img{width:27px;height:27px}.contact-direct-copy strong{font-size:23px}}
+@media(max-width:800px){.contact-direct-section{padding:21px 0 23px}.contact-direct-layout{grid-template-columns:1fr;gap:11px}.contact-direct-heading{padding:0;border:0}.contact-direct-heading h2{max-width:none;margin:7px 0 4px;font-size:clamp(35px,5.2vw,44px)}.contact-direct-heading p{max-width:650px}.contact-direct-signal{top:-2px;bottom:auto;left:14px;width:56px;height:56px;opacity:.7}.contact-direct-signal img{width:27px;height:27px}}
+@media(max-width:600px){.contact-direct-section{padding:16px 0 19px}.contact-direct-layout{gap:8px}.contact-direct-heading h2{max-width:360px;font-size:clamp(32px,7vw,39px)}.contact-direct-heading p{font-size:12px;line-height:1.45}.contact-direct-signal{width:45px;height:45px;left:4px;opacity:.5}.contact-direct-signal img{width:21px;height:21px}.contact-direct-signal::before,.contact-direct-signal::after{inset:-7px}.contact-direct-grid{gap:6px}.contact-direct-card{min-height:87px;gap:9px;padding:9px 11px}.contact-direct-channel{min-height:83px}.contact-direct-icon,.contact-direct-channel .contact-direct-icon{width:44px;height:44px;border-radius:12px}.contact-direct-icon img{width:25px;height:25px}.contact-direct-copy{gap:1px}.contact-direct-copy strong{font-size:17px}.contact-direct-copy>span,.contact-direct-channel .contact-direct-copy>span{font-size:11px}.contact-direct-arrow,.contact-direct-channel .contact-direct-arrow{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.contact-direct-signal::before,.contact-direct-signal::after{animation:none}.contact-direct-card::after{transition:none}}
