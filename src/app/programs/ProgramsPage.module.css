@@ -24,6 +24,12 @@
 @supports(animation-timeline:view()){.card{animation:cardEnter .72s both;animation-timeline:view();animation-range:entry 0% entry 70%}.card:nth-child(2){animation-range:entry 5% entry 75%}.card:nth-child(3){animation-range:entry 10% entry 80%}.card:nth-child(4){animation-range:entry 15% entry 85%}}@keyframes cardEnter{from{opacity:.25;translate:0 24px}to{opacity:1;translate:0 0}}
 @media(max-width:1000px){.indexInner{grid-template-columns:repeat(3,minmax(0,1fr))}.heroFigure{max-width:290px}.card{min-height:355px}}
 @media(max-width:760px){.hero,.heroInner{min-height:0}.heroInner{grid-template-columns:1fr;gap:22px;width:calc(100% - 40px);padding:155px 0 70px}.hero h1{font-size:clamp(55px,12vw,88px)}.heroFigure{display:none}.index{padding:32px 0}.indexInner,.shell{width:calc(100% - 32px)}.indexInner{grid-template-columns:repeat(2,minmax(0,1fr))}.index a{min-height:55px;padding:11px;font-size:12px}.group{padding:66px 0 75px}.groupHeading{gap:13px}.groupRange{min-width:85px;padding:10px 8px;font-size:11px}.grid{gap:12px}.card{min-height:0;padding:24px}.card p{font-size:15px}}
+
+@media (max-width: 760px) {
+  .heroInner { justify-items: center; }
+  .heroCopy { padding-inline-start: 0; border-inline-start: 0; text-align: center; }
+  .heroRule { margin-inline: auto; }
+}
 @media(max-width:570px){.indexInner,.grid{grid-template-columns:1fr}.index a{min-height:48px}.groupHeading h2{font-size:27px}.groupLine{display:none}.card{min-height:0}.cardBody{padding:20px 0 25px}}
 @media(prefers-reduced-motion:reduce){.card,.index a{animation:none;transition:none;translate:none}}
 .card{display:grid;grid-template-columns:190px minmax(0,1fr);gap:25px;min-height:305px;padding:18px}

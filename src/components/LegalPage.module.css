@@ -12,4 +12,11 @@
 .contactCard{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 36px;border:1px solid #197d6e;border-radius:22px;background:radial-gradient(circle at 0 0,#167c6e78,transparent 48%),linear-gradient(125deg,#083c3b,#082a2f);color:#fdfdff}.contactCard div>span{color:#f6c88c;font-size:13px;font-weight:900}.contactCard h2{margin:5px 0;color:#fff;font-size:clamp(24px,2.2vw,31px);font-weight:900}.contactCard p{margin:0;color:#cee7dc;font-size:14px;font-weight:700;line-height:1.8}.contactCard a{flex:none;display:flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid #f4c58b;border-radius:11px;background:#f79b20;color:#173e3c;font-size:14px;font-weight:900;text-decoration:none;transition:transform .25s ease,background .25s ease}.contactCard a:hover,.contactCard a:focus-visible{transform:translateY(-3px);background:#ffc275}
 @media(max-width:900px){.heroInner{grid-template-columns:1fr}.heroArt{display:none}.layout{grid-template-columns:1fr}.aside{position:static;order:-1}.aside nav{grid-template-columns:repeat(2,minmax(0,1fr))}.asideNote{display:none}}
 @media(max-width:600px){.hero,.heroInner{min-height:0}.heroInner{width:calc(100% - 36px);padding:145px 0 72px}.hero h1{font-size:clamp(44px,11vw,63px)}.hero p{font-size:16px}.switcher,.layout{width:calc(100% - 28px)}.switcher{gap:5px;padding:6px}.switcher a{flex:1;min-height:45px;padding:7px;font-size:12px}.contentShell{padding:47px 0 75px}.section{padding:25px 22px}.sectionHead{gap:12px;margin-bottom:16px}.sectionHead span{width:39px;height:39px}.section h2{font-size:23px}.section p{font-size:15px}.aside nav{grid-template-columns:1fr}.contactCard{align-items:stretch;flex-direction:column;padding:26px}.contactCard a{justify-content:center}}
+
+@media (max-width: 760px) {
+  .heroInner { justify-items: center; }
+  .heroCopy { margin-inline: auto; text-align: center; }
+  .backLink { justify-content: center; }
+  .kicker, .hero p { margin-inline: auto; }
+}
 @media(prefers-reduced-motion:reduce){.switcher a,.aside a,.contactCard a{transition:none}}

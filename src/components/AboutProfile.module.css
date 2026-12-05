@@ -63,6 +63,14 @@
 @media(max-width:1000px){.heroContent{gap:30px}.heroVisual{height:350px}.hero h1{font-size:clamp(65px,8vw,95px)}}
 @media(max-width:760px){.hero{min-height:0;background-position:50% center}.hero::before{background:linear-gradient(180deg,#052c2ff0,#073a3de6)}.heroContent{display:grid;grid-template-columns:1fr;gap:35px;width:calc(100% - 40px);padding:145px 0 69px}.heroCopy::before{right:-11px;top:-18px;width:70px;height:70px}.hero h1{font-size:clamp(65px,15vw,88px);margin:17px 0 16px}.heroCopy p{font-size:clamp(19px,5vw,25px);margin:21px 0 9px}.heroVisual{width:100%;height:clamp(225px,55vw,330px);border-radius:170px 170px 24px 24px;transform:none}.heroVisualRing{border-radius:160px 160px 16px 16px}.heroVisual img{object-position:50% 42%}}
 @media(prefers-reduced-motion:reduce){.heroVisual img{transition:none}}
+
+@media (max-width: 760px) {
+  .heroContent { justify-items: center; }
+  .heroCopy { text-align: center; }
+  .heroCopy::before { display: none; }
+  .heroRule { margin-inline: auto; }
+  .heroPlace { justify-content: center; }
+}
 @media(max-width:760px){.quoteCard{padding:0}.quoteIdentity{min-height:126px;gap:15px;padding:17px 19px}.quotePortrait{width:86px;height:86px;border-radius:15px}.quoteCard figcaption{gap:5px}.quoteCard figcaption span{font-size:11px}.quoteCard figcaption strong{font-size:17px}.quoteCard blockquote{padding:22px 23px 26px;font-size:16px;line-height:1.9}}
 @media(prefers-reduced-motion:reduce){.quoteCard,.referenceCard{transition:none}}
 @media(max-width:760px){.storyLayout{gap:36px}.storyPhoto{min-height:420px;border-radius:150px 150px 22px 22px;background-position:50% 40%}.storyPhoto::before{inset:10px;border-radius:140px 140px 14px 14px}.storyCopy{padding:0}.storyCopy h2{margin-bottom:31px;padding-bottom:20px}.storyCopy p{padding:0 21px 22px 0;font-size:15px;line-height:1.9}.storyCopy p:first-of-type{font-size:16px}.storyWords{margin-top:26px}}

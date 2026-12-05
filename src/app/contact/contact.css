@@ -123,3 +123,10 @@
 @media(max-width:800px){.contact-direct-section{padding:21px 0 23px;background-position:center 48%}.contact-direct-layout{grid-template-columns:1fr;gap:11px}.contact-direct-heading{padding:0;border:0}.contact-direct-heading h2{max-width:none;margin:7px 0 4px;font-size:clamp(33px,4.8vw,41px)}.contact-direct-heading p{max-width:650px}.contact-direct-signal{top:-2px;bottom:auto;left:14px;width:56px;height:56px;opacity:.7}.contact-direct-signal img{width:27px;height:27px}}
 @media(max-width:600px){.contact-direct-section{padding:16px 0 19px;background-image:linear-gradient(90deg,#052b30d8,#052b30d1),url('/contact-direct-bg.webp')}.contact-direct-layout{gap:8px}.contact-direct-heading h2{max-width:360px;font-size:clamp(30px,6.6vw,36px)}.contact-direct-heading p{font-size:12px;line-height:1.45}.contact-direct-signal{width:45px;height:45px;left:4px;opacity:.5}.contact-direct-signal img{width:21px;height:21px}.contact-direct-signal::before,.contact-direct-signal::after{inset:-7px}.contact-direct-grid{gap:6px}.contact-direct-card{display:grid;grid-template-columns:35px minmax(0,1fr);align-content:center;min-height:124px;gap:6px;padding:10px}.contact-direct-channel{min-height:124px}.contact-direct-icon,.contact-direct-channel .contact-direct-icon{width:35px;height:35px;border-radius:10px}.contact-direct-icon img{width:21px;height:21px}.contact-direct-copy{gap:2px}.contact-direct-copy small,.contact-direct-channel .contact-direct-copy small{font-size:10px;line-height:1.25}.contact-direct-copy strong{font-size:14px;line-height:1.35}.contact-direct-copy>span,.contact-direct-channel .contact-direct-copy>span{font-size:10px}.contact-direct-arrow,.contact-direct-channel .contact-direct-arrow{display:none}}
 @media(prefers-reduced-motion:reduce){.contact-direct-signal::before,.contact-direct-signal::after{animation:none}.contact-direct-card::after{transition:none}}
+
+@media (max-width: 700px) {
+  .contact-hero-inner { justify-content: center; }
+  .contact-hero-copy { margin-inline: auto; padding-right: 0; border-right: 0; text-align: center; }
+  .contact-hero-copy p { margin-inline: auto; }
+  .contact-hero-actions { justify-content: center; }
+}
