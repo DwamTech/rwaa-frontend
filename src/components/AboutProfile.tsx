@@ -48,9 +48,11 @@ export default function AboutProfile() {
       <div className={styles.shell}>
         <div className={styles.quotesGrid}>
           {quotes.map((quote) => <figure className={styles.quoteCard} key={quote.person}>
-            <div className={styles.quotePortrait}><Image src={quote.portrait} alt={quote.person} fill sizes="(max-width: 700px) 130px, 160px" /></div>
+            <div className={styles.quoteIdentity}>
+              <div className={styles.quotePortrait}><Image src={quote.portrait} alt={quote.person} fill sizes="112px" /></div>
+              <figcaption><span>{quote.title}</span><strong>{quote.person}</strong></figcaption>
+            </div>
             <blockquote>{quote.text}</blockquote>
-            <figcaption><span>{quote.title}</span><strong>{quote.person}</strong></figcaption>
           </figure>)}
         </div>
         <div className={styles.referenceGrid}>
