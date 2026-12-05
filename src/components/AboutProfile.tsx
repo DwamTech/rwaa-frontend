@@ -28,7 +28,11 @@ export default function AboutProfile() {
 
     <nav className={styles.chapterNav} aria-label="أقسام من نحن">
       <div className={styles.chapterNavInner}>
-        {chapters.map((chapter) => <a href={chapter.href} key={chapter.href}>{chapter.label}</a>)}
+        {chapters.map((chapter, index) => <a href={chapter.href} key={chapter.href}>
+          <span className={styles.chapterNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <span className={styles.chapterLabel}>{chapter.label}</span>
+          <span className={styles.chapterArrow} aria-hidden="true">↙</span>
+        </a>)}
       </div>
     </nav>
 
