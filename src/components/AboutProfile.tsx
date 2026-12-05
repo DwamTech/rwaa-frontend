@@ -1,4 +1,5 @@
 import Image from "next/image";
+import VisionBooksScene from "./VisionBooksScene";
 import {
   board, chairmanMessage, departments, familyReferences, futurePlans,
   generalAssembly, goals, milestones, quotes, statistics, story, values, views,
@@ -128,12 +129,10 @@ export default function AboutProfile() {
       </div>
     </section>
 
-    <section className={`${styles.section} ${styles.directionSection}`} id="direction">
+    <VisionBooksScene variant="about" />
+
+    <section className={`${styles.section} ${styles.directionSection}`}>
       <div className={styles.shell}>
-        <div className={styles.directionLead}>
-          <article><span>رؤيتنا</span><p>أنموذج ملهم لبناء مجتمع مكي حيوي بخدمات أسرية نوعية ومستدامة</p></article>
-          <article><span>رسالتنا</span><p>جمعية غير ربحية لبناء الأسرة المكية وتمكينها لمواطنة مسؤولة ببرامج متخصصة وفريق عمل متخصص</p></article>
-        </div>
         <div className={styles.goalsValues}>
           <div><h2>أهدافنا</h2><ol>{goals.map((goal, index) => <li key={goal}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{goal}</li>)}</ol></div>
           <div><h2>قيمنا</h2><ul>{values.map((value) => <li key={value}>{value}</li>)}</ul></div>

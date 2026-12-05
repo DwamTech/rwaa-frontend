@@ -45,7 +45,8 @@ function OpenBook({ title }: { title: string }) {
   </div>;
 }
 
-export default function VisionBooksScene() {
+export default function VisionBooksScene({ variant = "home" }: { variant?: "home" | "about" }) {
+  const isAbout = variant === "about";
   const libraryRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -62,27 +63,27 @@ export default function VisionBooksScene() {
     return () => observer.disconnect();
   }, []);
 
-  return <section className={`vision-scene${visible ? " is-visible" : ""}`} id="focus" aria-labelledby="vision-scene-title">
+  return <section className={`vision-scene${isAbout ? " vision-scene-about" : ""}${visible ? " is-visible" : ""}`} id={isAbout ? "direction" : "focus"} aria-labelledby={isAbout ? "vision-about-title" : "vision-scene-title"}>
     <img className="vision-scene-photo" src="/vision-family-reading-covered.webp" alt="أب وأم يقرآن كتابًا مفتوحًا لطفليهما في المنزل" loading="lazy" />
     <div className="vision-scene-glow" aria-hidden="true" />
-    <div className="section-shell vision-scene-intro">
+    {!isAbout && <div className="section-shell vision-scene-intro">
       <div className="vision-scene-heading">
         {/* <span className="vision-scene-kicker">من كتاب رواء</span> */}
         <h2 id="vision-scene-title">من البيت تبدأ <em>حكاية الأثر</em></h2>
         <p>نقرأ مع الأسرة صفحة اليوم، ونكتب معها مستقبلًا أكثر وعيًا وتماسكًا. في كل فصل من حكايتنا رؤية تقودنا، ورسالة نعمل بها، وأهداف تتحول إلى أثر.</p>
         <span className="vision-scene-rule" aria-hidden="true" />
       </div>
-    </div>
+    </div>}
 
-    <div ref={libraryRef} className="section-shell vision-library" aria-label="رؤية الجمعية ورسالتها وأهدافها">
-      <div className="vision-library-heading"><span>ثلاثة فصول تصنع الأثر</span><i aria-hidden="true" /></div>
+    <div ref={libraryRef} className="section-shell vision-library" aria-label={isAbout ? "رؤية الجمعية ورسالتها" : "رؤية الجمعية ورسالتها وأهدافها"}>
+      {isAbout ? <h2 className="vision-about-title" id="vision-about-title">رؤيتنا ورسالتنا</h2> : <div className="vision-library-heading"><span>ثلاثة فصول تصنع الأثر</span><i aria-hidden="true" /></div>}
       <div className="vision-books-grid">
-        {chapters.map((chapter, index) => <article className={`vision-chapter vision-chapter-${chapter.tone}`} style={{ "--chapter-delay": `${index * 2.85}s` } as CSSProperties} key={chapter.title}>
+        {(isAbout ? chapters.slice(0, 2) : chapters).map((chapter, index) => <article className={`vision-chapter vision-chapter-${chapter.tone}`} style={{ "--chapter-delay": `${index * 2.85}s` } as CSSProperties} key={chapter.title}>
           <div className="vision-chapter-light" aria-hidden="true" />
           <div className="vision-chapter-copy">
             {/* <span className="vision-chapter-number">{chapter.number} / رواء</span> */}
             <h3><RisingWords text={chapter.title} /></h3>
-            {"text" in chapter ? <p><RisingWords text={chapter.text} /></p> : <ul>{chapter.goals.map((goal, goalIndex) => <li style={{ "--goal-delay": `${goalIndex * 170}ms` } as CSSProperties} key={goal}>{goal}</li>)}</ul>}
+            {"text" in chapter ? <p><RisingWords text={isAbout ? chapter.text.replace(/\.$/, "") : chapter.text} /></p> : <ul>{chapter.goals.map((goal, goalIndex) => <li style={{ "--goal-delay": `${goalIndex * 170}ms` } as CSSProperties} key={goal}>{goal}</li>)}</ul>}
           </div>
           <OpenBook title={chapter.title} />
         </article>)}

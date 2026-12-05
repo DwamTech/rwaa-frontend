@@ -90,3 +90,5 @@
 @media(max-width:760px){.directionSection .shell{width:calc(100% - 32px)}.directionLead{gap:13px}.directionLead article{min-height:260px;padding:30px}.goalsValues>div{padding:26px}.goalsValues ol li{min-height:140px}}
 @media(max-width:560px){.directionLead article{min-height:230px;padding:25px}.directionLead span{font-size:37px}.directionLead p,.directionSection .directionLead p{font-size:18px}.goalsValues ol{grid-template-columns:1fr}.goalsValues ol li{min-height:0;gap:12px}.goalsValues ul li{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.directionLead article,.goalsValues ol li,.goalsValues ul li{transition:none}}
+.directionSection{padding-top:35px}.directionSection .goalsValues{margin-top:0}
+@media(max-width:760px){.directionSection{padding-top:24px}}
