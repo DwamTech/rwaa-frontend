@@ -2,20 +2,13 @@ import type { Metadata } from "next";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ContactLocations from "./ContactLocations";
+import ContactSocial from "./ContactSocial";
 import "./contact.css";
 
 export const metadata: Metadata = {
   title: "تواصل معنا | جمعية رواء للتنمية الأسرية",
   description: "جميع حسابات جمعية رواء للتنمية الأسرية الرسمية، وقنوات التواصل ومواقع الجمعية والأكاديميات.",
 };
-
-const socialLinks = [
-  { name: "سناب شات", handle: "rwaa1444", icon: "snapchat", href: "https://www.snapchat.com/add/rwaa1444", className: "snapchat" },
-  { name: "تيك توك", handle: "@rwaa1444", icon: "tiktok", href: "https://www.tiktok.com/@rwaa1444", className: "tiktok" },
-  { name: "إنستغرام", handle: "@rwaa1444", icon: "instagram", href: "https://www.instagram.com/rwaa1444", className: "instagram" },
-  { name: "إكس", handle: "@rwaa2023", icon: "x", href: "https://x.com/rwaa2023", className: "x" },
-  { name: "يوتيوب", handle: "@rwaa2023", icon: "youtube", href: "https://www.youtube.com/@rwaa2023?sub_confirmation=1", className: "youtube" },
-];
 
 function ArrowIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
@@ -56,13 +49,7 @@ export default function ContactPage() {
     <section className="contact-social-section" id="social-channels" aria-labelledby="contact-social-title">
       <div className="section-shell">
         <div className="contact-section-heading contact-social-heading"><span>02 / حساباتنا الرسمية</span><h2 id="contact-social-title">حكايات رواء أقرب إليكم</h2><p>تابعوا المحتوى والأنشطة عبر المنصة التي تفضلونها.</p></div>
-        <div className="contact-social-grid">
-          {socialLinks.map((link, index) => <a className={`contact-social-card contact-social-${link.className}`} href={link.href} target="_blank" rel="noopener noreferrer" key={link.href} style={{ animationDelay: `${index * 80}ms` }} aria-label={`زيارة حساب رواء على ${link.name}`}>
-            <span className="contact-social-card-top"><span className="contact-social-icon"><img src={`/social/${link.icon}.svg`} alt="" /></span><span className="contact-social-index">{String(index + 1).padStart(2, "0")}</span></span>
-            <span className="contact-social-text"><strong>{link.name}</strong><small dir="ltr">{link.handle}</small></span>
-            <span className="contact-social-action">زيارة الحساب <ArrowIcon /></span>
-          </a>)}
-        </div>
+        <ContactSocial />
       </div>
     </section>
 
