@@ -10,7 +10,10 @@ function animatedNumber(value: string, progress: number) {
   const [, prefix, digits, suffix] = parts;
   const target = Number(digits.replaceAll(",", ""));
   const current = Math.round(target * progress);
-  return `${prefix}${digits.includes(",") ? current.toLocaleString("en-US") : current}${suffix}`;
+  const plus = prefix.includes("+") || suffix.startsWith("+");
+  const leading = plus ? `+${prefix.replace("+", "")}` : prefix;
+  const trailing = suffix.startsWith("+") ? suffix.slice(1) : suffix;
+  return `${leading}${digits.includes(",") ? current.toLocaleString("en-US") : current}${trailing}`;
 }
 
 export default function AboutStatistics() {
@@ -48,12 +51,12 @@ export default function AboutStatistics() {
     <div className={styles.shell}>
       <div className={styles.sectionHeading}><span className={styles.accent} /><h2>الإحصائيات العامة</h2></div>
       <div className={styles.statsGrid}>{statistics.map((stat) => <article key={stat.label}>
-        <strong aria-label={stat.number}><span aria-hidden="true">{animatedNumber(stat.number, progress)}</span></strong>
+        <strong aria-label={animatedNumber(stat.number, 1)}><span aria-hidden="true">{animatedNumber(stat.number, progress)}</span></strong>
         <span>{stat.label}</span>
       </article>)}</div>
       <div className={styles.viewsPanel}><h3>عدد المشاهدات</h3><div>{views.map((view) => <article key={view.network}>
         <span>{view.network}</span>
-        <strong aria-label={view.number}><span aria-hidden="true">{animatedNumber(view.number, progress)}</span></strong>
+        <strong aria-label={animatedNumber(view.number, 1)}><span aria-hidden="true">{animatedNumber(view.number, progress)}</span></strong>
       </article>)}</div></div>
     </div>
   </section>;

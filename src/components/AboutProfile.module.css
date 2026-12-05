@@ -115,3 +115,4 @@
 @media(max-width:430px){.statsGrid article{min-height:145px;padding:16px}.statsGrid strong{font-size:29px}.statsGrid article:first-child strong{font-size:43px}.viewsPanel article{padding:13px}.viewsPanel strong{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.numbersVisible .statsGrid article{animation:none}.statsGrid article,.viewsPanel article{transition:none}}
 @media(max-width:1000px){.statsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.statsGrid strong,.viewsPanel strong{unicode-bidi:isolate}
