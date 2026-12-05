@@ -78,15 +78,17 @@ export default function AboutProfile() {
 
     <section className={`${styles.section} ${styles.associationSection}`} id="association">
       <div className={styles.shell}>
-        <div className={styles.sectionHeading}><span className={styles.accent} /><h2>شهادة تسجيل الجمعية <small>(ترخيص الجمعية)</small></h2></div>
-        <div className={styles.licenseLayout}>
-          <div className={styles.licenseVisual}><Image src="/about/assets/registration.webp" alt="شهادة تسجيل جمعية رواء للتنمية الأسرية" width={790} height={580} sizes="(max-width: 800px) 100vw, 50vw" /></div>
-          <div className={styles.licenseDetails}>
-            <div><span>رقم الترخيص</span><strong>5280</strong></div>
-            <div><span>تاريخ التسجيل</span><strong>1444/11/18 هـ</strong></div>
-            <div><span>اسم الجمعية</span><strong>رواء للتنمية الأسرية بمكة المكرمة</strong></div>
-            <div><span>مقرها</span><strong>مكة المكرمة</strong></div>
-            <div><span>نطاق الخدمات</span><strong>حسب ما تحدده اللائحة الأساسية</strong></div>
+        <div className={styles.licenseShowcase}>
+          <div className={styles.sectionHeading}><span className={styles.accent} /><h2>شهادة تسجيل الجمعية <small>(ترخيص الجمعية)</small></h2></div>
+          <div className={styles.licenseLayout}>
+            <a className={styles.licenseVisual} href="/about/assets/registration.webp" target="_blank" rel="noopener noreferrer" aria-label="عرض شهادة تسجيل الجمعية بالحجم الكامل"><Image src="/about/assets/registration.webp" alt="شهادة تسجيل جمعية رواء للتنمية الأسرية" width={790} height={580} sizes="(max-width: 800px) 100vw, 50vw" /></a>
+            <div className={styles.licenseDetails}>
+              <div><span>رقم الترخيص</span><strong>5280</strong></div>
+              <div><span>تاريخ التسجيل</span><strong>1444/11/18 هـ</strong></div>
+              <div><span>اسم الجمعية</span><strong>رواء للتنمية الأسرية بمكة المكرمة</strong></div>
+              <div><span>مقرها</span><strong>مكة المكرمة</strong></div>
+              <div><span>نطاق الخدمات</span><strong>حسب ما تحدده اللائحة الأساسية</strong></div>
+            </div>
           </div>
         </div>
 
