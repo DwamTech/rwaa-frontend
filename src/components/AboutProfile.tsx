@@ -1,9 +1,10 @@
 import Image from "next/image";
 import AboutAudience from "./AboutAudience";
+import AboutStatistics from "./AboutStatistics";
 import VisionBooksScene from "./VisionBooksScene";
 import {
   board, chairmanMessage, departments, familyReferences, futurePlans,
-  generalAssembly, milestones, quotes, statistics, story, views,
+  generalAssembly, milestones, quotes, story,
 } from "./aboutContent";
 import styles from "./AboutProfile.module.css";
 
@@ -151,13 +152,7 @@ export default function AboutProfile() {
       </div>
     </section>
 
-    <section className={`${styles.section} ${styles.numbersSection}`} id="numbers">
-      <div className={styles.shell}>
-        <div className={styles.sectionHeading}><span className={styles.accent} /><h2>الإحصائيات العامة</h2></div>
-        <div className={styles.statsGrid}>{statistics.map((stat) => <article key={stat.label}><strong>{stat.number}</strong><span>{stat.label}</span></article>)}</div>
-        <div className={styles.viewsPanel}><h3>عدد المشاهدات</h3><div>{views.map((view) => <article key={view.network}><span>{view.network}</span><strong>{view.number}</strong></article>)}</div></div>
-      </div>
-    </section>
+    <AboutStatistics />
 
     <section className={`${styles.section} ${styles.futureSection}`} id="future">
       <div className={styles.shell}>
