@@ -103,8 +103,12 @@ export default function AboutProfile() {
 
         <div className={styles.subsectionHeading}><h2>أعضاء الجمعية العمومية</h2></div>
         <ul className={styles.membersGrid}>{generalAssembly.map((name) => <li key={name}>{name}</li>)}</ul>
+      </div>
+    </section>
 
-        <div className={styles.subsectionHeading}><h2>الهيكل التنظيمي</h2></div>
+    <section className={`${styles.section} ${styles.structureSection}`} aria-labelledby="structure-title">
+      <div className={styles.shell}>
+        <div className={styles.subsectionHeading}><h2 id="structure-title">الهيكل التنظيمي</h2></div>
         <div className={styles.orgChart}>
           <div className={styles.orgCore}>
             <span>الجمعية العمومية</span><span>مجلس الإدارة</span><span>المدير التنفيذي</span>
