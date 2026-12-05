@@ -122,3 +122,5 @@
 @media(max-width:760px){.futureSection{padding:70px 0 78px}.futureSection .sectionHeading h2{font-size:clamp(31px,7vw,44px)}.futureGrid{gap:12px}.futureGrid article{padding:23px;min-height:210px}.futureGrid article h3{font-size:clamp(19px,4vw,25px)}}
 @media(max-width:480px){.futureGrid{grid-template-columns:1fr}.futureGrid article{min-height:165px}.futureGrid article h3{max-width:none;font-size:23px}}
 @media(prefers-reduced-motion:reduce){.futureGrid article{animation:none;transition:none;translate:none}}
+.futureGrid article{display:grid;grid-template-rows:51px auto;align-content:start;justify-items:start;gap:40px}.futureGrid article h3{align-self:start;max-width:none}
+@media(max-width:480px){.futureGrid article{gap:22px}}
