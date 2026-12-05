@@ -1,0 +1,76 @@
+.button {
+  position: fixed;
+  z-index: 95;
+  right: clamp(16px, 2.8vw, 38px);
+  bottom: clamp(16px, 2.8vw, 34px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 112px;
+  min-height: 50px;
+  padding: 6px 7px 6px 17px;
+  border: 1px solid #8ddbc6a8;
+  border-radius: 999px;
+  background: linear-gradient(130deg, #0b746d, #073d41);
+  box-shadow: 0 12px 30px #002a2e66, inset 0 1px #ffffff48;
+  color: #fdfdff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(15px);
+  transition: opacity .3s ease, visibility .3s ease, transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-4px);
+  background: linear-gradient(130deg, #0e9588, #075158);
+  box-shadow: 0 17px 34px #002a2e77, inset 0 1px #ffffff60;
+}
+
+.button:focus-visible {
+  outline: 3px solid #f79b20;
+  outline-offset: 3px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #ffffff19;
+  color: #ffc17a;
+}
+
+.icon svg { width: 19px; height: 19px; }
+
+@media (max-width: 600px) {
+  .button {
+    width: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 5px;
+  }
+
+  .icon { width: 36px; height: 36px; }
+  .label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}
