@@ -23,7 +23,7 @@ export default function ContactSocial() {
       <div className="contact-social-choices" role="group" aria-label="اختر حساب رواء">
         {channels.map((channel, index) => <div className={`contact-social-choice contact-social-choice-${channel.theme} ${selected === index ? "is-active" : ""}`} key={channel.href} onMouseEnter={() => setSelected(index)}>
           <button type="button" onClick={() => setSelected(index)} onFocus={() => setSelected(index)} aria-pressed={selected === index} aria-label={`عرض حساب رواء على ${channel.name}`}>
-            <span className="contact-social-choice-icon"><img src={`/social/${channel.icon}.svg`} alt="" /></span>
+            <span className="contact-social-choice-icon"><img src={`/social/brands/${channel.icon}.svg`} alt="" /></span>
             <span className="contact-social-choice-copy"><strong>{channel.name}</strong><small dir="ltr">{channel.handle}</small></span>
             <span className="contact-social-choice-number">{String(index + 1).padStart(2, "0")}</span>
           </button>
@@ -33,7 +33,7 @@ export default function ContactSocial() {
       <div className={`contact-social-stage contact-social-stage-${active.theme}`}>
         <div className="contact-social-stage-top"><span>قنوات رواء الرسمية</span><span dir="ltr">{String(selected + 1).padStart(2, "0")} / 05</span></div>
         <div className="contact-social-orbit" aria-hidden="true"><span /><span /><span /></div>
-        <div className="contact-social-stage-icon" key={active.icon} aria-hidden="true"><img src={`/social/${active.icon}.svg`} alt="" /></div>
+        <div className="contact-social-stage-icon" key={active.icon} aria-hidden="true"><img src={`/social/brands/${active.icon}.svg`} alt="" /></div>
         <div className="contact-social-stage-content" key={active.href}>
           <span>تابعوا رواء على</span><h3>{active.name}</h3><p dir="ltr">{active.handle}</p>
           <a href={active.href} target="_blank" rel="noopener noreferrer">زيارة الحساب <ArrowIcon /></a>
