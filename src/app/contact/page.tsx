@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
+import ContactLocations from "./ContactLocations";
 import "./contact.css";
 
 export const metadata: Metadata = {
@@ -16,18 +17,8 @@ const socialLinks = [
   { name: "يوتيوب", handle: "@rwaa2023", icon: "youtube", href: "https://www.youtube.com/@rwaa2023?sub_confirmation=1", className: "youtube" },
 ];
 
-const locations = [
-  { name: "جمعية رواء للتنمية الأسرية", detail: "مقر الجمعية", href: "https://maps.app.goo.gl/j6FBqrYw2Jf1mqFCA?g_st=ipc" },
-  { name: "أكاديمية رواء", detail: "موقع الأكاديمية", href: "https://maps.app.goo.gl/d971JAhDKbohzGXg7?g_st=ipc" },
-  { name: "أكاديمية رواء للفتيات", detail: "موقع الأكاديمية", href: "https://maps.app.goo.gl/VEhJ5nTYotqPUTNj9?g_st=aw" },
-];
-
 function ArrowIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
-}
-
-function PinIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>;
 }
 
 export default function ContactPage() {
@@ -78,12 +69,7 @@ export default function ContactPage() {
     <section className="contact-locations-section" id="contact-locations" aria-labelledby="contact-locations-title">
       <div className="section-shell">
         <div className="contact-section-heading contact-locations-heading"><span>03 / تفضلوا بزيارتنا</span><h2 id="contact-locations-title">مواقع رواء</h2><p>ثلاث وجهات تجمعنا بكم. اختاروا الموقع وافتحوا الاتجاهات مباشرة.</p></div>
-        <div className="contact-location-grid">
-          {locations.map((location, index) => <a className="contact-location-card" href={location.href} target="_blank" rel="noopener noreferrer" key={location.href} style={{ animationDelay: `${index * 100}ms` }}>
-            <span className="contact-location-top"><span className="contact-location-icon"><PinIcon /></span><span className="contact-location-index">{String(index + 1).padStart(2, "0")}</span></span>
-            <span className="contact-location-copy"><small>{location.detail}</small><strong>{location.name}</strong></span><span className="contact-location-action">افتحوا الاتجاهات <ArrowIcon /></span>
-          </a>)}
-        </div>
+        <ContactLocations />
       </div>
     </section>
     <SiteFooter />
