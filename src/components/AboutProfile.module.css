@@ -59,3 +59,4 @@
 @media(max-width:760px){.licenseShowcase{padding:22px;border-radius:25px}.licenseShowcase .sectionHeading{margin-bottom:23px}.licenseShowcase .sectionHeading h2{font-size:clamp(26px,7vw,35px)}.licenseShowcase .accent{height:55px}.licenseLayout{gap:20px}.licenseVisual{padding:7px;border-radius:15px}.licenseVisual img{border-radius:9px}.licenseDetails{grid-template-columns:1fr}.licenseDetails>div{min-height:0;padding:14px 16px}.licenseDetails>div:nth-child(3),.licenseDetails>div:last-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.licenseVisual{transition:none}}
 @media(max-width:760px){.associationSection{padding-top:46px;padding-bottom:35px}.associationSection .shell{width:calc(100% - 24px)}.licenseShowcase{padding:18px}.licenseDetails>div{padding:12px 15px}.leadershipSection{padding-top:58px}}
+.section p,.section blockquote{text-align:justify;text-align-last:start;text-justify:inter-word}
