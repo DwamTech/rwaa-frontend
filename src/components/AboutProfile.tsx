@@ -91,8 +91,12 @@ export default function AboutProfile() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div className={styles.subsectionHeading}><h2>أعضاء مجلس الإدارة</h2></div>
+    <section className={`${styles.section} ${styles.leadershipSection}`} aria-labelledby="board-title">
+      <div className={styles.shell}>
+        <div className={styles.subsectionHeading}><h2 id="board-title">أعضاء مجلس الإدارة</h2></div>
         <div className={styles.boardGrid}>
           {board.map((member) => <article className={styles.boardCard} key={member.name}><span>{member.role}</span><h3>{member.name}</h3></article>)}
         </div>
