@@ -1,0 +1,17 @@
+.wrapper{display:grid;gap:12px;justify-items:start}
+.button{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:13px;min-width:220px;min-height:56px;overflow:hidden;padding:11px 22px;border:1px solid #16aca1;border-radius:14px;background:linear-gradient(120deg,#087a76,#11a89f);box-shadow:0 15px 28px #087a7640;color:#fff;font:800 16px Cairo,sans-serif;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.button::before{content:"";position:absolute;z-index:-1;inset:-80% -35%;background:linear-gradient(100deg,transparent 42%,#ffffff35 50%,transparent 58%);transform:translateX(80%);animation:shine 3.5s ease-in-out infinite}
+.button:hover:not(:disabled),.button:focus-visible:not(:disabled){transform:translateY(-3px);box-shadow:0 20px 32px #087a7650}
+.button:focus-visible{outline:3px solid #f79b20;outline-offset:4px}
+.button:disabled{cursor:wait}
+.icon{display:grid;place-items:center;width:31px;height:31px;border:1px solid #ffffff88;border-radius:9px;background:#ffffff18}
+.icon svg{width:19px;height:19px;transition:transform .25s ease}
+.button:hover .icon svg{transform:translateY(2px)}
+.progress{position:absolute;right:0;bottom:0;height:4px;background:#f79b20;transition:width .2s ease}
+.loading .progress{animation:progressPulse 1s ease-in-out infinite alternate}
+.done{border-color:#0b8f76;background:#0b8f76}.unavailable,.error{border-color:#bf9d67;background:#725d43;animation:nudge .3s ease}
+.note{max-width:360px;margin:0;color:#71877e;font-size:13px;line-height:1.8}
+@keyframes shine{0%,52%{transform:translateX(80%)}84%,100%{transform:translateX(-80%)}}
+@keyframes progressPulse{to{opacity:.55}}
+@keyframes nudge{25%{transform:translateX(-3px)}65%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.button,.icon svg,.progress{transition:none}.button::before,.loading .progress,.unavailable,.error{animation:none}}

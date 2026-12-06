@@ -1,4 +1,5 @@
 import BookShowcase from "@/components/BookShowcase";
+import { books } from "@/data/books";
 
 export default function BooksCollection() {
   return <div className="books-collection">
@@ -7,9 +8,10 @@ export default function BooksCollection() {
       <h2>معرفة تنمو مع الأسرة</h2>
       <p>مساحة لإصدارات الجمعية ومصادر المعرفة التي تدعم الأسرة في رحلتها.</p>
     </div>
-    <div className="books-collection-display" role="img" aria-label="ثلاثة نماذج لأغلفة كتب جمعية رواء بألوان الهوية">
+    <div className="books-collection-display">
       <BookShowcase />
     </div>
-    <p className="books-collection-status">الأغلفة المعروضة نماذج تصميمية. ستُضاف الكتب وملفاتها هنا عند نشرها.</p>
+    <div className="books-collection-links">{books.map((book) => <a href={`/books/${book.slug}/`} key={book.slug}><span>{String(book.number).padStart(2, "0")}</span><strong>{book.title}</strong><span>عرض التفاصيل ←</span></a>)}</div>
+
   </div>;
 }
