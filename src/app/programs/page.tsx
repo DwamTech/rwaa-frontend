@@ -43,10 +43,6 @@ export default function ProgramsPage() {
       </div>
     </section>
 
-    <nav className={styles.index} aria-label="فهرس البرامج والأنشطة">
-      <div className={styles.indexInner}>{programs.map((program, index) => <a href={`#program-${index + 1}`} key={program.title}><span>{String(index + 1).padStart(2, "0")}</span>{program.title}</a>)}</div>
-    </nav>
-
     {groups.map((group, groupIndex) => <section className={`${styles.group} ${groupIndex % 2 ? styles.groupDark : styles.groupLight}`} key={groupIndex} aria-label={`البرامج والأنشطة ${groupIndex * 4 + 1} إلى ${groupIndex * 4 + 4}`}>
       <div className={styles.shell}>
         <div className={styles.groupHeading}><span className={styles.groupRange} dir="ltr">{String(groupIndex * 4 + 1).padStart(2, "0")} — {String(groupIndex * 4 + 4).padStart(2, "0")}</span><h2>البرامج والأنشطة</h2><span className={styles.groupLine} /></div>
