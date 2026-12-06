@@ -28,7 +28,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ new
       <div className="section-shell"><a className="news-detail-back" href="/news/">العودة إلى الأخبار</a><span className="news-detail-category">{item.category}</span><h1>{item.title}</h1><p>{item.summary}</p><span className="news-detail-date">{item.date}</span></div>
     </header>
     <article className="news-detail-article section-shell">
-      <figure><img src={item.storyImage} alt="صورة تعبيرية مرتبطة بالخبر" /><figcaption>صورة تعبيرية</figcaption></figure>
+      <figure><img src={item.storyImage} alt="صورة تعبيرية مرتبطة بالخبر" /></figure>
       <div className="news-detail-body">{item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<div className="news-detail-source"><span>المصدر</span><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.sourceName} <span aria-hidden="true">↗</span></a></div><a className="news-detail-more" href="/news/">تصفحوا جميع الأخبار</a></div>
     </article>
     <SiteFooter />
