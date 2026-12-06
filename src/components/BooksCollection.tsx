@@ -1,5 +1,4 @@
 import BookShowcase from "@/components/BookShowcase";
-import { books } from "@/data/books";
 
 export default function BooksCollection() {
   return <div className="books-collection">
@@ -9,9 +8,8 @@ export default function BooksCollection() {
       <p>مساحة لإصدارات الجمعية ومصادر المعرفة التي تدعم الأسرة في رحلتها.</p>
     </div>
     <div className="books-collection-display">
-      <BookShowcase limit={6} />
+      <BookShowcase limit={6} showTitles />
     </div>
-    <div className="books-collection-links">{books.map((book) => <a href={`/books/${book.slug}/`} key={book.slug}><span>{String(book.number).padStart(2, "0")}</span><strong>{book.title}</strong><span>عرض التفاصيل ←</span></a>)}</div>
 
   </div>;
 }

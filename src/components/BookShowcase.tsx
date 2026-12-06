@@ -19,8 +19,13 @@ export function BookModel({ book, linked = false }: { book: BookItem; linked?: b
     : <div className={className} aria-hidden="true">{cover}</div>;
 }
 
-export default function BookShowcase({ limit = 3 }: { limit?: number }) {
+export default function BookShowcase({ limit = 3, showTitles = false }: { limit?: number; showTitles?: boolean }) {
   return <div className="home-books-art">
-    {books.slice(0, limit).map((book) => <BookModel book={book} linked key={book.slug} />)}
+    {books.slice(0, limit).map((book) => showTitles
+      ? <div className="book-collection-item" key={book.slug}>
+          <BookModel book={book} linked />
+          <a className="book-collection-title" href={`/books/${book.slug}/`}>{book.title}</a>
+        </div>
+      : <BookModel book={book} linked key={book.slug} />)}
   </div>;
 }
