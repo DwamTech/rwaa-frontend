@@ -1,5 +1,11 @@
 import { newsItems } from "@/data/news";
 
+const paperNotes = [
+  ["الحوار يبدأ بالإنصات", "وقت للعائلة كل يوم"],
+  ["خبرات تصنع أثرًا", "التعاون يفتح آفاقًا"],
+  ["المعرفة تجمعنا", "خطوات صغيرة تنمّي الأسرة"],
+];
+
 export default function NewsNewspapers() {
   return <div className="news-newspapers">
     {[...newsItems].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).map((item, index) => <a className="news-reader" href={`/news/${item.slug}/`} key={item.slug} aria-label={`اقرأ الخبر: ${item.title}`} style={{ animationDelay: `${index * 120}ms` }}>
@@ -8,8 +14,14 @@ export default function NewsNewspapers() {
         <div className="news-paper-ink" aria-hidden="true">
           <div className="news-paper-masthead"><strong>رواء</strong><span>أخبار الجمعية</span></div>
           <div className="news-paper-body">
-            <div className="news-paper-story"><span>{item.category}</span><strong>{item.shortTitle}</strong><i /><i /></div>
-            <div className="news-paper-image"><img src={item.storyImage} alt="" loading="lazy" /></div>
+            <div className="news-paper-story">
+              <span>{item.category}</span><strong>{item.shortTitle}</strong>
+              <div className="news-paper-briefs">{paperNotes[index % paperNotes.length].map((note) => <span key={note}>{note}</span>)}</div>
+            </div>
+            <div className="news-paper-photo-column">
+              <div className="news-paper-image"><img src={item.storyImage} alt="" loading="lazy" /></div>
+              <span className="news-paper-photo-note">من صفحات رواء <span aria-hidden="true">—</span> الأسرة والمعرفة</span>
+            </div>
           </div>
         </div>
       </div>
