@@ -1,6 +1,8 @@
 import { books, type BookItem } from "@/data/books";
 
 export function BookModel({ book, linked = false }: { book: BookItem; linked?: boolean }) {
+  const coverNumber = ((book.number - 1) % 3) + 1;
+  const className = `home-book home-book-${coverNumber} home-book-edition-${book.number}`;
   const cover = <>
     <span className="home-book-paper" aria-hidden="true"><span /><span /><span /></span>
     <span className="home-book-cover">
@@ -13,12 +15,12 @@ export function BookModel({ book, linked = false }: { book: BookItem; linked?: b
   </>;
 
   return linked
-    ? <a className={`home-book home-book-${book.number}`} href={`/books/${book.slug}/`} aria-label={`عرض تفاصيل ${book.title}`} title={`عرض تفاصيل ${book.title}`}>{cover}</a>
-    : <div className={`home-book home-book-${book.number}`} aria-hidden="true">{cover}</div>;
+    ? <a className={className} href={`/books/${book.slug}/`} aria-label={`عرض تفاصيل ${book.title}`} title={`عرض تفاصيل ${book.title}`}>{cover}</a>
+    : <div className={className} aria-hidden="true">{cover}</div>;
 }
 
-export default function BookShowcase() {
+export default function BookShowcase({ limit = 3 }: { limit?: number }) {
   return <div className="home-books-art">
-    {books.map((book) => <BookModel book={book} linked key={book.slug} />)}
+    {books.slice(0, limit).map((book) => <BookModel book={book} linked key={book.slug} />)}
   </div>;
 }
