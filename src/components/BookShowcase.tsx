@@ -7,10 +7,10 @@ export function BookModel({ book, linked = false }: { book: BookItem; linked?: b
     <span className="home-book-paper" aria-hidden="true"><span /><span /><span /></span>
     <span className="home-book-cover">
       <span className="home-book-image"><img src="/books-3d.webp" alt="" loading="lazy" /></span>
-      <span className="home-book-brand">
+      {book.cover ? <span className="home-book-custom-cover"><img src={book.cover} alt="" loading="lazy" /></span> : <span className="home-book-brand">
         <span className="home-book-brand-mark"><img src="/logo-transparent.png" alt="" loading="lazy" /></span>
         <span className="home-book-brand-name">جمعية رواء<small>للتنمية الأسرية</small></span>
-      </span>
+      </span>}
     </span>
   </>;
 

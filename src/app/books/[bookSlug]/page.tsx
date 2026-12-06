@@ -41,7 +41,7 @@ export default async function BookDetailPage({ params }: { params: Promise<{ boo
       <div className={styles.details}>
         <span className={styles.kicker}>إصدار {number} / جمعية رواء</span>
         <h2>{book.title}</h2>
-        <p>هذا الغلاف نموذج تصميمي للإصدار. ستُضاف بيانات الكتاب ومحتواه النهائي وملف القراءة عند نشره رسميًا.</p>
+        <p>{book.cover ? "ستُضاف بيانات الكتاب ومحتواه النهائي وملف القراءة عند نشره رسميًا." : "هذا الغلاف نموذج تصميمي للإصدار. ستُضاف بيانات الكتاب ومحتواه النهائي وملف القراءة عند نشره رسميًا."}</p>
         <div className={styles.meta}>
           <div><span>الناشر</span><strong>جمعية رواء للتنمية الأسرية</strong></div>
           <div><span>صيغة الملف</span><strong>PDF عند النشر</strong></div>
