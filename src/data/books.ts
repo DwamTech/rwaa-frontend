@@ -1,6 +1,6 @@
 export type BookItem = {
   slug: string;
-  number: 1 | 2 | 3 | 4 | 5 | 6;
+  number: number;
   title: string;
   cover: string | null;
   file: string | null;
@@ -16,4 +16,5 @@ export const books: BookItem[] = [
   { slug: "edition-4", number: 4, title: "إصدار رواء الرابع", cover: null, file: null },
   { slug: "edition-5", number: 5, title: "إصدار رواء الخامس", cover: null, file: null },
   { slug: "edition-6", number: 6, title: "إصدار رواء السادس", cover: null, file: null },
+  { slug: "family-reading", number: 7, title: "القراءة تجمع الأسرة", cover: "/book-covers/family-reading.webp", file: null },
 ];

@@ -1,4 +1,5 @@
 import BookShowcase from "@/components/BookShowcase";
+import { books } from "@/data/books";
 
 export default function BooksCollection() {
   return <div className="books-collection">
@@ -8,7 +9,7 @@ export default function BooksCollection() {
       <p>مساحة لإصدارات الجمعية ومصادر المعرفة التي تدعم الأسرة في رحلتها.</p>
     </div>
     <div className="books-collection-display">
-      <BookShowcase limit={6} showTitles />
+      <BookShowcase limit={books.length} showTitles />
     </div>
 
   </div>;
