@@ -26,9 +26,9 @@ const ratings = [
   ["😞", "سيئ"], ["😐", "مقبول"], ["🙂", "جيد"], ["😊", "جيد جدًا"], ["🤩", "ممتاز"],
 ];
 const highlights = [
-  { icon: "lock", title: "سرية البيانات", text: "تُستخدم لمعالجة طلبك" },
-  { icon: "flash", title: "متابعة الطلب", text: "احتفظ برقم المرجع" },
-  { icon: "trend", title: "تحسين مستمر", text: "آراؤك تُحدث فرقًا" },
+  { icon: "lock", title: "سرية البيانات", text: "تُستخدم لمعالجة الطلب" },
+  { icon: "flash", title: "متابعة الطلب", text: "يُرجى حفظ الرقم المرجعي" },
+  { icon: "trend", title: "تحسين مستمر", text: "الآراء تساعد في تحسين الخدمات" },
 ] as const;
 
 function RatingCard({ enabled }: { enabled: boolean }) {
@@ -55,10 +55,10 @@ function RatingCard({ enabled }: { enabled: boolean }) {
   }
 
   return <div className={styles.ratingCard}>
-    <h3>كيف تقيّم تجربتك معنا؟</h3>
-    <p className={styles.ratingIntro}>رأيك يساعدنا على تحسين خدمات جمعية رواء للتنمية الأسرية.</p>
+    <h3>كيف كانت تجربة استخدام خدمات رواء؟</h3>
+    <p className={styles.ratingIntro}>تساعدنا التقييمات على تحسين خدمات جمعية رواء للتنمية الأسرية.</p>
     {reference ? <div className={`${styles.success} ${styles.ratingSuccess}`} role="status">
-      <Icon name="check" /><h4>شكرًا على تقييمك!</h4><p>رقم المرجع <bdi>{reference}</bdi></p>
+      <Icon name="check" /><h4>شكرًا على التقييم</h4><p>رقم المرجع <bdi>{reference}</bdi></p>
     </div> : <>
       <div className={styles.ratings} aria-label="التقييم من 1 إلى 5" role="group" onMouseLeave={() => setHovered(0)}>
         {ratings.map(([emoji, label], index) => {
@@ -68,7 +68,7 @@ function RatingCard({ enabled }: { enabled: boolean }) {
             onClick={() => { setSelected(rating); setError(""); }}><span aria-hidden="true">{emoji}</span></button>;
         })}
       </div>
-      <p className={styles.ratingLabel} aria-live="polite">{ratings[(hovered || selected) - 1]?.[1] ?? "اختر تقييمك"}</p>
+      <p className={styles.ratingLabel} aria-live="polite">{ratings[(hovered || selected) - 1]?.[1] ?? "اختيار التقييم"}</p>
       <button className={styles.ratingSubmit} type="button" disabled={!enabled || !selected || pending} onClick={() => void submit()}>
         {pending ? "جارٍ إرسال التقييم…" : "إرسال التقييم"}
       </button>
@@ -133,7 +133,7 @@ function FeedbackForms({ enabled }: { enabled: boolean }) {
       if (reason instanceof CmsError && reason.status === 422) {
         const returned: FeedbackErrors = {};
         for (const key of Object.keys(fields) as FeedbackField[]) {
-          if (reason.fields[key]?.length) returned[key] = "راجع القيمة المُدخلة في هذا الحقل.";
+          if (reason.fields[key]?.length) returned[key] = "يُرجى مراجعة البيانات في هذا الحقل.";
         }
         setErrors(returned);
       }
@@ -158,18 +158,18 @@ function FeedbackForms({ enabled }: { enabled: boolean }) {
     </div>
     <div className={styles.formPanel} role="tabpanel" id="survey-form-panel" aria-labelledby={`survey-tab-${kind}`}>
       {reference ? <div className={styles.success} role="status">
-        <Icon name="check" /><h3>{suggestion ? "تم استلام اقتراحك" : "تم استلام شكواك"}</h3>
+        <Icon name="check" /><h3>{suggestion ? "تم استلام الاقتراح" : "تم استلام الشكوى"}</h3>
         <p>رقم المرجع <bdi>{reference}</bdi></p>
         <button type="button" className={styles.submit} onClick={reset}>إرسال جديد</button>
       </div> : <form key={kind} className={styles.form} noValidate onSubmit={submit} aria-label={suggestion ? "نموذج الاقتراحات" : "نموذج الشكاوى"}>
         <div className={styles.formHeading}><Icon name={topicIcon} /><div>
-          <h3>{suggestion ? "شاركنا اقتراحك" : "تقديم شكوى"}</h3>
-          <p>{suggestion ? "أفكارك تساعدنا على تطوير خدمات رواء." : "نراجع شكواك ونتابعها معك عبر بيانات التواصل."}</p>
+          <h3>{suggestion ? "تقديم اقتراح" : "تقديم شكوى"}</h3>
+          <p>{suggestion ? "تساعدنا الاقتراحات على تطوير خدمات رواء." : "تُراجع الشكوى، وتتم المتابعة عبر بيانات التواصل المرفقة."}</p>
         </div></div>
         <fieldset className={styles.fields} disabled={!enabled || pending}>
           <div className={styles.field}>
             <label htmlFor="survey-name"><Icon name="person" />الاسم</label>
-            <input {...control("name")} autoComplete="name" maxLength={255} placeholder="أدخل اسمك" />{fieldError("name")}
+            <input {...control("name")} autoComplete="name" maxLength={255} placeholder="الاسم الكامل" />{fieldError("name")}
           </div>
           <div className={styles.field}>
             <label htmlFor="survey-email"><Icon name="mail" />البريد الإلكتروني</label>
@@ -182,13 +182,13 @@ function FeedbackForms({ enabled }: { enabled: boolean }) {
           <div className={styles.field}>
             <label htmlFor="survey-category"><Icon name={topicIcon} />{suggestion ? "مجال الاقتراح" : "نوع الشكوى"}</label>
             <select {...control("category")} defaultValue="">
-              <option value="">{suggestion ? "اختر المجال" : "اختر نوع الشكوى"}</option>
-              {feedbackCategories[kind].map((category) => <option key={category}>{category}</option>)}
+              <option value="">{suggestion ? "اختيار المجال" : "اختيار نوع الشكوى"}</option>
+              {feedbackCategories[kind].map((category) => <option key={category} value={category}>{category === "سلوك الموظفين" ? "التعامل مع فريق العمل" : category}</option>)}
             </select>{fieldError("category")}
           </div>
           <div className={`${styles.field} ${styles.wide}`}>
             <label htmlFor="survey-message"><Icon name={topicIcon} />{suggestion ? "تفاصيل الاقتراح" : "تفاصيل الشكوى"}</label>
-            <textarea {...control("message")} rows={4} maxLength={10000} placeholder={suggestion ? "اكتب اقتراحك بالتفصيل…" : "اشرح شكواك بالتفصيل حتى نتمكن من مساعدتك…"} />{fieldError("message")}
+            <textarea {...control("message")} rows={4} maxLength={10000} placeholder={suggestion ? "تفاصيل الاقتراح…" : "تفاصيل الشكوى لتسهيل المتابعة…"} />{fieldError("message")}
           </div>
         </fieldset>
         {error && <p className={styles.fieldError} role="alert">{error}</p>}
@@ -203,7 +203,7 @@ function FeedbackForms({ enabled }: { enabled: boolean }) {
 export default function BeneficiaryFeedback({ enabled }: { enabled: boolean }) {
   return <section className={styles.section} id="survey" aria-labelledby="survey-title">
     <div className="section-shell">
-      <header className={styles.heading}><h2 id="survey-title">قياس رضا المستفيدين</h2></header>
+      <header className={styles.heading}><h2 id="survey-title">قياس الرضا عن الخدمات</h2></header>
       {!enabled && <p className={styles.unavailable} role="status">استقبال التقييمات والملاحظات متوقف حاليًا.</p>}
       <div className={styles.layout}><RatingCard enabled={enabled} /><FeedbackForms enabled={enabled} /></div>
     </div>

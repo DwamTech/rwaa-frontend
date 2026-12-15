@@ -110,8 +110,8 @@ export const milestones = [
 
 // intro.pdf, pages 22–23.
 export const statistics = [
-  { label: "إجمالي المستفيدين والمستفيدات", number: "22,058+" },
-  { label: "إجمالي الحضور المستفيدين والمستفيدات", number: "8252+" },
+  { label: "إجمالي الاستفادة من الخدمات", number: "22,058+" },
+  { label: "إجمالي حضور البرامج", number: "8252+" },
   { label: "عدد الشركاء", number: "11+" },
   { label: "عدد الخبراء", number: "8+" },
   { label: "عدد اجتماعات مجلس الإدارة", number: "+30" },

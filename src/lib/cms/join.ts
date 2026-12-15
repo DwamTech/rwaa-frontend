@@ -60,7 +60,7 @@ export const applications: Record<ApplicationKind, { path: `/api/${string}`; ste
       personal, contact, account, education,
       { title: "بيانات العضوية", fields: [
         { name: "membership_type", label: "نوع العضوية", choices: [
-          ["active", "عامل"], ["affiliate", "منتسب"], ["honorary", "فخري"], ["distinguished", "شرفي"],
+          ["active", "عضوية عاملة"], ["affiliate", "عضوية انتساب"], ["honorary", "عضوية فخرية"], ["distinguished", "عضوية شرفية"],
         ] },
         { name: "employer", label: "جهة العمل", optional: true, maxLength: 255 },
       ] },
@@ -80,7 +80,7 @@ export const applications: Record<ApplicationKind, { path: `/api/${string}`; ste
       { title: "معلومات إضافية", fields: [
         nationality,
         { name: "social_status", label: "الحالة الاجتماعية", choices: [
-          ["أعزب", "أعزب"], ["متزوج", "متزوج"], ["مطلق", "مطلق"], ["أرمل", "أرمل"],
+          ["أعزب", "دون زواج سابق"], ["متزوج", "زواج قائم"], ["مطلق", "طلاق"], ["أرمل", "ترمّل"],
         ] },
         { name: "blood_type", label: "فصيلة الدم", choices: [
           ["A+", "A+"], ["A-", "A-"], ["B+", "B+"], ["B-", "B-"], ["AB+", "AB+"], ["AB-", "AB-"], ["O+", "O+"], ["O-", "O-"],
@@ -99,7 +99,7 @@ export const applications: Record<ApplicationKind, { path: `/api/${string}`; ste
         { name: "years_of_experience", label: "سنوات الخبرة", maxLength: 50 },
         { name: "current_employer", label: "جهة العمل الحالية", optional: true, maxLength: 255 },
         { name: "desired_job_title", label: "الوظيفة المطلوبة", maxLength: 255 },
-        { name: "why_join", label: "سبب رغبتك في الانضمام", type: "textarea", maxLength: 2000 },
+        { name: "why_join", label: "سبب الرغبة في الانضمام", type: "textarea", maxLength: 2000 },
       ] },
       review([
         { name: "cv", label: "السيرة الذاتية", type: "file", accept: cv, optional: true },
@@ -120,18 +120,18 @@ export function applicationFieldError(field: Field, values: Values): string {
   const value = values[field.name];
   const text = typeof value === "string" ? value.trim() : "";
   if (field.type === "file") {
-    if (!(value instanceof File)) return field.optional ? "" : "أرفق الملف المطلوب.";
+    if (!(value instanceof File)) return field.optional ? "" : "يُرجى إرفاق الملف المطلوب.";
     if (value.size === 0) return "الملف فارغ.";
     if (value.size > uploadLimit) return "الحد الأقصى للملف الواحد 2 ميجابايت.";
     const extension = value.name.slice(value.name.lastIndexOf(".")).toLowerCase();
-    return field.accept?.split(",").includes(extension) ? "" : "اختر ملفًا بالصيغة الموضّحة.";
+    return field.accept?.split(",").includes(extension) ? "" : "يُرجى اختيار ملف بالصيغة الموضّحة.";
   }
   if (!text) return field.optional ? "" : "هذا الحقل مطلوب.";
   if (field.name === "national_id" && !/^\d{10}$/.test(text)) return "رقم الهوية يجب أن يتكوّن من 10 أرقام.";
-  if (field.type === "tel" && !/^\+?\d+$/.test(text)) return "أدخل الأرقام مع رمز + في البداية فقط.";
-  if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return "أدخل بريدًا إلكترونيًا صحيحًا.";
-  if (field.name === "account_username" && !/^[A-Za-z0-9._-]{4,50}$/.test(text)) return "استخدم من 4 إلى 50 حرفًا إنجليزيًا أو رقمًا أو نقطة أو شرطة.";
-  if (field.name === "password" && (text.length < 8 || !/\p{L}/u.test(text) || !/\p{N}/u.test(text))) return "استخدم 8 أحرف على الأقل، مع حرف ورقم.";
+  if (field.type === "tel" && !/^\+?\d+$/.test(text)) return "يُرجى إدخال الأرقام، ويمكن وضع رمز + في البداية فقط.";
+  if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return "يُرجى إدخال بريد إلكتروني صحيح.";
+  if (field.name === "account_username" && !/^[A-Za-z0-9._-]{4,50}$/.test(text)) return "يجب أن يتكوّن اسم المستخدم من 4 إلى 50 خانة من الحروف الإنجليزية أو الأرقام أو النقطة أو الشرطة أو الشرطة السفلية.";
+  if (field.name === "password" && (text.length < 8 || !/\p{L}/u.test(text) || !/\p{N}/u.test(text))) return "يجب أن تتكوّن كلمة المرور من 8 خانات على الأقل، وأن تتضمن حرفًا ورقمًا.";
   if (field.name === "password_confirmation" && value !== values.password) return "تأكيد كلمة المرور غير مطابق.";
   return "";
 }

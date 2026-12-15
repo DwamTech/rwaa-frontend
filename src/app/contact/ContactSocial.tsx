@@ -45,7 +45,7 @@ export default function ContactSocial({ contact }: { contact?: Contact }) {
 
   return <>
     <div className="contact-social-experience">
-      <div className="contact-social-choices" role="group" aria-label="اختر حساب رواء">
+      <div className="contact-social-choices" role="group" aria-label="اختيار حساب رواء">
         {channels.map((channel, row) => {
           const select = () => setSelected(row);
           const visitLabel = `زيارة حساب رواء على ${channel.name}`;
@@ -71,7 +71,7 @@ export default function ContactSocial({ contact }: { contact?: Contact }) {
         <div className="contact-social-orbit" aria-hidden="true"><span /><span /><span /></div>
         <div className="contact-social-stage-icon" key={active.href} aria-hidden="true"><SocialIcon icon={active.icon} /></div>
         <div className="contact-social-stage-content" key={active.href}>
-          <span>تابعوا رواء على</span><h3>{active.name}</h3><p dir="ltr">{active.handle}</p>
+          <span>حساب رواء على</span><h3>{active.name}</h3><p dir="ltr">{active.handle}</p>
           <a href={active.href} target="_blank" rel="noopener noreferrer">زيارة الحساب <ArrowIcon /></a>
         </div>
       </div>

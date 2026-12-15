@@ -54,7 +54,7 @@ export default async function BookDetailPage({ params }: { params: Promise<{ boo
     </section>
 
     <nav className={`section-shell ${styles.more}`} aria-label="تصفح الإصدارات الأخرى">
-      <span>تصفحوا بقية الإصدارات</span>
+      <span>بقية الإصدارات</span>
       <div>{books.filter((item) => item.slug !== book.slug).map((item) => <a href={`/books/${encodeURIComponent(item.slug)}/`} key={item.slug}>{item.title} <span aria-hidden="true">←</span></a>)}</div>
     </nav>
     <SiteFooter />

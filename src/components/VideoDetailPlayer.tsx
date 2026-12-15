@@ -46,7 +46,7 @@ export default function VideoDetailPlayer({ title, poster, src, embedUrl, autoOp
       onClick={show} aria-haspopup="dialog" aria-label={`عرض فيديو ${title} بحجم كبير`}>
       {poster && <img src={poster} alt="" />}
       <span className="video-detail-open-icon" aria-hidden="true">▶</span>
-      <span className="video-detail-open-label">شاهد الفيديو</span>
+      <span className="video-detail-open-label">مشاهدة الفيديو</span>
     </button>
     <dialog ref={dialogRef} className="video-detail-dialog" aria-label={title} onClose={handleClose} onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
       <button className="video-detail-close" type="button" onClick={close} aria-label="إغلاق الفيديو">×</button>

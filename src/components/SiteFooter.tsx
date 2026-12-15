@@ -49,7 +49,7 @@ export default function SiteFooter() {
           </nav>
         </div>
         {hasSocialLinks && <div className="footer-social">
-          <span className="footer-social-title">تواصلوا معنا</span>
+          <span className="footer-social-title">التواصل معنا</span>
           <div className="footer-social-links">
             {socialLinks.map((link) => <a key={link.icon} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}><img src={`/social/${link.icon}.svg`} alt="" /></a>)}
             {channel && <a className="footer-channel-link" href={channel} target="_blank" rel="noopener noreferrer" aria-label="قناة رواء على واتساب"><img src="/social/whatsapp.svg" alt="" /><span>القناة</span></a>}

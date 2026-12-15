@@ -15,8 +15,8 @@ import { CmsNotice } from "@/lib/cms/views";
 import { cmsMedia } from "@/lib/cms/api";
 
 const pagePreviews = [
-  { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "مساحة لقصص ومحتوى مرئي يقرّب أفكار التنمية الأسرية، وتُضاف إليها أعمال رواء عند نشرها.", href: "/videos/", action: "استكشف المرئيات" },
-  { id: "books", title: "إصدارات", eyebrow: "معرفة تبقى", description: "مساحة لإصدارات الجمعية ومصادرها المعرفية؛ تُضاف المواد إليها عند نشرها.", href: "/files/", action: "استكشف الإصدارات" },
+  { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "مساحة لقصص ومحتوى مرئي يقرّب أفكار التنمية الأسرية، وتُضاف إليها أعمال رواء عند نشرها.", href: "/videos/", action: "عرض المرئيات" },
+  { id: "books", title: "إصدارات", eyebrow: "معرفة تبقى", description: "مساحة لإصدارات الجمعية ومصادرها المعرفية؛ تُضاف المواد إليها عند نشرها.", href: "/files/", action: "عرض الإصدارات" },
 ];
 
 export default async function Home() {
@@ -64,7 +64,7 @@ export default async function Home() {
 
       {news.status !== "disabled" && <section className="home-news-scene" id="news" aria-labelledby="home-news-title">
         <div className="section-shell">
-          <div className="home-news-heading"><div><span className="home-preview-eyebrow">من صحف رواء</span><h2 id="home-news-title">أخبارنا</h2><p>تابع أخبار جمعية رواء وبرامجها، وافتح الجريدة لقراءة تفاصيل كل خبر</p></div><a href="/news/" className="home-news-all">جميع الأخبار <span aria-hidden="true">←</span></a></div>
+          <div className="home-news-heading"><div><span className="home-preview-eyebrow">من صحف رواء</span><h2 id="home-news-title">أخبارنا</h2><p>أخبار جمعية رواء وبرامجها، مع تفاصيل كل خبر في الجريدة المصوّرة.</p></div><a href="/news/" className="home-news-all">جميع الأخبار <span aria-hidden="true">←</span></a></div>
           {news.status === "ready" && news.data.data.length ? <NewsNewspapers items={news.data.data.slice(0, 3)} /> : <CmsNotice state={news.status} />}
         </div>
       </section>}
@@ -73,9 +73,9 @@ export default async function Home() {
         <div className="section-shell quote-panel">
           <div className="giving-header">
             <div className="quote-content">
-              <span className="quote-kicker">ساهموا مع رواء</span>
-              <h2 id="giving-title">عطاؤكم ينمّي <strong>أسرةً ومستقبلًا</strong></h2>
-              <p>اختاروا مجال الدعم المناسب، ثم انسخوا رقم الآيبان لإتمام مساهمتكم البنكية بسهولة.</p>
+              <span className="quote-kicker">المساهمة مع رواء</span>
+              <h2 id="giving-title">العطاء ينمّي <strong>أسرةً ومستقبلًا</strong></h2>
+              <p>يمكن اختيار مجال الدعم ونسخ رقم الآيبان لإتمام المساهمة البنكية.</p>
             </div>
             <div className="giving-card-scene" aria-hidden="true">
               <div className="giving-card-glow" />

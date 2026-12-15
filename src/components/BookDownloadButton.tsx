@@ -88,6 +88,6 @@ export default function BookDownloadButton({ file, fileName }: { file: string | 
       <span>{label}</span>
       {status === "loading" && <span className={styles.progress} style={{ width: `${progress ?? 35}%` }} aria-hidden="true" />}
     </button>
-    <p className={styles.note} aria-live="polite">{status === "unavailable" ? "سيُفعّل التحميل عند نشر ملف PDF الخاص بهذا الكتاب." : status === "error" ? "حدث خطأ أثناء تحميل الملف. حاولي مرة أخرى." : !file ? "ملف الكتاب لم يُنشر بعد." : "نسخة PDF للقراءة والاحتفاظ."}</p>
+    <p className={styles.note} aria-live="polite">{status === "unavailable" ? "سيُفعّل التحميل عند نشر ملف PDF الخاص بهذا الكتاب." : status === "error" ? "حدث خطأ أثناء تحميل الملف. يُرجى إعادة المحاولة." : !file ? "ملف الكتاب لم يُنشر بعد." : "نسخة PDF للقراءة والاحتفاظ."}</p>
   </div>;
 }

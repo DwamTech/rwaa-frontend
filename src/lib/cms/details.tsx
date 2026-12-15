@@ -24,7 +24,7 @@ export function VisualDetail({ video, related }: { video: Video; related: Video[
   const { source, poster, embed, file } = visualPlayback(video);
   return <DetailLayout className="video-detail-page" title={video.title} description={video.description} back="/videos/">
     {embed || file ? <VideoDetailPlayer title={video.title} poster={poster} embedUrl={embed} src={file} />
-      : source ? <a className="text-link" href={source} target="_blank" rel="noreferrer">شاهد الفيديو</a>
+      : source ? <a className="text-link" href={source} target="_blank" rel="noreferrer">مشاهدة الفيديو</a>
         : <CmsNotice state="ready" empty="لا يتوفر مصدر مشاهدة." />}
     {related.length > 0 && <nav className="video-related" aria-label="مرئيات ذات صلة">
       <h2 className="video-related-heading">مرئيات ذات صلة</h2>

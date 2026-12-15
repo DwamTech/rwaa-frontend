@@ -125,9 +125,9 @@ export default function AboutProfile({ partnerships }: { partnerships?: number }
         <div className={styles.orgChart}>
           <div className={styles.orgTop}>
             <div className={styles.orgCore}>
-              <span>الجمعية العمومية</span><span>مجلس الإدارة</span><span>المدير التنفيذي</span>
+              <span>الجمعية العمومية</span><span>مجلس الإدارة</span><span>الإدارة التنفيذية</span>
             </div>
-            <div className={styles.orgSupport}><span>سكرتير تنفيذي</span><span>الجودة والتطوير</span></div>
+            <div className={styles.orgSupport}><span>السكرتارية التنفيذية</span><span>الجودة والتطوير</span></div>
           </div>
           <div className={styles.orgBranches}>
             <div className={styles.departmentGrid}>

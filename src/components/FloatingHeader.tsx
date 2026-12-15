@@ -54,10 +54,10 @@ const editions = [
 ] satisfies (MobileNavItem & { detail: string })[];
 
 const joinLinks = [
-  { href: "/join/member/", label: "انضم كعضو", detail: "ساهم في مسيرة الجمعية", icon: "member" },
-  { href: "/join/volunteer/", label: "انضم كمتطوع", detail: "شارك بوقتك وخبرتك", icon: "volunteer" },
-  { href: "/join/careers/", label: "التوظيف", detail: "تعرّف على فرص العمل", icon: "careers" },
-  { href: "/join/track/", label: "متابعة الطلب", detail: "تحقق من طلبك المحفوظ", icon: "track" },
+  { href: "/join/member/", label: "طلب العضوية", detail: "المشاركة في دعم أنشطة الجمعية", icon: "member" },
+  { href: "/join/volunteer/", label: "طلب التطوع", detail: "المشاركة بالوقت والخبرة", icon: "volunteer" },
+  { href: "/join/careers/", label: "التوظيف", detail: "عرض فرص العمل", icon: "careers" },
+  { href: "/join/track/", label: "متابعة الطلب", detail: "الاستعلام بالرقم المرجعي", icon: "track" },
 ] satisfies (MobileNavItem & { detail: string })[];
 
 const reservedPaths = new Set([
@@ -141,7 +141,7 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
     }),
     ...publishedTree,
     ...(visibleEditions.length ? [{ key: "editions", label: "إصدارات", icon: "editions" as const, children: visibleEditions }] : []),
-    ...(modules?.applications ? [{ key: "join", label: "انضم إلينا", icon: "join" as const, children: joinLinks }] : []),
+    ...(modules?.applications ? [{ key: "join", label: "الانضمام", icon: "join" as const, children: joinLinks }] : []),
   ];
 
   const [scrolled, setScrolled] = useState(false);
@@ -246,12 +246,12 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
         </nav>
 
         <div className="rawaa-header-actions">
-          <a className={`rawaa-contact-trigger${active("/contact/") ? " is-active" : ""}`} href="/contact/" aria-label="تواصل معنا" aria-current={active("/contact/") ? "page" : undefined}><NavIcon name="contact" /><span>تواصل معنا</span></a>
+          <a className={`rawaa-contact-trigger${active("/contact/") ? " is-active" : ""}`} href="/contact/" aria-label="التواصل معنا" aria-current={active("/contact/") ? "page" : undefined}><NavIcon name="contact" /><span>التواصل معنا</span></a>
           {modules?.applications && <div className={`rawaa-nav-dropdown rawaa-join-dropdown${openDropdown === "join" ? " is-open" : ""}`} onMouseEnter={() => setOpenDropdown("join")} onMouseLeave={() => setOpenDropdown(null)} onFocus={() => setOpenDropdown("join")} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null); }}>
-            <button type="button" className="rawaa-join-trigger" aria-haspopup="true" aria-expanded={openDropdown === "join"} onMouseDown={(event) => event.preventDefault()}><NavIcon name="join" />انضم إلينا <span className="rawaa-chevron" aria-hidden="true" /></button>
+            <button type="button" className="rawaa-join-trigger" aria-haspopup="true" aria-expanded={openDropdown === "join"} onMouseDown={(event) => event.preventDefault()}><NavIcon name="join" />الانضمام <span className="rawaa-chevron" aria-hidden="true" /></button>
             <div className="rawaa-nav-panel rawaa-join-panel">
               <div className="rawaa-nav-panel-items rawaa-nav-scroll">
-                <span className="rawaa-nav-panel-kicker">كن جزءًا من الأثر</span>
+                <span className="rawaa-nav-panel-kicker">المشاركة في أثر رواء</span>
                 {joinLinks.map((link) => <a key={link.href} href={link.href} aria-current={active(link.href) ? "page" : undefined}><NavIcon name={link.icon as IconName} /><span><strong>{link.label}</strong><small>{link.detail}</small></span></a>)}
               </div>
             </div>
@@ -273,7 +273,7 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
         onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>
         <div className="rawaa-mobile-dialog-bar">
           <img src={logo} alt="" />
-          <h2 id={`${dialogId}-title`}>تصفّح الموقع</h2>
+          <h2 id={`${dialogId}-title`}>أقسام الموقع</h2>
           <button className="rawaa-menu-close" type="button" aria-label="إغلاق القائمة" onClick={closeMenu}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
           </button>
@@ -282,7 +282,7 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
           {menuOpen && <MobileNavList items={mobileLinks} active={active} closeMenu={closeMenu} />}
         </nav>
         <div className="rawaa-mobile-dialog-footer">
-          <a href="/contact/" aria-current={active("/contact/") ? "page" : undefined} onClick={closeMenu}><NavIcon name="contact" />تواصل معنا</a>
+          <a href="/contact/" aria-current={active("/contact/") ? "page" : undefined} onClick={closeMenu}><NavIcon name="contact" />التواصل معنا</a>
         </div>
       </dialog>
     </header>

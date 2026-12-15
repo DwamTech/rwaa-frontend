@@ -11,10 +11,10 @@ type Values = Record<string, string | File>;
 type FieldErrors = Record<string, string>;
 
 const information = {
-  member: { title: "انضم كعضو", eyebrow: "عضوية الجمعية", description: "شارك في بناء مبادرات تعزز تماسك الأسرة وتنمية المجتمع." },
-  volunteer: { title: "انضم كمتطوع", eyebrow: "التطوع في رواء", description: "امنح وقتك وخبرتك لمبادرات تصنع أثرًا داخل الأسرة." },
-  careers: { title: "التوظيف", eyebrow: "فرص العمل", description: "عرّفنا بخبرتك واهتماماتك المهنية للعمل في التنمية الأسرية عند توفر فرصة مناسبة." },
-  track: { title: "متابعة الطلب", eyebrow: "رقم الطلب", description: "أدخل الرقم المرجعي لمتابعة حالة طلبك لدى الجمعية." },
+  member: { title: "طلب العضوية", eyebrow: "عضوية الجمعية", description: "تتيح عضوية الجمعية المشاركة في مبادرات تعزز تماسك الأسرة وتنمية المجتمع." },
+  volunteer: { title: "طلب التطوع", eyebrow: "التطوع في رواء", description: "يتيح التطوع المشاركة بالوقت والخبرة في مبادرات التنمية الأسرية." },
+  careers: { title: "التوظيف", eyebrow: "فرص العمل", description: "يمكن تقديم طلب للعمل في التنمية الأسرية يتضمن الخبرات والاهتمامات المهنية." },
+  track: { title: "متابعة الطلب", eyebrow: "رقم الطلب", description: "يمكن متابعة حالة الطلب لدى الجمعية باستخدام الرقم المرجعي." },
 };
 
 function TrackingForm() {
@@ -30,7 +30,7 @@ function TrackingForm() {
     const number = lookup.trim().toUpperCase();
     setFound(undefined);
     if (!/^[A-Z0-9-]{1,64}$/.test(number)) {
-      setError("أدخل رقم الطلب كما يظهر في إيصال التقديم.");
+      setError("يُرجى إدخال رقم الطلب كما يظهر في إيصال التقديم.");
       return;
     }
     tracking.current = true;
@@ -41,7 +41,7 @@ function TrackingForm() {
       setFound(result);
     } catch (failure) {
       if (failure instanceof CmsError && failure.status === 404) setFound(null);
-      else if (failure instanceof CmsError && failure.status === 429) setError("انتظر قليلًا قبل محاولة البحث مرة أخرى.");
+      else if (failure instanceof CmsError && failure.status === 429) setError("يُرجى إعادة البحث بعد قليل.");
       else setError("تعذّر التحقق من الطلب. يرجى المحاولة لاحقًا.");
     } finally {
       tracking.current = false;
@@ -153,13 +153,13 @@ function ApplicationForm({ kind }: { kind: ApplicationKind }) {
         }
         const first = steps.findIndex(({ fields }) => fields.some(({ name }) => name in returned));
         if (first !== -1 || returned.accepted_terms) showErrors(returned, first === -1 ? steps.length - 1 : first);
-        else setNotice("تعذّر قبول بيانات الطلب. راجع البيانات والمرفقات.");
+        else setNotice("تعذّر قبول بيانات الطلب. يُرجى مراجعة البيانات والمرفقات.");
       } else if (failure instanceof CmsError && failure.status === 429) {
-        setNotice("تجاوزت عدد المحاولات المسموح بها. أعد المحاولة لاحقًا.");
+        setNotice("تم تجاوز عدد المحاولات المسموح به. يُرجى إعادة المحاولة لاحقًا.");
       } else if (failure instanceof CmsError && failure.status === 413) {
         setNotice("حجم المرفقات أكبر من الحد المسموح به.");
       } else {
-        setNotice("تعذّر تأكيد إرسال الطلب. حاول لاحقًا إذا لم تستلم رقمًا مرجعيًا.");
+        setNotice("تعذّر تأكيد إرسال الطلب. يُرجى إعادة المحاولة لاحقًا في حال عدم استلام رقم مرجعي.");
       }
     } finally {
       submitting.current = false;
@@ -168,10 +168,10 @@ function ApplicationForm({ kind }: { kind: ApplicationKind }) {
   }
 
   if (receipt) return <div className="join-result" role="status">
-    <h2>تم استلام طلبك</h2>
+    <h2>تم استلام الطلب</h2>
     <span>رقم الطلب</span>
     <strong dir="ltr">{receipt.request_number}</strong>
-    <p>احتفظ بالرقم المرجعي لاستخدامه عند متابعة الطلب.</p>
+    <p>يُرجى الاحتفاظ بالرقم المرجعي لمتابعة الطلب.</p>
     <a className="text-link" href="/join/track/">متابعة الطلب</a>
   </div>;
 
@@ -184,7 +184,7 @@ function ApplicationForm({ kind }: { kind: ApplicationKind }) {
     {step === 2 && <p className="join-info-note">اسم المستخدم من 4 إلى 50 حرفًا إنجليزيًا أو رقمًا. كلمة المرور 8 أحرف على الأقل وتحتوي على حرف ورقم.</p>}
     {isReview && <div className="join-stage-note">
       <strong>{String(values.full_name ?? "")}</strong>
-      <p>رفع الملفات متاح للاختبار المحلي. استخدم مرفقات اختبارية فقط. الحد الأقصى 2 ميجابايت لكل ملف و7 ميجابايت لجميع الملفات.</p>
+      <p>الحد الأقصى 2 ميجابايت لكل ملف و7 ميجابايت لجميع الملفات.</p>
     </div>}
     <div className="join-fields">
       {current.fields.map((field) => {
@@ -197,7 +197,7 @@ function ApplicationForm({ kind }: { kind: ApplicationKind }) {
           <label className={`join-field${error ? " is-invalid" : ""}`}>
             <span>{field.label}{field.optional ? " (اختياري)" : " *"}</span>
             {field.choices ? <select {...props} value={text} onChange={(event) => update(field.name, event.target.value)}>
-              <option value="">اختر</option>
+              <option value="">يرجى الاختيار</option>
               {field.choices.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select> : field.type === "file" ? <input {...props} type="file" accept={field.accept} onChange={(event) => update(field.name, event.target.files?.[0])} />
               : field.type === "textarea" ? <textarea {...props} value={text} maxLength={field.maxLength} rows={4} onChange={(event) => update(field.name, event.target.value)} />
@@ -237,10 +237,10 @@ export default function JoinFlow({ kind, intakeEnabled }: { kind: Kind; intakeEn
       </div>
     </section>
     <section className="join-content"><div className="section-shell join-layout">
-      <aside className="join-aside"><span className="join-aside-number">01 / 06</span><h2>خطوة منك،<br /><em>وأثر يمتد.</em></h2><p>نرحب بمن يشاركنا الاهتمام ببناء الأسرة وتمكينها.</p><div className="join-aside-line" /></aside>
+      <aside className="join-aside"><span className="join-aside-number">01 / 06</span><h2>خطوة نحو<br /><em>أثر يمتد.</em></h2><p>نرحب بمن يشاركنا الاهتمام ببناء الأسرة وتمكينها.</p><div className="join-aside-line" /></aside>
       <div className="join-card">
         {kind === "track" ? <TrackingForm /> : intakeEnabled ? <ApplicationForm key={kind} kind={kind} /> : <p className="join-notice" role="status">
-          استقبال الطلبات والمرفقات غير متاح حاليًا. يمكنك <a href="/contact/">التواصل مع الجمعية</a> أو <a href="/join/track/">متابعة طلب سابق</a>.
+          استقبال الطلبات والمرفقات غير متاح حاليًا. يمكن <a href="/contact/">التواصل مع الجمعية</a> أو <a href="/join/track/">متابعة طلب سابق</a>.
         </p>}
       </div>
     </div></section>
