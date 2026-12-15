@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
-import NewsNewspapers from "@/components/NewsNewspapers";
+import NewsCards from "@/components/NewsCards";
 import VideoDetailPlayer from "@/components/VideoDetailPlayer";
 import { cmsMedia } from "./api";
 import { activityDetail, newsDetail, sectionDetail, type Video } from "./content";
@@ -59,6 +59,11 @@ export async function EditorialDetail({ slug, activity = false }: { slug: string
   if (state.status !== "ready") return <DetailLayout title="المحتوى"><CmsNotice state={state.status} /></DetailLayout>;
   const { data: item, related_articles: related } = state.data;
   const cover = cmsMedia(item.featured_image_url);
+  const media = (item.media ?? []).flatMap((entry) => {
+    const url = cmsMedia(entry.url);
+    return url ? [{ ...entry, url }] : [];
+  });
+  const hasBody = Boolean(item.content?.trim() || media.length);
   const back = activity ? "/programs/" : "/news/";
   return <main className="news-detail-page"><FloatingHeader />
     <header className="news-detail-hero"><div className="section-shell">
@@ -66,20 +71,25 @@ export async function EditorialDetail({ slug, activity = false }: { slug: string
       <span className="news-detail-category">{item.category}</span><h1>{item.title}</h1>
       <p>{item.excerpt}</p><span className="news-detail-date">{item.date_label}</span>
     </div></header>
-    <article className="news-detail-article section-shell">
-      {cover && <figure className="news-detail-cover"><img src={cover} alt={item.title} /></figure>}
-      <div className="news-detail-body">
-        {/* The site-articles controller returns HTML sanitized by ArticleContentSanitizer. */}
-        {item.content && <div dangerouslySetInnerHTML={{ __html: item.content }} />}
-        {item.media?.map((entry) => {
-          const url = cmsMedia(entry.url);
-          return url && (entry.type === "gallery_image" ? <img key={entry.id} src={url} alt={entry.original_name ?? ""} loading="lazy" />
-            : <a key={entry.id} href={url} target="_blank" rel="noreferrer">{entry.original_name ?? "عرض المرفق"}</a>);
-        })}
-      </div>
+    <div className="news-detail-content section-shell">
+      {(cover || hasBody) && (
+        <article className={cover && hasBody ? "news-detail-article news-detail-article--split" : "news-detail-article"}>
+          {cover && <figure className="news-detail-cover"><img src={cover} alt={item.title} /></figure>}
+          {hasBody && <div className="news-detail-body">
+            {/* The site-articles controller returns HTML sanitized by ArticleContentSanitizer. */}
+            {item.content && <div dangerouslySetInnerHTML={{ __html: item.content }} />}
+            {media.map((entry) => entry.type === "gallery_image"
+              ? <img key={entry.id} src={entry.url} alt={entry.original_name ?? ""} loading="lazy" />
+              : <a key={entry.id} href={entry.url} target="_blank" rel="noreferrer">{entry.original_name ?? "عرض المرفق"}</a>)}
+          </div>}
+        </article>
+      )}
       {related.length > 0 && (activity ? <nav aria-label="أنشطة ذات صلة">
         {related.map((row) => <a className="text-link" key={row.slug} href={`/activities/${encodeURIComponent(row.slug)}/`}>{row.title}</a>)}
-      </nav> : <NewsNewspapers items={related} />)}
-    </article><SiteFooter />
+      </nav> : <section className="news-detail-related" aria-labelledby="related-news-title">
+        <h2 id="related-news-title">أخبار مقترحة</h2>
+        <NewsCards items={related} />
+      </section>)}
+    </div><SiteFooter />
   </main>;
 }
