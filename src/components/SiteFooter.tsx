@@ -57,13 +57,6 @@ export default function SiteFooter() {
           </div>
         </div>}
       </div>
-      <div className="section-shell footer-bottom">
-        <span className="footer-credit-intro">تصميم وتطوير</span>
-        <a href="https://dwam-tech.com/" target="_blank" rel="noopener noreferrer" aria-label="زيارة موقع شركة دوام للتقنية">
-          <img src="/02.webp" alt="شعار دوام" />
-        </a>
-        <span>للبرمجيات</span>
-      </div>
     </footer>
   );
 }
