@@ -1,4 +1,4 @@
-import { books, type BookItem } from "@/data/books";
+import { type BookItem } from "@/data/books";
 
 export function BookModel({ book, linked = false }: { book: BookItem; linked?: boolean }) {
   const coverNumber = ((book.number - 1) % 3) + 1;
@@ -15,16 +15,16 @@ export function BookModel({ book, linked = false }: { book: BookItem; linked?: b
   </>;
 
   return linked
-    ? <a className={className} href={`/books/${book.slug}/`} aria-label={`عرض تفاصيل ${book.title}`} title={`عرض تفاصيل ${book.title}`}>{cover}</a>
+    ? <a className={className} href={`/books/${encodeURIComponent(book.slug)}/`} aria-label={`عرض تفاصيل ${book.title}`} title={`عرض تفاصيل ${book.title}`}>{cover}</a>
     : <div className={className} aria-hidden="true">{cover}</div>;
 }
 
-export default function BookShowcase({ limit = 3, showTitles = false }: { limit?: number; showTitles?: boolean }) {
+export default function BookShowcase({ items, limit = 3, showTitles = false }: { items: BookItem[]; limit?: number; showTitles?: boolean }) {
   return <div className="home-books-art">
-    {books.slice(0, limit).map((book) => showTitles
+    {items.slice(0, limit).map((book) => showTitles
       ? <div className="book-collection-item" key={book.slug}>
           <BookModel book={book} linked />
-          <a className="book-collection-title" href={`/books/${book.slug}/`}>{book.title}</a>
+          <a className="book-collection-title" href={`/books/${encodeURIComponent(book.slug)}/`}>{book.title}</a>
         </div>
       : <BookModel book={book} linked key={book.slug} />)}
   </div>;

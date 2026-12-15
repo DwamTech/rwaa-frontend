@@ -9,7 +9,7 @@ export default function BooksCollection() {
       <p>مساحة لإصدارات الجمعية ومصادر المعرفة التي تدعم الأسرة في رحلتها.</p>
     </div>
     <div className="books-collection-display">
-      <BookShowcase limit={books.length} showTitles />
+      <BookShowcase items={books} limit={books.length} showTitles />
     </div>
 
   </div>;

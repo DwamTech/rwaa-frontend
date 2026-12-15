@@ -1,64 +1,94 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
-import ProgramImageViewer from "./ProgramImageViewer";
+import { activityCategory, programsCatalogueHref } from "@/lib/activity-sections";
+import { cmsMedia } from "@/lib/cms/api";
+import { activities, activitySections, pageNumber, programs } from "@/lib/cms/content";
+import { type Query } from "@/lib/cms/listings";
+import { CmsNotice, MorePages } from "@/lib/cms/views";
 import styles from "./ProgramsPage.module.css";
 
 export const metadata: Metadata = { title: "البرامج والأنشطة | جمعية رواء للتنمية الأسرية" };
 
-const programs = [
-  { title: "آفاق واسعة", audience: "الناشئة بالمرحلة الابتدائية", description: "برنامج توعوي تثقيفي يهدف إلى تعزيز القيم وتحصينها ضد الأفكار المتطرفة بطريقة قصصية مشوقة." },
-  { title: "فرحة نجاح", audience: "طالبات المرحلة الابتدائية الصفوف العليا", description: "إقامة حفل بمناسبة انتهاء العام الدراسي ومشاركة الأسرة فرحتهم في نجاح بناتهم." },
-  { title: "نادي رواء الصيفي الأول", audience: "المرحلة الابتدائية من الصف الرابع إلى الصف السادس", description: "برنامج ثقافي ترفيهي توعوي يهدف إلى تعزيز القيم، وتحصينها ضد الأفكار الهدامة، وتوعية الفئة المستهدفة وتثقيفها من خلال برامج مناسبة لهم، وزيارات ميدانية تعزز فيهم المسؤولية." },
-  { title: "رحيق الورد", audience: "الفتيات من عمر 8 - 12", description: "برنامج مهاري فني تربوي للفتيات هدفه بناء بعض القيم من خلال شرح أسماء الله الحسنى وبعض القصص والأنشطة." },
-  { title: "الرقابة الواعية", audience: "الأمهات", description: "إعطاء الأمهات آليات وطرق الرقابة والعناية بالأبناء صحيًا ونفسيًا وجسديًا ودينيًا." },
-  { title: "خلص الراتب والشهر باقي", audience: "الأمهات", description: "إيجاد مهارة وآلية للصرف المالي في ميزانية الأسرة بحيث تكون الأم قادرة على الادخار وتأمين متطلبات الأسرة وفق الميزانية الموجودة والدخل الثابت للأسرة." },
-  { title: "المهتم التربوي في الأسرة", audience: "الآباء", description: "مبادرة تسعى في تطوير نخبة من المهتمين التربويين مع ذوي الرحم في أسرهم بأهم المعارف التربوية والاتجاهات القيمية والمهارات السلوكية." },
-  { title: "كي نرتقي", audience: "الشباب من عمر 15 - 20", description: "برنامج تربوي اجتماعي يهدف إلى غرس القيم في المجتمع ومعالجة السلوكيات الخاطئة من خلال ورش العمل واللقاءات والتحديات بين الشباب." },
-  { title: "أسرتي فخر الوطن", audience: "آباء وأمهات", description: "أهمية التكافل بين أفراد الأسرة وضرورة زرع القيم في الأبناء." },
-  { title: "مسابقة رواء الرمضانية الأولى", audience: null, description: "مسابقة رمضانية تفاعلية تهدف إلى تعزيز المعرفة واستثمار أوقات المشاركين خلال شهر رمضان، من خلال طرح أسئلة يومية عبر منصة إكس، مع تقديم جوائز مالية للفائزين وتحفيزهم على المشاركة والتفاعل المستمر." },
-  { title: "مسابقة رواء الرمضانية الثانية", audience: null, description: "مسابقة رمضانية تفاعلية تهدف إلى تعزيز المعرفة واستثمار أوقات المشاركين خلال شهر رمضان، من خلال طرح أسئلة يومية عبر منصة إكس، مع تقديم جوائز مالية للفائزين وتحفيزهم على المشاركة والتفاعل المستمر." },
-  { title: "أكاديمية رواء", audience: "الابتدائية - المتوسطة - الثانوية - الجامعية", description: "برنامج رياضي وترفيهي للأولاد، يجمع بين السباحة وكرة القدم والدفاع عن النفس والرحلات، بهدف تنمية اللياقة البدنية والمهارات الرياضية وتعزيز الثقة بالنفس وروح الفريق في بيئة ممتعة وآمنة." },
-  { title: "أكاديمية رواء للفتيات", audience: "الابتدائية - المتوسطة - الثانوية", description: "أكاديمية تربوية وتنموية للفتيات، تقدم أنشطة تعليمية وترفيهية ومهارية تساعد على تنمية شخصية الفتاة وتعزيز ثقتها بنفسها واكتشاف مواهبها في بيئة آمنة ومحفزة." },
-  { title: "الأم الذكية", audience: "الأمهات", description: "برنامج توعوي وتربوي يهدف إلى تمكين الأمهات من اكتساب المعارف والمهارات اللازمة للتعامل الإيجابي مع الأبناء، وتعزيز دورهن في التربية وبناء أسرة أكثر وعيًا واستقرارًا." },
-  { title: "من صنع يدي", audience: "الفتيات", description: "برنامج تنموي إبداعي يهدف إلى تنمية مهارات الفتيات من خلال الأعمال اليدوية والأنشطة التطبيقية، وتعزيز الإبداع والثقة بالنفس واستثمار المهارات في إنتاج أعمال مميزة." },
-  { title: "لحظات لا تُنسى", audience: "الفتيات", description: "برنامج توعوي وترفيهي يعزز أهمية الذكريات الجميلة، من خلال أنشطة تفاعلية تخلق لحظات سعيدة لا تُنسى." },
-];
-
-const groups = [programs.slice(0, 4), programs.slice(4, 8), programs.slice(8, 12), programs.slice(12, 16)];
-const photoPrograms = new Set([1, 3, 4, 7]);
-
-export default function ProgramsPage() {
+export default async function ProgramsPage({ searchParams }: { searchParams: Promise<Query> }) {
+  const query = await searchParams;
+  const category = typeof query.category === "string" ? query.category.slice(0, 255) : "";
+  const filters = new URLSearchParams({ page: String(pageNumber(query.page)), ...(category ? { category } : {}) });
+  const [programList, activityList, unfilteredActivityList, sectionList] = await Promise.all([
+    programs(), activities("?" + filters), category ? activities("?per_page=1") : null, activitySections(),
+  ]);
+  const programRows = programList.status === "ready" ? programList.data.data.map((row) =>
+    ({ title: row.title, description: row.description, href: `/programs/${encodeURIComponent(row.slug)}/`, cover: null, type: "برنامج" })) : [];
+  const activityRows = activityList.status === "ready" ? activityList.data.data.map((row) =>
+    ({ title: row.title, description: row.excerpt, href: `/activities/${encodeURIComponent(row.slug)}/`, cover: cmsMedia(row.featured_image_url), type: "نشاط" })) : [];
+  const rows = category ? activityRows : [...programRows, ...activityRows];
+  const activityCountSource = unfilteredActivityList ?? activityList;
+  const activityTotal = activityCountSource.status === "ready"
+    ? activityCountSource.data.meta?.total ?? null
+    : activityCountSource.status === "disabled" ? 0 : null;
+  const programTotal = programList.status === "ready"
+    ? programList.data.data.length
+    : programList.status === "disabled" ? 0 : null;
+  const catalogueTotal = programTotal === null || activityTotal === null ? null : programTotal + activityTotal;
+  const sections = sectionList.status === "ready" ? sectionList.data : [];
+  const publishedCategories = activityList.status === "ready" ? activityList.data.filter_options?.categories ?? [] : [];
+  const sectionNames = new Set(sections.map(({ name }) => name));
+  const categories = [
+    ...sections.map((section) => ({ value: activityCategory(section), label: section.name })),
+    ...publishedCategories.filter((name) => !sectionNames.has(name))
+      .map((name) => ({ value: name, label: name })),
+  ];
+  const selectedSection = sections.find((section) => activityCategory(section) === category || section.name === category);
+  const selectedCategory = selectedSection ? activityCategory(selectedSection) : category;
+  const noMatchingActivities = Boolean(category) && activityList.status === "ready" && !activityRows.length;
   return <main className={styles.page}>
-    <FloatingHeader />
-    <section className={styles.hero} aria-labelledby="programs-title">
-      <div className={styles.heroInner}>
-        <div className={styles.heroCopy}>
-          <span className={styles.eyebrow}>الملف التعريفي</span>
-          <h1 id="programs-title">البرامج<br /><span>والأنشطة</span></h1>
-          <span className={styles.heroRule} aria-hidden="true" />
-          <p>جمعية رواء للتنمية الأسرية</p>
+    <FloatingHeader selectedActivityCategory={selectedCategory} />
+    <section className={styles.hero} aria-labelledby="programs-title"><div className={styles.heroInner}>
+      <div className={styles.heroCopy}>
+        <span className={styles.eyebrow}>الملف التعريفي</span>
+        <h1 id="programs-title">البرامج<br /><span>والأنشطة</span></h1>
+        <span className={styles.heroRule} aria-hidden="true" />
+        <p>جمعية رواء للتنمية الأسرية</p>
+      </div>
+      {catalogueTotal !== null && <div className={styles.heroFigure} aria-hidden="true"><span>{catalogueTotal}</span><span>البرامج والأنشطة</span></div>}
+    </div></section>
+    <section id="programs-list" className={styles.catalogue} aria-labelledby="programs-list-title">
+      <div className={styles.shell}>
+        <div className={styles.catalogueHeader}>
+          <h2 id="programs-list-title">البرامج والأنشطة</h2>
+          {activityList.status !== "disabled" && categories.length > 0 && (
+            <nav className={styles.sectionFilter} aria-label="أقسام الأنشطة">
+              <Link prefetch={false} href={programsCatalogueHref()} aria-current={!category ? "page" : undefined}>الكل</Link>
+              {categories.map(({ value, label }) => (
+                <Link
+                  key={value}
+                  href={programsCatalogueHref(value)}
+                  prefetch={false}
+                  aria-current={selectedCategory === value ? "page" : undefined}
+                ><bdi>{label}</bdi></Link>
+              ))}
+            </nav>
+          )}
         </div>
-        <div className={styles.heroFigure} aria-hidden="true"><span>16</span><span>البرامج والأنشطة</span></div>
+        {noMatchingActivities && <p className={styles.filterNotice} role="status">
+          {selectedSection ? <>لا توجد أنشطة منشورة في <strong><bdi>{selectedSection.name}</bdi></strong> بعد.</> : "لا توجد أنشطة منشورة في هذا القسم."}
+        </p>}
+        {!rows.length && !noMatchingActivities && <CmsNotice state={programList.status === "error" || activityList.status === "error" ? "error" : programList.status === "disabled" && activityList.status === "disabled" ? "disabled" : "ready"} />}
+        {rows.length > 0 && <div className={styles.grid}>{rows.map((row) => <article className={styles.card} key={row.href}>
+          <a className={styles.cardLink} href={row.href} aria-label={row.title}>
+            {row.cover && <img className={styles.cardCover} loading="lazy" src={row.cover} alt="" />}
+            <div className={styles.cardContent}>
+              <span className={styles.cardType}>{row.type}</span>
+              <h3><bdi>{row.title}</bdi></h3>
+              {row.description && <p>{row.description}</p>}
+              <span className={styles.cardAction} aria-hidden="true">عرض التفاصيل <span>←</span></span>
+            </div>
+          </a>
+        </article>)}</div>}
+        {activityList.status === "ready" && <MorePages base="/programs/" pagination={activityList.data.meta} category={selectedCategory} fragment="#programs-list" />}
       </div>
     </section>
-
-    {groups.map((group, groupIndex) => <section className={`${styles.group} ${groupIndex % 2 ? styles.groupDark : styles.groupLight}`} key={groupIndex} aria-label={`البرامج والأنشطة ${groupIndex * 4 + 1} إلى ${groupIndex * 4 + 4}`}>
-      <div className={styles.shell}>
-        <div className={styles.groupHeading}><span className={styles.groupRange} dir="ltr">{String(groupIndex * 4 + 1).padStart(2, "0")} — {String(groupIndex * 4 + 4).padStart(2, "0")}</span><h2>البرامج والأنشطة</h2><span className={styles.groupLine} /></div>
-        <div className={styles.grid}>{group.map((program, index) => {
-          const number = groupIndex * 4 + index + 1;
-          return <article className={styles.card} id={`program-${number}`} key={program.title}>
-            <ProgramImageViewer number={number} title={program.title} photo={photoPrograms.has(number)} />
-            <div className={styles.cardContent}>
-              <div className={styles.cardTop}><span className={styles.cardNumber}>{String(number).padStart(2, "0")}</span><span className={styles.cardMark} aria-hidden="true"><span /></span></div>
-              <div className={styles.cardBody}><h3>{program.title}</h3><p>{program.description}</p></div>
-              {program.audience && <div className={styles.audience}><span>المستهدفون</span><strong>{program.audience}</strong></div>}
-            </div>
-          </article>;
-        })}</div>
-      </div>
-    </section>)}
     <SiteFooter />
   </main>;
 }

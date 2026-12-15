@@ -2,44 +2,80 @@
 
 import { useState } from "react";
 
-const channels = [
-  { name: "سناب شات", handle: "rwaa1444", icon: "snapchat", href: "https://www.snapchat.com/add/rwaa1444", theme: "snapchat" },
-  { name: "تيك توك", handle: "@rwaa1444", icon: "tiktok", href: "https://www.tiktok.com/@rwaa1444", theme: "tiktok" },
-  { name: "إنستغرام", handle: "@rwaa1444", icon: "instagram", href: "https://www.instagram.com/rwaa1444", theme: "instagram" },
-  { name: "إكس", handle: "@rwaa2023", icon: "x", href: "https://x.com/rwaa2023", theme: "x" },
-  { name: "يوتيوب", handle: "@rwaa2023", icon: "youtube", href: "https://www.youtube.com/@rwaa2023?sub_confirmation=1", theme: "youtube" },
-];
+import { externalLink } from "@/lib/cms/api";
+import { socialChannels, type Contact } from "@/lib/cms/site";
+
+const additionalNetworks = [
+  { key: "facebook", label: "فيسبوك", icon: null },
+  { key: "linkedin", label: "لينكدإن", icon: null },
+  { key: "threads", label: "ثريدز", icon: null },
+] as const;
+
+function socialAccount(name: string, value?: string | null, icon: string | null = null) {
+  const href = externalLink(value);
+  if (!href) return [];
+  const handle = new URL(href).pathname.split("/").filter(Boolean).at(-1) ?? "";
+  return [{ name, icon, href, handle }];
+}
+
+function SocialIcon({ icon }: { icon: string | null }) {
+  return icon ? <img src={`/social/brands/${icon}.svg`} alt="" />
+    : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+      <path d="m10 13 4-4m-6 7-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m2 1 1-1m2-1 1-1a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0" />
+    </svg>;
+}
 
 function ArrowIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
 }
 
-export default function ContactSocial() {
+export default function ContactSocial({ contact }: { contact?: Contact }) {
+  const telegramChannels = contact?.telegram_channels?.length
+    ? contact.telegram_channels
+    : [{ url: contact?.social.telegram, label: null }];
+  const channels = [
+    ...[...socialChannels, ...additionalNetworks].flatMap(({ key, label, icon }) =>
+      socialAccount(label, contact?.social[key], icon)),
+    ...telegramChannels.flatMap(({ url, label }) => socialAccount(label || "تيليجرام", url)),
+  ];
   const [selected, setSelected] = useState(0);
-  const active = channels[selected];
+  const index = Math.min(selected, channels.length - 1);
+  const active = channels[index];
+  if (!active) return <p className="inner-empty" role="status">لا توجد روابط تواصل منشورة حاليًا.</p>;
 
   return <>
     <div className="contact-social-experience">
       <div className="contact-social-choices" role="group" aria-label="اختر حساب رواء">
-        {channels.map((channel, index) => <div className={`contact-social-choice contact-social-choice-${channel.theme} ${selected === index ? "is-active" : ""}`} key={channel.href} onMouseEnter={() => setSelected(index)}>
-          <button type="button" onClick={() => setSelected(index)} onFocus={() => setSelected(index)} aria-pressed={selected === index} aria-label={`عرض حساب رواء على ${channel.name}`}>
-            <span className="contact-social-choice-icon"><img src={`/social/brands/${channel.icon}.svg`} alt="" /></span>
+        {channels.map((channel, row) => {
+          const select = () => setSelected(row);
+          const visitLabel = `زيارة حساب رواء على ${channel.name}`;
+          const content = <>
+            <span className="contact-social-choice-icon"><SocialIcon icon={channel.icon} /></span>
             <span className="contact-social-choice-copy"><strong>{channel.name}</strong><small dir="ltr">{channel.handle}</small></span>
-            <span className="contact-social-choice-number">{String(index + 1).padStart(2, "0")}</span>
-          </button>
-          <a href={channel.href} target="_blank" rel="noopener noreferrer" aria-label={`زيارة حساب رواء على ${channel.name}`} title={`زيارة ${channel.name}`}><ArrowIcon /></a>
-        </div>)}
+            <span className="contact-social-choice-number">{String(row + 1).padStart(2, "0")}</span>
+          </>;
+          return <div className={`contact-social-choice contact-social-choice-${channel.icon ?? "default"} ${index === row ? "is-active" : ""}`} key={channel.href} onMouseEnter={select}>
+            <div className="contact-social-choice-desktop">
+              <button className="contact-social-choice-main" type="button" onClick={select} onFocus={select} aria-pressed={index === row} aria-label={`عرض حساب رواء على ${channel.name}`}>{content}</button>
+              <a className="contact-social-choice-arrow" href={channel.href} target="_blank" rel="noopener noreferrer" aria-label={visitLabel} title={`زيارة ${channel.name}`}><ArrowIcon /></a>
+            </div>
+            <a className="contact-social-choice-mobile" href={channel.href} target="_blank" rel="noopener noreferrer" aria-label={visitLabel} onFocus={select} onClick={select}>
+              <span className="contact-social-choice-main">{content}</span>
+              <span className="contact-social-choice-arrow"><ArrowIcon /></span>
+            </a>
+          </div>;
+        })}
       </div>
-      <div className={`contact-social-stage contact-social-stage-${active.theme}`}>
-        <div className="contact-social-stage-top"><span>قنوات رواء الرسمية</span><span dir="ltr">{String(selected + 1).padStart(2, "0")} / 05</span></div>
+      <div className={`contact-social-stage contact-social-stage-${active.icon ?? "default"}`}>
+        <div className="contact-social-stage-top"><span>قنوات رواء الرسمية</span><span dir="ltr">{String(index + 1).padStart(2, "0")} / {String(channels.length).padStart(2, "0")}</span></div>
         <div className="contact-social-orbit" aria-hidden="true"><span /><span /><span /></div>
-        <div className="contact-social-stage-icon" key={active.icon} aria-hidden="true"><img src={`/social/brands/${active.icon}.svg`} alt="" /></div>
+        <div className="contact-social-stage-icon" key={active.href} aria-hidden="true"><SocialIcon icon={active.icon} /></div>
         <div className="contact-social-stage-content" key={active.href}>
           <span>تابعوا رواء على</span><h3>{active.name}</h3><p dir="ltr">{active.handle}</p>
           <a href={active.href} target="_blank" rel="noopener noreferrer">زيارة الحساب <ArrowIcon /></a>
         </div>
       </div>
     </div>
-    <div className="contact-social-ticker" aria-hidden="true"><div>{[0, 1].map((copy) => <span key={copy}>سناب شات <i /> تيك توك <i /> إنستغرام <i /> إكس <i /> يوتيوب <i /></span>)}</div></div>
+    <div className="contact-social-ticker" aria-hidden="true"><div>{[0, 1].map((copy) => <span key={copy}>{channels.map((channel) => <span key={channel.href}>{channel.name} <i /></span>)} <i /></span>)}</div></div>
   </>;
 }

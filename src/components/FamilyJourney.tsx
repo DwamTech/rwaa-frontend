@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (start: number, end: number, value: number) => {
@@ -8,90 +8,86 @@ const ease = (start: number, end: number, value: number) => {
   return t * t * (3 - 2 * t);
 };
 
-export default function FamilyJourney() {
+export default function FamilyJourney({ logo = "/logo-transparent.png", description, showGovernance = true }: { logo?: string; description?: string; showGovernance?: boolean }) {
   const journeyRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
-  const [mobile, setMobile] = useState(false);
-
   useEffect(() => {
-    let frame = 0;
-    let current = 0;
-    let target = 0;
-    let previousTime = 0;
+    const element = journeyRef.current;
+    if (!element) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let previousTime = 0;
+    let top = 0;
+    let distance = 1;
+    let current = 0;
 
-    const measure = () => {
-      const element = journeyRef.current;
-      if (!element) return 0;
-      const rect = element.getBoundingClientRect();
-      const distance = Math.max(1, rect.height - window.innerHeight);
-      return clamp(-rect.top / distance);
+    const position = () => clamp((window.scrollY - top) / distance);
+    const paint = () => {
+      const heroExit = ease(0.16, 0.51, current);
+      const aboutEnter = ease(0.51, 0.88, current);
+      const travel = ease(0.24, 0.82, current);
+      const poseMix = ease(0.29, 0.75, current);
+      const style = element.style;
+      style.setProperty("--journey-hero-exit", String(heroExit));
+      style.setProperty("--journey-about-enter", String(aboutEnter));
+      style.setProperty("--journey-travel", String(travel));
+      style.setProperty("--journey-pose-mix", String(poseMix));
+      style.setProperty("--journey-second-opacity", String(ease(0.28, 0.76, current)));
+      style.setProperty("--journey-hero-events", heroExit > 0.6 ? "none" : "auto");
+      style.setProperty("--journey-about-events", aboutEnter < 0.5 ? "none" : "auto");
     };
-
     const animate = (time: number) => {
       frame = 0;
+      const target = position();
       const elapsed = Math.min(time - (previousTime || time - 16), 64);
       previousTime = time;
-      const smoothing = 1 - Math.exp(-elapsed / 105);
-      current += (target - current) * smoothing;
-      if (Math.abs(target - current) < 0.0003) current = target;
-      setProgress(current);
-      if (current !== target) frame = requestAnimationFrame(animate);
+      const next = reducedMotion.matches ? target : current + (target - current) * (1 - Math.exp(-elapsed / 105));
+      const settled = Math.abs(target - next) < 0.0003;
+      current = settled ? target : next;
+      paint();
+      if (!settled) frame = requestAnimationFrame(animate);
     };
-
-    const update = () => {
-      target = measure();
-      if (reducedMotion.matches) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        current = target;
-        setProgress(current);
-      } else if (!frame && current !== target) {
+    const schedule = () => {
+      if (!frame && position() !== current) {
         previousTime = 0;
         frame = requestAnimationFrame(animate);
       }
     };
-
-    const resize = () => {
-      setMobile(window.innerWidth <= 760);
-      update();
+    const measure = () => {
+      const rect = element.getBoundingClientRect();
+      top = window.scrollY + rect.top;
+      distance = Math.max(1, rect.height - window.innerHeight);
+      schedule();
     };
 
-    current = measure();
-    target = current;
-    setProgress(current);
-    setMobile(window.innerWidth <= 760);
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", resize);
-    window.addEventListener("pageshow", update);
-    reducedMotion.addEventListener("change", update);
+    measure();
+    current = position();
+    paint();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", measure);
+    window.addEventListener("pageshow", measure);
+    reducedMotion.addEventListener("change", schedule);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pageshow", update);
-      reducedMotion.removeEventListener("change", update);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("pageshow", measure);
+      reducedMotion.removeEventListener("change", schedule);
     };
   }, []);
-
-  const heroExit = ease(0.16, 0.51, progress);
-  const aboutEnter = ease(0.51, 0.88, progress);
-  const travel = ease(0.24, 0.82, progress);
-  const poseMix = ease(0.29, 0.75, progress);
-  const liftOpacity = 1 - poseMix;
-  const explainOpacity = poseMix;
 
   return (
     <div className="family-journey" ref={journeyRef} id="home">
       <span className="journey-anchor" id="about" aria-hidden="true" />
       <div className="journey-stage">
-        <div className="journey-second-scene" aria-hidden="true" style={{ opacity: ease(0.28, 0.76, progress) }} />
+        <div className="journey-second-scene" aria-hidden="true" />
         <div className="journey-grid" aria-hidden="true" />
-        <div className="journey-glow" aria-hidden="true" style={{ transform: `translate3d(${travel * 30}vw, ${travel * 6}vh, 0)` }} />
+        <div className="journey-glow" aria-hidden="true" />
 
         <div
           className="journey-hero-copy"
-          style={{ opacity: 1 - heroExit, transform: `translate3d(0, ${-36 * heroExit}px, 0)`, pointerEvents: heroExit > 0.6 ? "none" : "auto" }}
         >
           <div className="hero-wall-scene">
             <div className="hero-wall-logo">
@@ -117,36 +113,34 @@ export default function FamilyJourney() {
                   </g>
                 </mask>
               </defs>
-              <image href="/logo-transparent.png" width="240" height="240" filter="url(#hero-wall-paint)" mask="url(#hero-brush-mask)" />
+              <image href={logo} width="240" height="240" filter="url(#hero-wall-paint)" mask="url(#hero-brush-mask)" />
             </svg>
             </div>
           </div>
           <h1><span className="wall-line">حين تنمو الأسرة،</span><em className="wall-line">يزدهر المجتمع.</em></h1>
           <div className="wall-rule" aria-hidden="true"><span /></div>
-          <p className="wall-description">نؤمن أن الأسرة الواعية والمتماسكة هي بداية الأثر الجميل. في جمعية رواء للتنمية الأسرية، نضع الإنسان والأسرة في قلب اهتمامنا.</p>
+          <p className="wall-description">{description ?? "نؤمن أن الأسرة الواعية والمتماسكة هي بداية الأثر الجميل. في جمعية رواء للتنمية الأسرية، نضع الإنسان والأسرة في قلب اهتمامنا."}</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#about">اكتشف الجمعية</a>
-            <a className="button button-outline" href="/governance/">الاطلاع على الحوكمة</a>
+            {showGovernance && <a className="button button-outline" href="/governance/">الاطلاع على الحوكمة</a>}
           </div>
           
         </div>
 
         <div
           className="journey-figures"
-          style={{ transform: `translate3d(${mobile ? 0 : travel * 36}vw, ${travel * (mobile ? 24 : 55)}px, 0)` }}
           aria-label="أب وابنه ينتقلان معًا من بداية الرحلة إلى التعرف على الجمعية"
         >
-          <img className="journey-pose pose-lift" src="/family-lift.webp" alt="أب يرفع ابنه بسعادة" style={{ opacity: liftOpacity }} />
-          <img className="journey-pose pose-explain" src="/family-explain-child-face.png" alt="أب يشرح لابنه عن الجمعية بإشارة هادئة" style={{ opacity: explainOpacity }} />
+          <img className="journey-pose pose-lift" src="/family-lift.webp" alt="أب يرفع ابنه بسعادة" />
+          <img className="journey-pose pose-explain" src="/family-explain-child-face.webp" alt="أب يشرح لابنه عن الجمعية بإشارة هادئة" />
         </div>
 
         <div
           className="journey-about-copy"
-          style={{ opacity: aboutEnter, transform: `translate3d(0, ${(1 - aboutEnter) * 52}px, 0)`, pointerEvents: aboutEnter < 0.5 ? "none" : "auto" }}
         >
           <div className="eyebrow"><span className="eyebrow-line" /> من نحن</div>
           <h2><span>بناء الأسرة المكية</span><em>وتمكينها</em></h2>
-          <div className="wall-rule about-wall-rule" aria-hidden="true"><span style={{ transform: `scaleX(${aboutEnter})` }} /></div>
+          <div className="wall-rule about-wall-rule" aria-hidden="true"><span /></div>
           <p>وُلدت فكرة جمعية رواء في مكة المكرمة من رؤية تهتم برعاية الأسرة وحمايتها. وهي جمعية غير ربحية تعمل على بناء الأسرة المكية وتمكينها لمواطنة مسؤولة ببرامج متخصصة وفريق عمل متخصص، وتسعى إلى تقديم حلول إبداعية لتحديات الأسر المعاصرة.</p>
           <a className="button button-primary journey-about-button" href="/about/">تعرّف على رواء</a>
         </div>

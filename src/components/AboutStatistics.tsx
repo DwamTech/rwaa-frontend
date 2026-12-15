@@ -16,7 +16,11 @@ function animatedNumber(value: string, progress: number) {
   return `${leading}${digits.includes(",") ? current.toLocaleString("en-US") : current}${trailing}`;
 }
 
-export default function AboutStatistics() {
+export default function AboutStatistics({ partnerships }: { partnerships?: number }) {
+  const figures = statistics.flatMap((entry) => {
+    if (entry.label !== "عدد الشراكات") return [entry];
+    return typeof partnerships === "number" ? [{ ...entry, number: String(partnerships) }] : [];
+  });
   const sectionRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(1);
   const [visible, setVisible] = useState(false);
@@ -50,7 +54,7 @@ export default function AboutStatistics() {
   return <section ref={sectionRef} className={`${styles.section} ${styles.numbersSection}${visible ? ` ${styles.numbersVisible}` : ""}`} id="numbers">
     <div className={styles.shell}>
       <div className={styles.sectionHeading}><span className={styles.accent} /><h2>الإحصائيات العامة</h2></div>
-      <div className={styles.statsGrid}>{statistics.map((stat) => <article key={stat.label}>
+      <div className={styles.statsGrid}>{figures.map((stat) => <article key={stat.label}>
         <strong aria-label={animatedNumber(stat.number, 1)}><span aria-hidden="true">{animatedNumber(stat.number, progress)}</span></strong>
         <span>{stat.label}</span>
       </article>)}</div>

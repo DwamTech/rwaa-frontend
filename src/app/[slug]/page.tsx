@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
-import GovernanceDocuments from "@/components/GovernanceDocuments";
-import VideosGallery from "@/components/VideosGallery";
-import BooksCollection from "@/components/BooksCollection";
-import NewsNewspapers from "@/components/NewsNewspapers";
 import AboutProfile from "@/components/AboutProfile";
+import { BooksListing, GovernanceListing, NewsListing, VideosListing, type Query } from "@/lib/cms/listings";
+import { PublishedContent, CmsNotice } from "@/lib/cms/views";
+import { facilityStatistics, publicPage } from "@/lib/cms/content";
 
 type PageLink = { title: string; description: string; href: string; action: string; external?: boolean };
 type PageDetails = { eyebrow: string; title: string; description: string; links: PageLink[]; empty?: string };
@@ -47,26 +46,31 @@ const pages: Record<string, PageDetails> = {
   },
 };
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return Object.keys(pages).map((slug) => ({ slug }));
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const page = pages[slug];
-  if (!page) return {};
+  if (!page) {
+    const result = await publicPage("/" + slug);
+    return result.status === "ready" ? { title: result.data.data.title, description: result.data.data.seo?.description } : {};
+  }
   return { title: `${page.title} | جمعية رواء للتنمية الأسرية`, description: page.description };
 }
 
-export default async function InnerPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function InnerPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Query> }) {
   const { slug } = await params;
   const page = pages[slug];
-  if (!page) notFound();
+  if (!page) {
+    const result = await publicPage("/" + slug);
+    if (result.status === "missing" || result.status === "disabled") notFound();
+    return <main className="inner-page"><FloatingHeader /><section className="inner-content"><div className="section-shell">
+      {result.status === "ready" ? <><h1>{result.data.data.title}</h1><PublishedContent page={result.data.data} /></> : <CmsNotice state={result.status} />}
+    </div></section><SiteFooter /></main>;
+  }
+  const query = await searchParams;
 
   if (slug === "about") {
-    return <main className="inner-page"><FloatingHeader /><AboutProfile /><SiteFooter /></main>;
+    const stats = await facilityStatistics();
+    return <main className="inner-page"><FloatingHeader /><AboutProfile partnerships={stats.status === "ready" ? stats.data.data.partnerships : undefined} /><SiteFooter /></main>;
   }
 
   return (
@@ -87,11 +91,11 @@ export default async function InnerPage({ params }: { params: Promise<{ slug: st
               <h2>الملفات والتقارير </h2>
               <p>جميع ملفات الحوكمة المنشورة لدى الجمعية، متاحة للاطلاع بصيغة PDF.</p>
             </div>
-            <GovernanceDocuments />
+            <GovernanceListing />
           </>}
-          {slug === "videos" && <VideosGallery />}
-          {slug === "books" && <BooksCollection />}
-          {slug === "news" && <NewsNewspapers />}
+          {slug === "videos" && <VideosListing query={query} />}
+          {slug === "books" && <BooksListing query={query} />}
+          {slug === "news" && <NewsListing query={query} />}
           {page.links.length > 0 && <div className="inner-card-grid">
             {page.links.map((link) => <a className="inner-card" href={link.href} key={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>
               <h2>{link.title}</h2>

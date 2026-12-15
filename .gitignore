@@ -3,3 +3,8 @@ node_modules
 .next-dev
 out
 *.tsbuildinfo
+.env
+.env.*
+!.env.example
+.release-cache/
+/public/pdf-viewer/
