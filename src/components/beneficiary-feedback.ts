@@ -20,14 +20,14 @@ export function validateFeedback(form: FormData, kind: FeedbackKind, validEmail:
     message: value("message"),
   };
   const errors: FeedbackErrors = {};
-  if (!fields.name || fields.name.length > 255) errors.name = "أدخل اسمك بما لا يزيد عن 255 حرفًا.";
-  if (!fields.email || fields.email.length > 255 || !validEmail) errors.email = "أدخل بريدًا إلكترونيًا صحيحًا.";
+  if (!fields.name || fields.name.length > 255) errors.name = "يُرجى إدخال الاسم بما لا يزيد على 255 حرفًا.";
+  if (!fields.email || fields.email.length > 255 || !validEmail) errors.email = "يُرجى إدخال بريد إلكتروني صحيح.";
   if (kind === "complaint" && (!/^\+?\d{7,15}$/.test(fields.phone) || value("phone").length > 50)) {
-    errors.phone = "أدخل رقم جوال صحيحًا، مثل 0501234567 أو ‎+966501234567.";
+    errors.phone = "يُرجى إدخال رقم جوال صحيح، مثل 0501234567 أو ‎+966501234567.";
   }
   const categories: readonly string[] = feedbackCategories[kind];
-  if (!categories.includes(fields.category)) errors.category = kind === "suggestion" ? "اختر مجال الاقتراح." : "اختر نوع الشكوى.";
-  if (!fields.message || fields.message.length > 10000) errors.message = "أدخل التفاصيل بما لا يزيد عن 10,000 حرف.";
+  if (!categories.includes(fields.category)) errors.category = kind === "suggestion" ? "يُرجى اختيار مجال الاقتراح." : "يُرجى اختيار نوع الشكوى.";
+  if (!fields.message || fields.message.length > 10000) errors.message = "يُرجى إدخال التفاصيل بما لا يزيد على 10,000 حرف.";
 
   return { fields, errors };
 }
@@ -45,8 +45,8 @@ export async function sendFeedback(values: Record<string, string>): Promise<stri
 export function feedbackError(error: unknown) {
   if (error instanceof CmsError) {
     if (error.status === 403 || error.status === 404) return "استقبال الملاحظات متوقف حاليًا.";
-    if (error.status === 429) return "تم الإرسال أكثر من مرة خلال وقت قصير. حاول مجددًا بعد قليل.";
-    if (error.status === 422) return "راجع البيانات وحاول الإرسال مرة أخرى.";
+    if (error.status === 429) return "تم الإرسال أكثر من مرة خلال وقت قصير. يُرجى إعادة المحاولة بعد قليل.";
+    if (error.status === 422) return "يُرجى مراجعة البيانات وإعادة الإرسال.";
   }
-  return "تعذّر تأكيد الاستلام. تحقّق من الاتصال وحاول مرة أخرى.";
+  return "تعذّر تأكيد الاستلام. يُرجى التحقق من الاتصال وإعادة المحاولة.";
 }

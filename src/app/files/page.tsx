@@ -9,7 +9,7 @@ import styles from "./files.module.css";
 
 export const metadata: Metadata = {
   title: "ملفات | جمعية رواء للتنمية الأسرية",
-  description: "تصفّحوا إصدارات جمعية رواء ومستنداتها المنشورة.",
+  description: "إصدارات جمعية رواء ومستنداتها المنشورة.",
 };
 
 export default async function FilesPage({ searchParams }: { searchParams: Promise<{ page?: string | string[]; q?: string | string[] }> }) {
@@ -30,7 +30,7 @@ export default async function FilesPage({ searchParams }: { searchParams: Promis
       <div className="section-shell inner-hero-content">
         <span className="inner-eyebrow">إصدارات رواء</span>
         <h1>ملفات</h1>
-        <p>تصفّحوا مستندات الجمعية وإصداراتها المنشورة.</p>
+        <p>مستندات الجمعية وإصداراتها المتاحة للاطلاع.</p>
       </div>
     </header>
     <section className="inner-content">

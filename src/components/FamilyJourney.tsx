@@ -121,7 +121,7 @@ export default function FamilyJourney({ logo = "/logo-transparent.png", descript
           <div className="wall-rule" aria-hidden="true"><span /></div>
           <p className="wall-description">{description ?? "نؤمن أن الأسرة الواعية والمتماسكة هي بداية الأثر الجميل. في جمعية رواء للتنمية الأسرية، نضع الإنسان والأسرة في قلب اهتمامنا."}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#about">اكتشف الجمعية</a>
+            <a className="button button-primary" href="#about">عن الجمعية</a>
             {showGovernance && <a className="button button-outline" href="/governance/">الاطلاع على الحوكمة</a>}
           </div>
           
@@ -142,7 +142,7 @@ export default function FamilyJourney({ logo = "/logo-transparent.png", descript
           <h2><span>بناء الأسرة المكية</span><em>وتمكينها</em></h2>
           <div className="wall-rule about-wall-rule" aria-hidden="true"><span /></div>
           <p>وُلدت فكرة جمعية رواء في مكة المكرمة من رؤية تهتم برعاية الأسرة وحمايتها. وهي جمعية غير ربحية تعمل على بناء الأسرة المكية وتمكينها لمواطنة مسؤولة ببرامج متخصصة وفريق عمل متخصص، وتسعى إلى تقديم حلول إبداعية لتحديات الأسر المعاصرة.</p>
-          <a className="button button-primary journey-about-button" href="/about/">تعرّف على رواء</a>
+          <a className="button button-primary journey-about-button" href="/about/">عن رواء</a>
         </div>
 
       </div>

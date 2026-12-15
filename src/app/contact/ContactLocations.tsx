@@ -47,7 +47,7 @@ export default function ContactLocations({ contact, branches, organizationName }
           <span className="contact-location-top"><span className="contact-location-icon"><PinIcon /></span><span className="contact-location-index">{String(index + 1).padStart(2, "0")}</span></span>
           <span className="contact-location-copy"><small>{location.description || "موقع الجمعية"}</small><strong>{location.name}</strong></span>
         </button>
-        {location.href && <a className="contact-location-action" href={location.href} target="_blank" rel="noopener noreferrer">افتحوا الاتجاهات <ArrowIcon /></a>}
+        {location.href && <a className="contact-location-action" href={location.href} target="_blank" rel="noopener noreferrer">عرض الاتجاهات <ArrowIcon /></a>}
       </article>)}
     </div>
     <div className="contact-map-panel">

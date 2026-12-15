@@ -10,7 +10,7 @@ const paperNotes = [
 
 export default function NewsNewspapers({ items }: { items: News[] }) {
   return <div className="news-newspapers">
-    {items.map((item, index) => <a className="news-reader" href={`/news/${item.slug}/`} key={item.slug} aria-label={`اقرأ الخبر: ${item.title}`} style={{ animationDelay: `${index * 120}ms` }}>
+    {items.map((item, index) => <a className="news-reader" href={`/news/${item.slug}/`} key={item.slug} aria-label={`قراءة الخبر: ${item.title}`} style={{ animationDelay: `${index * 120}ms` }}>
       <div className="news-reader-scene">
         <img className="news-reader-photo" src={newsItems[index % newsItems.length].fatherImage} alt="مشهد تعبيري لأب يقرأ جريدة" loading="lazy" />
         <div className="news-paper-ink" aria-hidden="true">
@@ -27,7 +27,7 @@ export default function NewsNewspapers({ items }: { items: News[] }) {
           </div>
         </div>
       </div>
-      <div className="news-reader-caption"><span>{item.category} · {item.date_label}</span><h3>{item.title}</h3><span className="news-reader-open">اقرأ الخبر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></span></div>
+      <div className="news-reader-caption"><span>{item.category} · {item.date_label}</span><h3>{item.title}</h3><span className="news-reader-open">قراءة الخبر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></span></div>
     </a>)}
   </div>;
 }

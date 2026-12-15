@@ -106,7 +106,7 @@ function PdfPage({ pdf, page, label }: {
   return <>
     {!ready && (
       <p className={styles.viewerStatus} role="status">
-        {failed ? "تعذّر عرض الصفحة. يمكنك تحميل الملف." : "جارٍ عرض الصفحة…"}
+        {failed ? "تعذّر عرض الصفحة. يمكن تحميل الملف." : "جارٍ عرض الصفحة…"}
       </p>
     )}
     <canvas
@@ -125,7 +125,7 @@ export function PdfViewer({ src, title, cover }: { src: string; title: string; c
   if (state.status !== "ready") return <>
     {cover && <img className={styles.detailCover} src={cover} alt="" />}
     <p className={styles.viewerStatus} role="status">
-      {state.status === "error" ? "تعذّر عرض المعاينة. يمكنك تحميل الملف." : "جارٍ تجهيز المعاينة…"}
+      {state.status === "error" ? "تعذّر عرض المعاينة. يمكن تحميل الملف." : "جارٍ تجهيز المعاينة…"}
     </p>
   </>;
   const pages = state.document.numPages;

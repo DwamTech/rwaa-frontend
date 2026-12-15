@@ -46,8 +46,8 @@ export default function LegalPage({ kind, title, description, sections }: LegalP
             {section.points && <ul>{section.points.map((point) => <li key={point}>{point}</li>)}</ul>}
           </section>)}
           <div className={styles.contactCard}>
-            <div><span>للاستفسارات</span><h2>نحن هنا للإجابة</h2><p>تواصلي مع جمعية رواء عبر قنواتها الرسمية لأي استفسار عن هذه الصفحة.</p></div>
-            <Link href="/contact/">تواصلي معنا <span aria-hidden="true">↗</span></Link>
+            <div><span>للاستفسارات</span><h2>نحن هنا للإجابة</h2><p>للاستفسار عن هذه الصفحة، يمكن التواصل مع جمعية رواء عبر قنواتها الرسمية.</p></div>
+            <Link href="/contact/">التواصل معنا <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
         <aside className={styles.aside} aria-label="محتويات الصفحة">

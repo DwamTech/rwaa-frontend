@@ -16,20 +16,20 @@ const pages: Record<string, PageDetails> = {
     title: "عن رواء",
     description: "جمعية رواء للتنمية الأسرية جمعية غير ربحية تُعنى ببناء الأسرة وتمكينها من خلال برامج متخصصة وكوادر متميزة.",
     links: [
-      { title: "الدليل التعريفي", description: "تعرّفوا على الجمعية وتوجهاتها من خلال دليلها التعريفي.", href: "/documents/intro.pdf", action: "عرض الدليل", external: true },
-      { title: "مجالاتنا", description: "اكتشفوا ما يحرك عملنا في التنمية الأسرية.", href: "/#focus", action: "استكشف المجالات" },
+      { title: "الدليل التعريفي", description: "نبذة عن الجمعية وتوجهاتها في دليلها التعريفي.", href: "/documents/intro.pdf", action: "عرض الدليل", external: true },
+      { title: "مجالاتنا", description: "مجالات عمل الجمعية في التنمية الأسرية.", href: "/#focus", action: "عرض المجالات" },
     ],
   },
   governance: {
     eyebrow: "الشفافية والحوكمة",
     title: "الحوكمة",
-    description: "تصفحوا ملفات الحوكمة والتقارير المتاحة بصيغة PDF في مكتبة واضحة وسهلة الاستخدام.",
+    description: "ملفات الحوكمة والتقارير المتاحة بصيغة PDF.",
     links: [],
   },
   videos: {
     eyebrow: "محتوى مرئي",
     title: "مرئيات",
-    description: "شاهدوا المواد المرئية المنشورة عبر جمعية رواء .",
+    description: "المواد المرئية المنشورة من جمعية رواء.",
     links: [],
   },
   books: {
@@ -41,7 +41,7 @@ const pages: Record<string, PageDetails> = {
   news: {
     eyebrow: "آخر المستجدات",
     title: "أخبار رواء",
-    description: "اقرأوا أخبار الجمعية وشراكاتها من خلال جريدتنا المصوّرة، واختاروا الخبر للاطلاع على تفاصيله ومصدره.",
+    description: "أخبار الجمعية وشراكاتها في الجريدة المصوّرة، مع تفاصيل كل خبر ومصدره.",
     links: [],
   },
 };
