@@ -4,25 +4,30 @@ import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { BookModel } from "@/components/BookShowcase";
 import BookDownloadButton from "@/components/BookDownloadButton";
-import { books } from "@/data/books";
+import { bookDetail } from "@/lib/cms/content";
+import { bookCard } from "@/lib/cms/listings";
+import { cmsMedia, externalLink } from "@/lib/cms/api";
+import { CmsNotice } from "@/lib/cms/views";
 import styles from "./BookDetail.module.css";
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return books.map((book) => ({ bookSlug: book.slug }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ bookSlug: string }> }): Promise<Metadata> {
   const { bookSlug } = await params;
-  const book = books.find((item) => item.slug === bookSlug);
+  const result = await bookDetail(bookSlug);
+  const book = result.status === "ready" ? result.data.book : null;
   return book ? { title: `${book.title} | جمعية رواء للتنمية الأسرية`, description: `تفاصيل ${book.title} من إصدارات جمعية رواء للتنمية الأسرية.` } : {};
 }
 
 export default async function BookDetailPage({ params }: { params: Promise<{ bookSlug: string }> }) {
   const { bookSlug } = await params;
-  const book = books.find((item) => item.slug === bookSlug);
-  if (!book) notFound();
+  const result = await bookDetail(bookSlug);
+  if (result.status === "missing" || result.status === "disabled") notFound();
+  if (result.status !== "ready") return <main className="inner-content"><CmsNotice state={result.status} /></main>;
+  const source = result.data.book;
+  const book = bookCard(source, Math.max(0, source.id - 1));
+  const filename = source.file_path;
+  const file = filename && /^books\/files\/[a-z0-9._-]+$/i.test(filename) ? cmsMedia("/storage/" + filename) : null;
+  const sourceLink = externalLink(source.source_link);
+  const books = (result.data.related_books ?? []).map(bookCard);
   const number = String(book.number).padStart(2, "0");
 
   return <main className={styles.page}>
@@ -32,7 +37,7 @@ export default async function BookDetailPage({ params }: { params: Promise<{ boo
         <a className={styles.back} href="/books/">الإصدارات <span aria-hidden="true">←</span></a>
         <span className={styles.eyebrow}>من مكتبة رواء <span>{number}</span></span>
         <h1 id="book-title">{book.title}</h1>
-        <p>صفحة خاصة بهذا الإصدار من جمعية رواء للتنمية الأسرية.</p>
+        {source.description && <p>{source.description}</p>}
       </div>
     </section>
 
@@ -41,18 +46,16 @@ export default async function BookDetailPage({ params }: { params: Promise<{ boo
       <div className={styles.details}>
         <span className={styles.kicker}>إصدار {number} / جمعية رواء</span>
         <h2>{book.title}</h2>
-        <p>{book.cover ? "ستُضاف بيانات الكتاب ومحتواه النهائي وملف القراءة عند نشره رسميًا." : "هذا الغلاف نموذج تصميمي للإصدار. ستُضاف بيانات الكتاب ومحتواه النهائي وملف القراءة عند نشره رسميًا."}</p>
-        <div className={styles.meta}>
-          <div><span>الناشر</span><strong>جمعية رواء للتنمية الأسرية</strong></div>
-          <div><span>صيغة الملف</span><strong>PDF عند النشر</strong></div>
-        </div>
-        <BookDownloadButton file={book.file} fileName={`rawaa-${book.slug}.pdf`} />
+        {source.author_name && <p>{source.author_name}</p>}
+        {sourceLink && <a className="text-link" href={sourceLink} rel="noreferrer" target="_blank">عرض المصدر</a>}
+        {file && source.download_allowed && <BookDownloadButton file={file} fileName={filename!.split("/").at(-1)!} />}
+        {!file && !sourceLink && <p>لا يوجد ملف منشور لهذا الإصدار.</p>}
       </div>
     </section>
 
     <nav className={`section-shell ${styles.more}`} aria-label="تصفح الإصدارات الأخرى">
       <span>تصفحوا بقية الإصدارات</span>
-      <div>{books.filter((item) => item.slug !== book.slug).map((item) => <a href={`/books/${item.slug}/`} key={item.slug}>{item.title} <span aria-hidden="true">←</span></a>)}</div>
+      <div>{books.filter((item) => item.slug !== book.slug).map((item) => <a href={`/books/${encodeURIComponent(item.slug)}/`} key={item.slug}>{item.title} <span aria-hidden="true">←</span></a>)}</div>
     </nav>
     <SiteFooter />
   </main>;

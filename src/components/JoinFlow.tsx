@@ -1,153 +1,247 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
-type Kind = "member" | "volunteer" | "careers" | "track";
-type Draft = { id: string; kind: Exclude<Kind, "track">; date: string };
-type FormData = { name: string; nationalId: string; birthDate: string; gender: string; phone: string; email: string; region: string; city: string; qualification: string; specialization: string; interest: string; experience: string; message: string; consent: boolean };
-type FormField = keyof FormData;
-type FieldErrors = Partial<Record<FormField, string>>;
+import { CmsError, cmsRequest } from "@/lib/cms/api";
+import { applicationFieldError, applications, totalUploadLimit, type ApplicationKind } from "@/lib/cms/join";
 
-const information: Record<Exclude<Kind, "track">, { title: string; eyebrow: string; description: string; interest: string; options: string[] }> = {
-  member: { title: "انضم كعضو", eyebrow: "عضوية الجمعية", description: "شارك في بناء مبادرات تعزز تماسك الأسرة وتنمية المجتمع.", interest: "مجال المساهمة", options: ["تنمية الأسرة", "التوعية والتثقيف", "الشراكات المجتمعية", "الإدارة والتطوير"] },
-  volunteer: { title: "انضم كمتطوع", eyebrow: "التطوع في رواء", description: "امنح وقتك وخبرتك لمبادرات تصنع أثرًا داخل الأسرة.", interest: "مجال التطوع", options: ["تنظيم الفعاليات", "التوعية الأسرية", "التصميم والإعلام", "التدريب", "الدعم الإداري"] },
-  careers: { title: "التوظيف", eyebrow: "فرص العمل", description: "عرّفنا بخبرتك واهتماماتك المهنية للعمل في التنمية الأسرية عند توفر فرصة مناسبة.", interest: "المجال المهني", options: ["البرامج والمشاريع", "التدريب والإرشاد", "الإعلام والتواصل", "الإدارة والمالية", "تقنية المعلومات"] },
+type Kind = ApplicationKind | "track";
+type Receipt = { request_number: string; status: string; message: string };
+type Values = Record<string, string | File>;
+type FieldErrors = Record<string, string>;
+
+const information = {
+  member: { title: "انضم كعضو", eyebrow: "عضوية الجمعية", description: "شارك في بناء مبادرات تعزز تماسك الأسرة وتنمية المجتمع." },
+  volunteer: { title: "انضم كمتطوع", eyebrow: "التطوع في رواء", description: "امنح وقتك وخبرتك لمبادرات تصنع أثرًا داخل الأسرة." },
+  careers: { title: "التوظيف", eyebrow: "فرص العمل", description: "عرّفنا بخبرتك واهتماماتك المهنية للعمل في التنمية الأسرية عند توفر فرصة مناسبة." },
+  track: { title: "متابعة الطلب", eyebrow: "رقم الطلب", description: "أدخل الرقم المرجعي لمتابعة حالة طلبك لدى الجمعية." },
 };
 
-const labels: Record<Exclude<Kind, "track">, string> = { member: "عضوية", volunteer: "تطوع", careers: "توظيف" };
-const storageKey = "rawaa-join-drafts";
-const empty: FormData = { name: "", nationalId: "", birthDate: "", gender: "", phone: "", email: "", region: "", city: "", qualification: "", specialization: "", interest: "", experience: "", message: "", consent: false };
-const stepTitles: Record<Exclude<Kind, "track">, string[]> = {
-  member: ["المعلومات الشخصية", "بيانات التواصل", "بيانات الدخول", "البيانات التعليمية والوظيفية", "معلومات إضافية", "المرفقات والمراجعة"],
-  volunteer: ["المعلومات الشخصية", "بيانات التواصل", "بيانات الدخول", "معلومات إضافية", "بيانات الموقع", "المرفقات والمراجعة"],
-  careers: ["المعلومات الشخصية", "بيانات التواصل", "بيانات الدخول", "البيانات التعليمية", "البيانات الوظيفية", "المرفقات والمراجعة"],
-};
+function TrackingForm() {
+  const [lookup, setLookup] = useState("");
+  const [found, setFound] = useState<Receipt | null | undefined>(undefined);
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
+  const tracking = useRef(false);
 
-function readDrafts(): Draft[] {
-  try { return JSON.parse(localStorage.getItem(storageKey) || "[]") as Draft[]; } catch { return []; }
+  async function track(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (tracking.current) return;
+    const number = lookup.trim().toUpperCase();
+    setFound(undefined);
+    if (!/^[A-Z0-9-]{1,64}$/.test(number)) {
+      setError("أدخل رقم الطلب كما يظهر في إيصال التقديم.");
+      return;
+    }
+    tracking.current = true;
+    setError("");
+    setPending(true);
+    try {
+      const result = await cmsRequest<Receipt>(`/api/public/requests/status?${new URLSearchParams({ request_number: number })}`);
+      setFound(result);
+    } catch (failure) {
+      if (failure instanceof CmsError && failure.status === 404) setFound(null);
+      else if (failure instanceof CmsError && failure.status === 429) setError("انتظر قليلًا قبل محاولة البحث مرة أخرى.");
+      else setError("تعذّر التحقق من الطلب. يرجى المحاولة لاحقًا.");
+    } finally {
+      tracking.current = false;
+      setPending(false);
+    }
+  }
+
+  return <>
+    <span className="join-card-eyebrow">رقم الطلب</span>
+    <h2>متابعة الطلب</h2>
+    <form className="join-track-row" onSubmit={track}>
+      <label className={`join-field${error ? " is-invalid" : ""}`}>
+        <span>الرقم المرجعي</span>
+        <input name="lookup" value={lookup} onChange={(event) => { setLookup(event.target.value); setError(""); }} placeholder="رقم الطلب" dir="ltr" autoComplete="off" aria-invalid={!!error} aria-describedby={error ? "join-lookup-error" : undefined} />
+        {error && <small className="join-field-error" id="join-lookup-error">{error}</small>}
+      </label>
+      <button className="join-primary" type="submit" disabled={pending}>{pending ? "جارٍ البحث…" : "بحث عن الطلب"}</button>
+    </form>
+    {found === null && <div className="join-notice" role="status">لم نعثر على طلب مطابق لهذا الرقم.</div>}
+    {found && <div className="join-result" role="status"><strong dir="ltr">{found.request_number}</strong><p>{found.message}</p></div>}
+  </>;
 }
 
-export default function JoinFlow({ kind }: { kind: Kind }) {
+function ApplicationForm({ kind }: { kind: ApplicationKind }) {
+  const { path, steps } = applications[kind];
   const [step, setStep] = useState(0);
-  const [form, setForm] = useState<FormData>(empty);
-  const [reference, setReference] = useState("");
-  const [lookup, setLookup] = useState("");
-  const [found, setFound] = useState<Draft | null | undefined>(undefined);
-  const [error, setError] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [lookupError, setLookupError] = useState("");
-  const detail = kind === "track" ? null : information[kind];
+  const [values, setValues] = useState<Values>({});
+  const [accepted, setAccepted] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [notice, setNotice] = useState("");
+  const [receipt, setReceipt] = useState<Receipt>();
+  const [pending, setPending] = useState(false);
+  const submitting = useRef(false);
+  const form = useRef<HTMLFormElement>(null);
+  const current = steps[step];
+  const isReview = step === steps.length - 1;
 
-  const validateField = (field: FormField, value: string | boolean): string => {
-    const text = typeof value === "string" ? value.trim() : "";
-    switch (field) {
-      case "name": return text ? "" : "اكتب الاسم الكامل.";
-      case "nationalId": return !text ? "اكتب رقم الهوية." : /^\d{10}$/.test(text) ? "" : "رقم الهوية يجب أن يتكون من 10 أرقام.";
-      case "birthDate": return text ? "" : "حدد تاريخ الميلاد.";
-      case "gender": return text ? "" : "اختر الجنس.";
-      case "phone": return !text ? "اكتب رقم الجوال." : /^\+?[\d\s-]{8,16}$/.test(text) ? "" : "اكتب رقم جوال صحيحًا.";
-      case "email": return !text ? "اكتب البريد الإلكتروني." : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text) ? "" : "اكتب بريدًا إلكترونيًا صحيحًا.";
-      case "region": return text ? "" : "اكتب المنطقة.";
-      case "city": return text ? "" : "اكتب المدينة.";
-      case "qualification": return text ? "" : "اختر المؤهل العلمي.";
-      case "specialization": return text ? "" : "اكتب التخصص.";
-      case "interest": return text ? "" : "اختر المجال.";
-      case "experience": return text ? "" : "اكتب نبذة عن خبرتك أو مساهمتك.";
-      case "consent": return value ? "" : "يجب الموافقة قبل تجهيز الرقم المرجعي.";
-      default: return "";
-    }
-  };
-  const update = (field: FormField, value: string | boolean) => {
-    setForm((current) => ({ ...current, [field]: value }));
-    setFieldErrors((current) => current[field] ? { ...current, [field]: validateField(field, value) } : current);
-  };
-  const fieldProps = (field: FormField) => ({ name: field, "aria-invalid": !!fieldErrors[field], "aria-describedby": fieldErrors[field] ? `join-${field}-error` : undefined });
-  const fieldClass = (field: FormField) => `join-field${fieldErrors[field] ? " is-invalid" : ""}`;
-  const fieldError = (field: FormField) => fieldErrors[field] ? <small className="join-field-error" id={`join-${field}-error`}>{fieldErrors[field]}</small> : null;
-  const focusField = (field: FormField) => window.requestAnimationFrame(() => document.querySelector<HTMLElement>(`[name="${field}"]`)?.focus());
-  const next = () => {
-    const fields: FormField[] = step === 0 ? ["name", "nationalId", "birthDate", "gender"]
-      : step === 1 ? ["phone", "email"]
-      : step === 3 ? kind === "volunteer" ? ["interest", "experience"] : ["qualification", "specialization"]
-      : step === 4 ? kind === "volunteer" ? ["region", "city"] : ["interest", "experience"]
-      : [];
+  function showErrors(issues: FieldErrors, targetStep = step) {
+    setErrors(issues);
+    setStep(targetStep);
+    window.requestAnimationFrame(() => {
+      const field = form.current?.elements.namedItem(Object.keys(issues)[0]);
+      if (field instanceof HTMLElement) field.focus();
+    });
+  }
+
+  function update(name: string, value?: string | File) {
+    setValues((old) => {
+      const next = { ...old };
+      if (value === undefined) delete next[name];
+      else next[name] = value;
+      return next;
+    });
+    setErrors(({ [name]: _previous, ...rest }) => rest);
+  }
+
+  function clearFile(name: string) {
+    const field = form.current?.elements.namedItem(name);
+    if (field instanceof HTMLInputElement) field.value = "";
+    update(name);
+  }
+
+  async function advance(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting.current) return;
+    setNotice("");
     const issues: FieldErrors = {};
-    for (const field of fields) {
-      const message = validateField(field, form[field]);
-      if (message) issues[field] = message;
+    for (const field of current.fields) {
+      const message = applicationFieldError(field, values);
+      if (message) issues[field.name] = message;
     }
-    setFieldErrors(issues);
-    if (Object.keys(issues).length) { focusField(fields.find((field) => issues[field])!); return; }
-    setError(""); setStep((current) => current + 1);
-  };
-  const save = () => {
-    if (kind === "track") return;
-    if (!form.consent) { setFieldErrors({ consent: validateField("consent", form.consent) }); focusField("consent"); return; }
-    const id = `RW-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-    const draft: Draft = { id, kind, date: new Date().toISOString() };
-    try { localStorage.setItem(storageKey, JSON.stringify([draft, ...readDrafts()].slice(0, 20))); }
-    catch { setError("تعذر حفظ الرقم المرجعي في هذا المتصفح. تحققي من إعدادات التخزين وحاولي مجددًا."); return; }
-    setError(""); setFieldErrors({}); setReference(id);
-  };
-  const track = () => {
-    const id = lookup.trim().toUpperCase();
-    if (!id) { setLookupError("اكتب الرقم المرجعي أولًا."); setFound(undefined); window.requestAnimationFrame(() => document.querySelector<HTMLElement>('[name="lookup"]')?.focus()); return; }
-    setLookupError("");
-    setFound(readDrafts().find((draft) => draft.id === id) || null);
-  };
+    if (isReview && !accepted) issues.accepted_terms = "يرجى الموافقة قبل إرسال الطلب.";
+    if (Object.keys(issues).length) {
+      showErrors(issues);
+      return;
+    }
+    setErrors({});
+    if (!isReview) {
+      setStep(step + 1);
+      return;
+    }
+    const total = Object.values(values).reduce((size, value) => size + (typeof value === "string" ? 0 : value.size), 0);
+    if (total > totalUploadLimit) {
+      setNotice("الحد الأقصى لإجمالي المرفقات 7 ميجابايت.");
+      return;
+    }
 
+    const body = new FormData();
+    for (const [name, value] of Object.entries(values)) {
+      if (typeof value !== "string") body.set(name, value);
+      else if (value.trim()) body.set(name, name === "password" || name === "password_confirmation" ? value : value.trim());
+    }
+    body.set("accepted_terms", "1");
+    submitting.current = true;
+    setPending(true);
+    try {
+      const result = await cmsRequest<Receipt>(path, { body });
+      if (typeof result.request_number !== "string" || !/^[A-Z0-9-]{1,64}$/.test(result.request_number)) {
+        throw new Error("Invalid receipt");
+      }
+      setReceipt(result);
+      setValues({});
+      setAccepted(false);
+    } catch (failure) {
+      if (failure instanceof CmsError && failure.status === 422) {
+        const returned: FieldErrors = {};
+        for (const [name, [message]] of Object.entries(failure.fields)) {
+          if (message) returned[name] = message;
+        }
+        const first = steps.findIndex(({ fields }) => fields.some(({ name }) => name in returned));
+        if (first !== -1 || returned.accepted_terms) showErrors(returned, first === -1 ? steps.length - 1 : first);
+        else setNotice("تعذّر قبول بيانات الطلب. راجع البيانات والمرفقات.");
+      } else if (failure instanceof CmsError && failure.status === 429) {
+        setNotice("تجاوزت عدد المحاولات المسموح بها. أعد المحاولة لاحقًا.");
+      } else if (failure instanceof CmsError && failure.status === 413) {
+        setNotice("حجم المرفقات أكبر من الحد المسموح به.");
+      } else {
+        setNotice("تعذّر تأكيد إرسال الطلب. حاول لاحقًا إذا لم تستلم رقمًا مرجعيًا.");
+      }
+    } finally {
+      submitting.current = false;
+      setPending(false);
+    }
+  }
+
+  if (receipt) return <div className="join-result" role="status">
+    <h2>تم استلام طلبك</h2>
+    <span>رقم الطلب</span>
+    <strong dir="ltr">{receipt.request_number}</strong>
+    <p>احتفظ بالرقم المرجعي لاستخدامه عند متابعة الطلب.</p>
+    <a className="text-link" href="/join/track/">متابعة الطلب</a>
+  </div>;
+
+  return <form ref={form} onSubmit={advance} noValidate aria-busy={pending}>
+    <span className="join-card-eyebrow">{information[kind].eyebrow} · المرحلة {step + 1} من {steps.length}</span>
+    <h2>{current.title}</h2>
+    <div className="join-progress" aria-label={`الخطوة ${step + 1} من ${steps.length}`}>
+      {steps.map(({ title }, index) => <span key={title} className={index <= step ? "is-current" : undefined} title={title} />)}
+    </div>
+    {step === 2 && <p className="join-info-note">اسم المستخدم من 4 إلى 50 حرفًا إنجليزيًا أو رقمًا. كلمة المرور 8 أحرف على الأقل وتحتوي على حرف ورقم.</p>}
+    {isReview && <div className="join-stage-note">
+      <strong>{String(values.full_name ?? "")}</strong>
+      <p>رفع الملفات متاح للاختبار المحلي. استخدم مرفقات اختبارية فقط. الحد الأقصى 2 ميجابايت لكل ملف و7 ميجابايت لجميع الملفات.</p>
+    </div>}
+    <div className="join-fields">
+      {current.fields.map((field) => {
+        const value = values[field.name];
+        const error = errors[field.name];
+        const errorId = `join-error-${field.name}`;
+        const props = { name: field.name, "aria-invalid": !!error, "aria-describedby": error ? errorId : undefined, required: !field.optional };
+        const text = typeof value === "string" ? value : "";
+        return <div className="join-field-group" key={field.name}>
+          <label className={`join-field${error ? " is-invalid" : ""}`}>
+            <span>{field.label}{field.optional ? " (اختياري)" : " *"}</span>
+            {field.choices ? <select {...props} value={text} onChange={(event) => update(field.name, event.target.value)}>
+              <option value="">اختر</option>
+              {field.choices.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select> : field.type === "file" ? <input {...props} type="file" accept={field.accept} onChange={(event) => update(field.name, event.target.files?.[0])} />
+              : field.type === "textarea" ? <textarea {...props} value={text} maxLength={field.maxLength} rows={4} onChange={(event) => update(field.name, event.target.value)} />
+              : <input {...props} type={field.type ?? "text"} dir={["account_username", "national_id"].includes(field.name) || ["tel", "password", "email"].includes(field.type ?? "") ? "ltr" : undefined}
+                  inputMode={field.name === "national_id" ? "numeric" : undefined} maxLength={field.maxLength} autoComplete={field.autoComplete}
+                  value={text} onChange={(event) => update(field.name, event.target.value)} />}
+            {field.type === "file" && <small dir="ltr">{field.accept?.replaceAll(".", "").replaceAll(",", " / ").toUpperCase()}</small>}
+            {error && <small className="join-field-error" id={errorId}>{error}</small>}
+          </label>
+          {field.type === "file" && value instanceof File && <div className="join-file-selection">
+            <bdi>{value.name}</bdi>
+            <button type="button" onClick={() => clearFile(field.name)}>إزالة</button>
+          </div>}
+        </div>;
+      })}
+    </div>
+    {isReview && <label className={`join-consent${errors.accepted_terms ? " is-invalid" : ""}`}>
+      <input name="accepted_terms" type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} aria-invalid={!!errors.accepted_terms} aria-describedby={errors.accepted_terms ? "join-terms-error" : undefined} />
+      <span>قرأت سياسة الخصوصية وأوافق على إرسال الطلب.</span>
+      {errors.accepted_terms && <small className="join-field-error" id="join-terms-error">{errors.accepted_terms}</small>}
+    </label>}
+    {notice && <p className="join-error" role="alert">{notice}</p>}
+    <div className="join-actions">
+      {step > 0 && <button type="button" className="join-secondary" onClick={() => { setErrors({}); setNotice(""); setStep(step - 1); }} disabled={pending}>السابق</button>}
+      <button className="join-primary" type="submit" disabled={pending}>{pending ? "جارٍ الإرسال…" : isReview ? "إرسال الطلب" : "متابعة"}</button>
+    </div>
+  </form>;
+}
+
+export default function JoinFlow({ kind, intakeEnabled }: { kind: Kind; intakeEnabled: boolean }) {
+  const detail = information[kind];
   return <>
     <section className="join-hero">
       <div className="section-shell join-hero-inner">
-        <div><span className="join-kicker">جمعية رواء للتنمية الأسرية</span><h1>{detail?.title || "متابعة الطلب"}</h1><p>{detail?.description || "راجعي الرقم المرجعي ، وتابعي إتمام التواصل مع الجمعية."}</p></div>
+        <div><span className="join-kicker">جمعية رواء للتنمية الأسرية</span><h1>{detail.title}</h1><p>{detail.description}</p></div>
         <div className="join-hero-art" aria-hidden="true"><span /><span /><img src="/logo-transparent.png" alt="" /></div>
       </div>
     </section>
     <section className="join-content"><div className="section-shell join-layout">
       <aside className="join-aside"><span className="join-aside-number">01 / 06</span><h2>خطوة منك،<br /><em>وأثر يمتد.</em></h2><p>نرحب بمن يشاركنا الاهتمام ببناء الأسرة وتمكينها.</p><div className="join-aside-line" /></aside>
       <div className="join-card">
-        {kind === "track" ? <>
-          <span className="join-card-eyebrow">رقم الطلب</span><h2>متابعة طلب محفوظ</h2>
-          
-          <div className="join-track-row"><label className={`join-field${lookupError ? " is-invalid" : ""}`}><span>الرقم المرجعي</span><input name="lookup" value={lookup} onChange={(event) => { setLookup(event.target.value); setLookupError(""); }} placeholder="RW-..." dir="ltr" aria-invalid={!!lookupError} aria-describedby={lookupError ? "join-lookup-error" : undefined} />{lookupError && <small className="join-field-error" id="join-lookup-error">{lookupError}</small>}</label><button type="button" className="join-primary" onClick={track}>بحث عن الطلب</button></div>
-          {found === null && <div className="join-notice">لم نجد هذا الرقم على الجهاز الحالي. تأكدي من الرقم أو استخدمي الجهاز الذي حفظتِ عليه الطلب.</div>}
-          {found && <div className="join-result"><span>طلب {labels[found.kind]}</span><strong>{found.id}</strong><p>تم تجهيز الطلب محليًا بتاريخ {new Date(found.date).toLocaleDateString("ar-SA")}. لم يُرسل إلى الجمعية بعد؛ أكمل التواصل عبر القنوات الرسمية.</p></div>}
-          
-        </> : reference ? <>
-          <span className="join-card-eyebrow">اكتمل تجهيز النموذج</span><h2>احتفظي بالرقم المرجعي</h2><div className="join-reference" dir="ltr">{reference}</div>
-          <p className="join-card-intro">تم حفظ نوع الطلب ورقمه على هذا الجهاز فقط. بيانات النموذج لم تُرسل إلى الجمعية بعد. تواصلي مع رواء عبر قنواتها الرسمية لإتمام التقديم.</p>
-          <div className="join-actions"><a className="join-primary" href="https://linktr.ee/Rwa.a" target="_blank" rel="noopener noreferrer">التواصل مع رواء</a><a className="join-secondary" href="/join/track/">متابعة الرقم</a></div>
-        </> : <>
-          <span className="join-card-eyebrow">{detail?.eyebrow} · المرحلة {step + 1} من 6</span><h2>{stepTitles[kind][step]}</h2>
-          <div className="join-progress" aria-label={`الخطوة ${step + 1} من 6`}>{stepTitles[kind].map((title, item) => <span key={title} className={item <= step ? "is-current" : undefined} title={title} />)}</div>
-          {step === 0 && <div className="join-fields">
-            <label className={fieldClass("name")}><span>الاسم الكامل *</span><input {...fieldProps("name")} autoComplete="name" value={form.name} onChange={(event) => update("name", event.target.value)} placeholder="الاسم كما يظهر في الهوية" />{fieldError("name")}</label>
-            <label className={fieldClass("nationalId")}><span>رقم الهوية *</span><input {...fieldProps("nationalId")} inputMode="numeric" dir="ltr" maxLength={10} value={form.nationalId} onChange={(event) => update("nationalId", event.target.value.replace(/\D/g, ""))} placeholder="10 أرقام" />{fieldError("nationalId")}</label>
-            <label className={fieldClass("birthDate")}><span>تاريخ الميلاد *</span><input {...fieldProps("birthDate")} type="date" value={form.birthDate} onChange={(event) => update("birthDate", event.target.value)} />{fieldError("birthDate")}</label>
-            <label className={fieldClass("gender")}><span>الجنس *</span><select {...fieldProps("gender")} value={form.gender} onChange={(event) => update("gender", event.target.value)}><option value="">اختار</option><option>أنثى</option><option>ذكر</option></select>{fieldError("gender")}</label>
-          </div>}
-          {step === 1 && <div className="join-fields">
-            <label className={fieldClass("phone")}><span>رقم الجوال *</span><input {...fieldProps("phone")} type="tel" autoComplete="tel" dir="ltr" value={form.phone} onChange={(event) => update("phone", event.target.value)} placeholder="05xxxxxxxx" />{fieldError("phone")}</label>
-            <label className={fieldClass("email")}><span>البريد الإلكتروني *</span><input {...fieldProps("email")} type="email" autoComplete="email" dir="ltr" value={form.email} onChange={(event) => update("email", event.target.value)} placeholder="name@example.com" />{fieldError("email")}</label>
-            {kind !== "volunteer" && <><label className="join-field"><span>المنطقة</span><input value={form.region} onChange={(event) => update("region", event.target.value)} placeholder="منطقة مكة المكرمة" /></label><label className="join-field"><span>المدينة</span><input autoComplete="address-level2" value={form.city} onChange={(event) => update("city", event.target.value)} placeholder="مكة المكرمة" /></label></>}
-          </div>}
-          {step === 2 && <div className="join-stage-note"><strong>بيانات الدخول</strong><p>في النسخة المرتبطة بنظام الطلبات، ستتمكنين من إنشاء بيانات دخول آمنة ومتابعة الطلب من حسابك. هذه الواجهة التجريبية لا تطلب كلمة مرور ولا تنشئ حسابًا قبل تفعيل النظام.</p></div>}
-          {step === 3 && kind !== "volunteer" && <div className="join-fields"><label className={fieldClass("qualification")}><span>المؤهل العلمي *</span><select {...fieldProps("qualification")} value={form.qualification} onChange={(event) => update("qualification", event.target.value)}><option value="">اختار المؤهل</option><option>ثانوي</option><option>دبلوم</option><option>بكالوريوس</option><option>ماجستير</option><option>دكتوراه</option></select>{fieldError("qualification")}</label><label className={fieldClass("specialization")}><span>التخصص *</span><input {...fieldProps("specialization")} value={form.specialization} onChange={(event) => update("specialization", event.target.value)} placeholder="مجال الدراسة أو التخصص" />{fieldError("specialization")}</label></div>}
-          {((step === 3 && kind === "volunteer") || (step === 4 && kind !== "volunteer")) && <div className="join-fields join-fields-single">
-            <label className={fieldClass("interest")}><span>{detail?.interest} *</span><select {...fieldProps("interest")} value={form.interest} onChange={(event) => update("interest", event.target.value)}><option value="">اختار المجال</option>{detail?.options.map((option) => <option key={option}>{option}</option>)}</select>{fieldError("interest")}</label>
-            <label className={fieldClass("experience")}><span>{kind === "careers" ? "المؤهل والخبرات ذات الصلة *" : "مهاراتك وخبرتك أو طريقة مساهمتك *"}</span><textarea {...fieldProps("experience")} rows={4} value={form.experience} onChange={(event) => update("experience", event.target.value)} placeholder="اكتب نبذة قصيرة" />{fieldError("experience")}</label>
-            <label className="join-field"><span>ملاحظات إضافية</span><textarea rows={3} value={form.message} onChange={(event) => update("message", event.target.value)} placeholder="أي تفاصيل ترغبين بإضافتها" /></label>
-          </div>}
-          {step === 4 && kind === "volunteer" && <div className="join-fields"><label className={fieldClass("region")}><span>المنطقة *</span><input {...fieldProps("region")} value={form.region} onChange={(event) => update("region", event.target.value)} placeholder="منطقة مكة المكرمة" />{fieldError("region")}</label><label className={fieldClass("city")}><span>المدينة *</span><input {...fieldProps("city")} autoComplete="address-level2" value={form.city} onChange={(event) => update("city", event.target.value)} placeholder="مكة المكرمة" />{fieldError("city")}</label></div>}
-          {step === 5 && <div className="join-review">
-            <div><span>الاسم</span><strong>{form.name}</strong></div><div><span>الجوال</span><strong dir="ltr">{form.phone}</strong></div><div><span>البريد</span><strong dir="ltr">{form.email}</strong></div><div><span>المدينة</span><strong>{form.city || "—"}</strong></div><div><span>المجال</span><strong>{form.interest}</strong></div>
-            <div className="join-stage-note"><strong>المرفقات</strong><p>سيُتاح رفع الهوية والمستندات المطلوبة بعد ربط نموذج رواء بنظام استقبال آمن. لا ترفعي مستنداتك في هذه النسخة.</p></div>
-            <label className={`join-consent${fieldErrors.consent ? " is-invalid" : ""}`}><input {...fieldProps("consent")} type="checkbox" checked={form.consent} onChange={(event) => update("consent", event.target.checked)} /><span>أوافق على حفظ رقم مرجعي ونوع الطلب على هذا الجهاز. أدرك أن تجهيز النموذج لا يعني إرساله إلى الجمعية.</span>{fieldError("consent")}</label>
-          </div>}
-          {error && <p className="join-error" role="alert">{error}</p>}
-          <div className="join-actions">{step > 0 && <button type="button" className="join-secondary" onClick={() => { setError(""); setFieldErrors({}); setStep((current) => current - 1); }}>السابق</button>}<button type="button" className="join-primary" onClick={step === 5 ? save : next}>{step === 5 ? "تجهيز رقم مرجعي" : "حفظ ومتابعة"}</button></div>
-          
-        </>}
+        {kind === "track" ? <TrackingForm /> : intakeEnabled ? <ApplicationForm key={kind} kind={kind} /> : <p className="join-notice" role="status">
+          استقبال الطلبات والمرفقات غير متاح حاليًا. يمكنك <a href="/contact/">التواصل مع الجمعية</a> أو <a href="/join/track/">متابعة طلب سابق</a>.
+        </p>}
       </div>
     </div></section>
   </>;

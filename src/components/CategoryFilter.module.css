@@ -1,0 +1,116 @@
+.results {
+  scroll-margin-top: 112px;
+}
+
+.results > .filter {
+  margin-block-end: 22px;
+}
+
+.filter {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.filterField {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 5px;
+  width: clamp(13rem, 19vw, 18rem);
+  min-width: 0;
+  color: #315b51;
+  font-size: .875rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.selectWrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.selectWrap::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 16px;
+  inset-block-start: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  color: #186358;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.selectWrap select {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 14px;
+  padding-inline-end: 38px;
+  border: 1px solid #9fbfb4;
+  border-radius: 12px;
+  background: #fff;
+  color: #164b43;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.selectWrap select:hover {
+  border-color: #0b7669;
+}
+
+.filterApply,
+.filterReset {
+  display: inline-grid;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.filterApply {
+  border: 1px solid #076c62;
+  background: #076c62;
+  color: #fff;
+  cursor: pointer;
+}
+
+.filterApply:hover {
+  background: #07574f;
+}
+
+.filterReset {
+  color: #19594f;
+  text-underline-offset: .25em;
+}
+
+.filterReset:hover {
+  text-decoration: underline;
+}
+
+.filterApply:focus-visible,
+.filterReset:focus-visible,
+.selectWrap select:focus-visible {
+  outline: 2px solid #08766a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 570px) {
+  .filter { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; }
+  .filterField { width: auto; }
+  .filterReset { grid-column: 1 / -1; justify-self: start; padding-inline: 0; }
+}

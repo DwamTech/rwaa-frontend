@@ -19,7 +19,7 @@ const chapters = [
   { href: "#partners", label: "شركاء رواء" },
 ];
 
-export default function AboutProfile() {
+export default function AboutProfile({ partnerships }: { partnerships?: number }) {
   return <>
     <section className={styles.hero} aria-labelledby="about-title">
       <div className={styles.heroContent}>
@@ -99,9 +99,19 @@ export default function AboutProfile() {
 
     <section className={`${styles.section} ${styles.leadershipSection}`} aria-labelledby="board-title">
       <div className={styles.shell}>
-        <div className={styles.subsectionHeading}><h2 id="board-title">أعضاء مجلس الإدارة</h2></div>
         <div className={styles.boardGrid}>
-          {board.map((member) => <article className={styles.boardCard} key={member.name}><span>{member.role}</span><h3>{member.name}</h3></article>)}
+          <h2 id="board-title" className={styles.boardHeading}><span>أعضاء</span>{" "}<span>مجلس الإدارة</span></h2>
+          {board.map((member) => (
+            <article className={styles.boardCard} key={member.portrait}>
+              <div className={styles.boardPortrait}>
+                <Image src={`/about/board/${member.portrait}.webp`} alt="" fill sizes="(max-width: 760px) 102px, 126px" />
+              </div>
+              <div className={styles.boardMember}>
+                <h3>{member.name}</h3>
+                <p>{member.role}</p>
+              </div>
+            </article>
+          ))}
         </div>
 
         <div className={styles.subsectionHeading}><h2>أعضاء الجمعية العمومية</h2></div>
@@ -152,7 +162,7 @@ export default function AboutProfile() {
       </div>
     </section>
 
-    <AboutStatistics />
+    <AboutStatistics partnerships={partnerships} />
 
     <section className={`${styles.section} ${styles.futureSection}`} id="future">
       <div className={styles.shell}>

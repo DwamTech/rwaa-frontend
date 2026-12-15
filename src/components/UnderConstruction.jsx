@@ -72,7 +72,7 @@ function Container({ id, base, dark, light }) {
 }
 
 /* ---------- component ---------- */
-export default function UnderConstruction() {
+export default function UnderConstruction({ maintenance = false } = {}) {
   const svgRef = useRef(null);
 
   useEffect(() => {
@@ -154,7 +154,7 @@ export default function UnderConstruction() {
 
   return (
     <main className="under-construction-page">
-      <svg ref={svgRef} className="under-construction-stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="مشهد بناء متحرك يعلن أن الموقع تحت الإنشاء">
+      <svg ref={svgRef} className="under-construction-stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label={maintenance ? "مشهد الصيانة" : "مشهد بناء متحرك يعلن أن الموقع تحت الإنشاء"}>
         <defs>
           <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#efeff3" /><stop offset="1" stopColor="#d6d6dd" />
@@ -268,7 +268,7 @@ export default function UnderConstruction() {
         <rect width="1920" height="1080" filter="url(#grain)" opacity=".12" pointerEvents="none" />
       </svg>
       <div className="construction-headline">
-        <h1>الموقع تحت <strong>الإنشاء</strong></h1>
+        <h1>{maintenance ? <>الموقع مغلق <strong>مؤقتًا</strong></> : <>الموقع تحت <strong>الإنشاء</strong></>}</h1>
         <span className="construction-headline-line" aria-hidden="true" />
       </div>
       <div className="construction-safety-tape" aria-hidden="true" />

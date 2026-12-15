@@ -72,6 +72,9 @@ export default function GovernanceScoreboard() {
       <div className="governance-score-indicators-heading"><span>مؤشرات التقييم</span><i aria-hidden="true" /></div>
       {indicators.map((indicator) => <div className={`governance-score-indicator governance-score-indicator-${indicator.tone}`} role="group" key={indicator.label} aria-label={`${indicator.label}: ${indicator.value}%`}>
         <div className="governance-score-ring governance-score-ring-small" style={{ "--score": `${indicator.value * progress}%` } as CSSProperties}>
+          <svg className="governance-score-orbit" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="50" r="48" pathLength="100" />
+          </svg>
           <div className="governance-score-ring-core"><strong aria-hidden="true">{(indicator.value * progress).toFixed(indicator.decimals)}<small>%</small></strong></div>
         </div>
         <span>{indicator.label}</span>

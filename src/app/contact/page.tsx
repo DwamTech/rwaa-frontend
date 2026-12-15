@@ -3,6 +3,9 @@ import FloatingHeader from "@/components/FloatingHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ContactLocations from "./ContactLocations";
 import ContactSocial from "./ContactSocial";
+import { contact, identity, read } from "@/lib/cms/content";
+import { externalLink } from "@/lib/cms/api";
+import { rwaaName, whatsAppUrl, type ContactLocation } from "@/lib/cms/site";
 import "./contact.css";
 
 export const metadata: Metadata = {
@@ -14,18 +17,31 @@ function ArrowIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [contacts, brand, locations] = await Promise.all([
+    contact(), identity(), read<{ data: ContactLocation[] }>("/api/site-contact/locations"),
+  ]);
+  const data = contacts.status === "ready" ? contacts.data : undefined;
+  const phone = data?.phones.whatsapp;
+  const whatsapp = whatsAppUrl(phone);
+  const channel = externalLink(data?.social.whatsapp_channel);
+  const email = data?.business_details.email;
+  const directNumbers = [
+    { label: "هاتف الدعم", number: data?.phones.support_phone },
+    { label: "هاتف الإدارة", number: data?.phones.management_phone },
+  ].filter(({ number }) => number && /^\+[1-9][0-9]{7,14}$/.test(number) && (!whatsapp || number !== phone));
+  const name = brand.status === "ready" ? brand.data.data.name.ar ?? rwaaName : rwaaName;
   return <main className="contact-page">
     <FloatingHeader />
 
     <section className="contact-hero" aria-labelledby="contact-title">
       <div className="section-shell contact-hero-inner">
         <div className="contact-hero-copy">
-          <span className="contact-eyebrow">جمعية رواء للتنمية الأسرية</span>
+          <span className="contact-eyebrow">{name}</span>
           <h1 id="contact-title">مساحةٌ للتواصل<span>وأثرٌ يستمر.</span></h1>
           <p>يسعدنا أن نسمع منكم، وأن نشارككم أخبار رواء ومواقعها وقنواتها الرسمية.</p>
           <div className="contact-hero-actions">
-            <a className="contact-hero-primary" href="https://wa.me/966554336647" target="_blank" rel="noopener noreferrer"><img src="/social/whatsapp.svg" alt="" />راسلوا رواء <ArrowIcon /></a>
+            {whatsapp && <a className="contact-hero-primary" href={whatsapp} target="_blank" rel="noopener noreferrer"><img src="/social/whatsapp.svg" alt="" />راسلوا رواء <ArrowIcon /></a>}
             <a className="contact-hero-secondary" href="#social-channels">حساباتنا الرسمية <ArrowIcon /></a>
           </div>
         </div>
@@ -41,8 +57,17 @@ export default function ContactPage() {
           <div className="contact-direct-signal" aria-hidden="true"><span /><span /><span /><img src="/social/whatsapp.svg" alt="" /></div>
         </div>
         <div className="contact-direct-grid">
-          <a className="contact-direct-card contact-direct-message" href="https://wa.me/966554336647" target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>للاستفسارات والتواصل</small><strong>تحدثوا معنا مباشرة</strong><span dir="ltr">+966 55 433 6647</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>
-          <a className="contact-direct-card contact-direct-channel" href="https://whatsapp.com/channel/0029Vb6xE892ZjCnusjMvi0S" target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>أخبار الجمعية في مكان واحد</small><strong>قناة رواء على واتساب</strong><span>انضموا وتابعوا المستجدات</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>
+          {whatsapp && <a className="contact-direct-card contact-direct-message" href={whatsapp} target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>للاستفسارات والتواصل</small><strong>تحدثوا معنا مباشرة</strong><span dir="ltr">{phone}</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>}
+          {channel && <a className="contact-direct-card contact-direct-channel" href={channel} target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>أخبار الجمعية في مكان واحد</small><strong>قناة رواء على واتساب</strong><span>انضموا وتابعوا المستجدات</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>}
+          {directNumbers.map(({ label, number }) => <a className="contact-direct-card" href={`tel:${number}`} key={label}>
+            <span className="contact-direct-copy"><strong>{label}</strong><span dir="ltr">{number}</span></span>
+            <span className="contact-direct-arrow"><ArrowIcon /></span>
+          </a>)}
+          {email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && <a className="contact-direct-card" href={`mailto:${email}`}>
+            <span className="contact-direct-copy"><strong>البريد الإلكتروني</strong><span dir="ltr">{email}</span></span>
+            <span className="contact-direct-arrow"><ArrowIcon /></span>
+          </a>}
+          {contacts.status !== "ready" && <p role="status">تعذّر تحميل بيانات التواصل.</p>}
         </div>
       </div>
     </section>
@@ -50,14 +75,14 @@ export default function ContactPage() {
     <section className="contact-social-section" id="social-channels" aria-labelledby="contact-social-title">
       <div className="section-shell">
         <div className="contact-section-heading contact-social-heading"><span>02 / حساباتنا الرسمية</span><h2 id="contact-social-title">حكايات رواء أقرب إليكم</h2><p>تابعوا المحتوى والأنشطة عبر المنصة التي تفضلونها.</p></div>
-        <ContactSocial />
+        <ContactSocial contact={data} />
       </div>
     </section>
 
     <section className="contact-locations-section" id="contact-locations" aria-labelledby="contact-locations-title">
       <div className="section-shell">
-        <div className="contact-section-heading contact-locations-heading"><span>03 / تفضلوا بزيارتنا</span><h2 id="contact-locations-title">مواقع رواء</h2><p>ثلاث وجهات تجمعنا بكم. اختاروا الموقع وافتحوا الاتجاهات مباشرة.</p></div>
-        <ContactLocations />
+        <div className="contact-section-heading contact-locations-heading"><span>03 / تفضلوا بزيارتنا</span><h2 id="contact-locations-title">مواقع رواء</h2><p>اختاروا الموقع وافتحوا الاتجاهات مباشرة.</p></div>
+        <ContactLocations contact={data} branches={locations.status === "ready" ? locations.data.data : []} organizationName={name} />
       </div>
     </section>
     <SiteFooter />

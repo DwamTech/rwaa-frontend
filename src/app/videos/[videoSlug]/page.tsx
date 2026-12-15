@@ -1,63 +1,24 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import FloatingHeader from "@/components/FloatingHeader";
-import SiteFooter from "@/components/SiteFooter";
-import VideoDetailPlayer from "@/components/VideoDetailPlayer";
-import { monitorPlaceholders, monitorPreviewVideo, videoPoster, videos } from "@/data/videos";
+import { videoDetail, videoList } from "@/lib/cms/content";
+import { DetailLayout, VisualDetail } from "@/lib/cms/details";
+import { CmsNotice } from "@/lib/cms/views";
 
-const slotNames = ["الأولى", "الثانية", "الثالثة"];
+type Props = { params: Promise<{ videoSlug: string }> };
 
-function getVideoPage(slug: string) {
-  const video = videos.find((item) => item.slug === slug);
-  const slotMatch = /^screen-([1-3])$/.exec(slug);
-  if (!video && !slotMatch) return null;
-  const slotIndex = slotMatch ? Number(slotMatch[1]) - 1 : -1;
-  return { video, slotIndex, poster: video ? videoPoster(video) : monitorPlaceholders[slotIndex] };
-}
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return [...monitorPlaceholders.map((_, index) => ({ videoSlug: `screen-${index + 1}` })), ...videos.map((video) => ({ videoSlug: video.slug }))];
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ videoSlug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { videoSlug } = await params;
-  const page = getVideoPage(videoSlug);
-  if (!page) return {};
-  return {
-    title: `${page.video?.title || "محتوى مرئي قيد الإعداد"} | جمعية رواء`,
-    description: page.video?.description || "صفحة العرض المرئي لجمعية رواء للتنمية الأسرية.",
-  };
+  const result = await videoDetail(videoSlug);
+  if (result.status !== "ready") return {};
+  return { title: result.data.title, description: result.data.description };
 }
 
-export default async function VideoPage({ params }: { params: Promise<{ videoSlug: string }> }) {
+export default async function Page({ params }: Props) {
   const { videoSlug } = await params;
-  const page = getVideoPage(videoSlug);
-  if (!page) notFound();
-  const { video, slotIndex, poster } = page;
-
-  return <main className="inner-page video-detail-page">
-    <FloatingHeader />
-    <section className="video-detail-hero">
-      <div className="section-shell">
-        <a className="video-detail-back" href="/videos/">المرئيات</a>
-        <span className="video-detail-eyebrow">{video ? "من مكتبة رواء المرئية" : `الشاشة ${slotNames[slotIndex]}`}</span>
-        <h1>{video?.title || "محتوى مرئي قيد الإعداد"}</h1>
-        <p>{video?.description || "هذه المساحة مخصصة للفيديو الذي سيُنشر هنا لاحقًا."}</p>
-      </div>
-    </section>
-    <section className="inner-content video-detail-content">
-      <div className="section-shell">
-        <VideoDetailPlayer
-          title={video?.title || "فيديو العائلة في مرئيات رواء"}
-          poster={poster}
-          youtubeId={video?.kind === "youtube" ? video.id : undefined}
-          src={video?.kind === "file" ? video.src : monitorPreviewVideo}
-        />
-        <a className="video-detail-all" href="/videos/">العودة إلى جميع المرئيات</a>
-      </div>
-    </section>
-    <SiteFooter />
-  </main>;
+  const result = await videoDetail(videoSlug);
+  if (result.status === "missing" || result.status === "disabled") notFound();
+  if (result.status !== "ready") return <DetailLayout title="المرئيات"><CmsNotice state={result.status} /></DetailLayout>;
+  const video = result.data;
+  const relatedResult = await videoList({ sectionId: video.section_id ?? undefined, perPage: 4 });
+  const related = relatedResult.status === "ready" ? relatedResult.data.data.filter(({ id }) => id !== video.id).slice(0, 3) : [];
+  return <VisualDetail video={video} related={related} />;
 }
