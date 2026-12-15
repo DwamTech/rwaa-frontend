@@ -41,7 +41,7 @@ const pages: Record<string, PageDetails> = {
   news: {
     eyebrow: "آخر المستجدات",
     title: "أخبار رواء",
-    description: "أخبار الجمعية وشراكاتها في الجريدة المصوّرة، مع تفاصيل كل خبر ومصدره.",
+    description: "أخبار الجمعية وبرامجها وشراكاتها، مع تفاصيل كل خبر.",
     links: [],
   },
 };

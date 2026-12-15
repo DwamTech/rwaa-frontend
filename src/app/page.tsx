@@ -7,7 +7,7 @@ import VideoMonitors from "@/components/VideoMonitors";
 import { FileCards } from "./files/file-cards";
 import VisionBooksScene from "@/components/VisionBooksScene";
 import BankAccounts from "@/components/BankAccounts";
-import NewsNewspapers from "@/components/NewsNewspapers";
+import NewsCards from "@/components/NewsCards";
 import BeneficiaryFeedback from "@/components/BeneficiaryFeedback";
 
 import { filesList, governance, identity, moduleState, newsHome, videoList, visibility } from "@/lib/cms/content";
@@ -64,8 +64,8 @@ export default async function Home() {
 
       {news.status !== "disabled" && <section className="home-news-scene" id="news" aria-labelledby="home-news-title">
         <div className="section-shell">
-          <div className="home-news-heading"><div><span className="home-preview-eyebrow">من صحف رواء</span><h2 id="home-news-title">أخبارنا</h2><p>أخبار جمعية رواء وبرامجها، مع تفاصيل كل خبر في الجريدة المصوّرة.</p></div><a href="/news/" className="home-news-all">جميع الأخبار <span aria-hidden="true">←</span></a></div>
-          {news.status === "ready" && news.data.data.length ? <NewsNewspapers items={news.data.data.slice(0, 3)} /> : <CmsNotice state={news.status} />}
+          <div className="home-news-heading"><div><h2 id="home-news-title">أخبارنا</h2><p>آخر أخبار الجمعية وبرامجها وشراكاتها.</p></div><a href="/news/" className="home-news-all">جميع الأخبار <span aria-hidden="true">←</span></a></div>
+          {news.status === "ready" && news.data.data.length ? <NewsCards items={news.data.data.slice(0, 3)} /> : <CmsNotice state={news.status} />}
         </div>
       </section>}
 

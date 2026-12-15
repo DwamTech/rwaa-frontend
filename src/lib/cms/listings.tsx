@@ -1,7 +1,7 @@
 import BookShowcase from "@/components/BookShowcase";
 import CategoryFilter from "@/components/CategoryFilter";
 import filterStyles from "@/components/CategoryFilter.module.css";
-import NewsNewspapers from "@/components/NewsNewspapers";
+import NewsCards from "@/components/NewsCards";
 import PreviewVideo from "@/components/PreviewVideo";
 import { bookList, bookNavigation, governance, news, pageNumber, programs, videoList, videoSections, type Book, type CmsPage, type List } from "./content";
 import { cmsMedia } from "./api";
@@ -48,7 +48,7 @@ export async function NewsListing({ query }: { query: Query }) {
       options={categories.map((name) => ({ value: name, label: name }))}
       value={category}
     />
-    {state.data.data.length ? <NewsNewspapers items={state.data.data} /> : <CmsNotice state="ready" />}
+    {state.data.data.length ? <NewsCards items={state.data.data} heading="h2" /> : <CmsNotice state="ready" />}
     <MorePages base="/news/" pagination={pagination(state.data)} category={category} />
   </div>;
 }
