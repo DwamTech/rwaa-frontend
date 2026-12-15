@@ -1,6 +1,7 @@
 import Image from "next/image";
 import AboutAudience from "./AboutAudience";
 import AboutStatistics from "./AboutStatistics";
+import AboutStoryWords from "./AboutStoryWords";
 import VisionBooksScene from "./VisionBooksScene";
 import {
   board, chairmanMessage, departments, familyReferences, futurePlans,
@@ -92,12 +93,8 @@ export default function AboutProfile({ partnerships }: { partnerships?: number }
         <div className={styles.storyCopy}>
           <h2>قصة رواء</h2>
           {story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <AboutStoryWords />
         </div>
-        <ul className={styles.storyWords} role="list">
-          <li>تاريخ يذكر</li>
-          <li>واقع معاش</li>
-          <li>مستقبل واعد</li>
-        </ul>
       </div>
     </section>
 
