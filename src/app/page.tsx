@@ -12,7 +12,7 @@ import BeneficiaryFeedback from "@/components/BeneficiaryFeedback";
 
 import { filesList, governance, identity, moduleState, newsHome, videoList, visibility } from "@/lib/cms/content";
 import { CmsNotice } from "@/lib/cms/views";
-import { cmsMedia } from "@/lib/cms/api";
+import { rwaaLogo } from "@/lib/cms/site";
 
 const pagePreviews = [
   { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "مساحة لقصص ومحتوى مرئي يقرّب أفكار التنمية الأسرية، وتُضاف إليها أعمال رواء عند نشرها.", href: "/videos/", action: "عرض المرئيات" },
@@ -24,14 +24,13 @@ export default async function Home() {
     newsHome(), filesList("?per_page=3"), videoList({ perPage: 3, random: true }), governance(), moduleState(), identity(), visibility(),
   ]);
   const familyName = brand.status === "ready" ? brand.data.data.name.ar ?? undefined : undefined;
-  const logo = brand.status === "ready" ? cmsMedia(brand.data.data.logo_url) ?? undefined : undefined;
   const descriptions = brand.status === "ready" ? brand.data.data.description.ar ?? undefined : undefined;
   const giving = modules.status === "ready" && modules.data.modules.donations;
   return (
     <main>
       <FloatingHeader />
 
-      <FamilyJourney logo={logo} description={descriptions} showGovernance={governancePages.status === "ready"} />
+      <FamilyJourney logo={rwaaLogo} description={descriptions} showGovernance={governancePages.status === "ready"} />
 
       <VisionBooksScene />
 
@@ -80,7 +79,7 @@ export default async function Home() {
             <div className="giving-card-scene" aria-hidden="true">
               <div className="giving-card-glow" />
               <div className="giving-card">
-                <div className="giving-card-top"><span>بطاقة العطاء</span><img src={logo ?? "/logo-transparent.png"} alt={familyName ?? ""} /></div>
+                <div className="giving-card-top"><span>بطاقة العطاء</span><img src={rwaaLogo} alt={familyName ?? ""} /></div>
                 <span className="giving-card-chip"><i /><i /><i /><i /></span>
                 <div className="giving-card-bottom"><strong>رواء</strong><span>للتنمية الأسرية</span></div>
               </div>

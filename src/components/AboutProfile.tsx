@@ -20,23 +20,30 @@ const chapters = [
   { href: "#partners", label: "شركاء رواء" },
 ];
 
-// Frame the artwork within each source image's built-in margins.
 const partnerLogos = [
-  { src: "/about/assets/partner-1.webp", frame: "inset(0 15% 8% 8%)" },
-  { src: "/about/assets/partner-2.webp", frame: "inset(0 16% 10% 14%)" },
-  { src: "/about/assets/partner-3.webp", frame: "inset(0 19% 13% 8%)" },
-  { src: "/about/assets/partner-4.webp", frame: "inset(5% 10% 22% 5%)" },
-  { src: "/social/national-center-transparent.png" },
-  { src: "/about/assets/partner-6.webp", frame: "inset(0 14% 15% 10%)" },
-  { src: "/about/assets/partner-7.webp", frame: "inset(2% 15% 24% 12%)" },
-  { src: "/about/assets/partner-8.webp", frame: "inset(18% 11% 35% 1%)" },
-  { src: "/about/assets/partner-9.webp", frame: "inset(0 21% 13% 14%)" },
-  { src: "/about/assets/partner-10.webp", frame: "inset(16% 15% 32% 9%)" },
-  { src: "/about/assets/partner-11.webp", frame: "inset(0 15% 33% 9%)" },
-  { src: "/about/assets/partner-12.webp", frame: "inset(0 23% 31% 11%)" },
-  { src: "/about/assets/partner-13.webp", frame: "inset(9% 7% 50% 1%)" },
-  { src: "/about/assets/partner-14.webp", frame: "inset(0 20% 30% 18%)" },
+  "/about/assets/partner-1.webp",
+  "/about/assets/partner-2.webp",
+  "/about/assets/partner-3-transparent.webp",
+  "/about/assets/partner-4.webp",
+  "/social/national-center-transparent.png",
+  "/about/assets/partner-6.webp",
+  "/about/assets/partner-7.webp",
+  "/about/assets/partner-8.webp",
+  "/about/assets/partner-9.webp",
+  "/about/assets/partner-10.webp",
+  "/about/assets/partner-11.webp",
+  "/about/assets/partner-12.webp",
+  "/about/assets/partner-13.webp",
+  "/about/assets/partner-14.webp",
 ];
+
+const partnerLogoSizes: Partial<Record<string, string>> = {
+  "/about/assets/partner-1.webp": styles.partnerLogoLarge,
+  "/about/assets/partner-2.webp": styles.partnerLogoExtraLarge,
+  "/about/assets/partner-3-transparent.webp": styles.partnerLogoExtraLarge,
+  "/about/assets/partner-6.webp": styles.partnerLogoLarge,
+  "/about/assets/partner-9.webp": styles.partnerLogoExtraLarge,
+};
 
 export default function AboutProfile({ partnerships }: { partnerships?: number }) {
   return <>
@@ -194,18 +201,15 @@ export default function AboutProfile({ partnerships }: { partnerships?: number }
       <div className={styles.shell}>
         <div className={styles.sectionHeading}><span className={styles.accent} /><h2>شركاء رواء</h2></div>
         <div className={styles.partnersGrid}>
-          {partnerLogos.map(({ src, frame }, index) => (
+          {partnerLogos.map((src, index) => (
             <div className={styles.partner} key={src}>
-              <div className={styles.partnerLogo}>
-                <Image
-                  src={src}
-                  alt={`شعار شريك رواء ${index + 1}`}
-                  width={280}
-                  height={210}
-                  sizes="(max-width: 480px) 46vw, (max-width: 760px) 31vw, (max-width: 1100px) 23vw, 20vw"
-                  style={frame ? { objectViewBox: frame } : undefined}
-                />
-              </div>
+              <Image
+                className={[styles.partnerLogo, partnerLogoSizes[src]].filter(Boolean).join(" ")}
+                src={src}
+                alt={`شعار شريك رواء ${index + 1}`}
+                fill
+                sizes="(max-width: 480px) 40vw, (max-width: 760px) 28vw, (max-width: 1100px) 22vw, 245px"
+              />
             </div>
           ))}
         </div>

@@ -129,6 +129,38 @@ export type Video = {
   thumbnail: string | null;
 };
 
+const currentVideoCopy: Record<number, { title: string; description: string }> = {
+  1: {
+    title: "لقاء توعوي لأبناء رواء",
+    description: "لقاء تفاعلي يقدّم للأبناء رسائل تربوية وأنشطة تساعدهم على التعلم والمشاركة.",
+  },
+  2: {
+    title: "نشاط رياضي في الملعب",
+    description: "لقطات من نشاط رياضي جماعي يعزّز الحركة والتعاون والروح الرياضية لدى الأبناء.",
+  },
+  3: {
+    title: "منافسات كرة القدم للصغار",
+    description: "أجواء حماسية من منافسات كرة القدم ضمن برامج رواء الترفيهية والرياضية.",
+  },
+  4: {
+    title: "رحلة تراكس بولينج للصفوف العليا",
+    description: "رحلة ترفيهية تجمع أبناء رواء في تجربة بولينج مليئة بالحماس والتحدي.",
+  },
+  5: {
+    title: "يوم ترفيهي في الألعاب المائية",
+    description: "يوم مليء بالمرح واللعب في الألعاب المائية ضمن الأنشطة الترفيهية لأبناء رواء.",
+  },
+};
+
+export function videoPresentation(video: Video) {
+  const fallback = currentVideoCopy[video.id];
+  const hasDashboardTitle = video.title.trim() && !/^\d+$/.test(video.title.trim());
+  return {
+    title: hasDashboardTitle ? video.title : fallback?.title ?? video.title,
+    description: video.description?.trim() || fallback?.description || null,
+  };
+}
+
 export function videoList({ page = 1, perPage = 12, sectionId, random = false }: {
   page?: number; perPage?: number; sectionId?: number; random?: boolean;
 } = {}) {

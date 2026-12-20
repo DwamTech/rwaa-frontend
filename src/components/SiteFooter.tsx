@@ -1,6 +1,6 @@
 "use client";
 
-import { cmsMedia, externalLink } from "@/lib/cms/api";
+import { externalLink } from "@/lib/cms/api";
 import { useCmsSite } from "@/lib/cms/provider";
 import { rwaaLogo, rwaaName, socialChannels, whatsAppUrl } from "@/lib/cms/site";
 
@@ -13,7 +13,6 @@ const optionalNetworks = [
 export default function SiteFooter() {
   const { identity, contact } = useCmsSite();
   const name = identity?.name.ar ?? rwaaName;
-  const logo = cmsMedia(identity?.logo_url) ?? rwaaLogo;
   const whatsapp = whatsAppUrl(contact?.phones.whatsapp);
   const channel = externalLink(contact?.social.whatsapp_channel);
   const socialLinks: { label: string; href: string; icon: string }[] = socialChannels.flatMap((entry) => {
@@ -38,7 +37,7 @@ export default function SiteFooter() {
         <div className="footer-identity">
           <div className="footer-brand-row">
             <a className="footer-brand" href="/" aria-label={name + "، العودة للرئيسية"}>
-              <span className="footer-logo"><img src={logo} alt="" /></span>
+              <span className="footer-logo"><img src={rwaaLogo} alt="" /></span>
               <span className="footer-brand-name">{name === rwaaName ? <><strong>جمعية رواء</strong><small>للتنمية الأسرية</small></> : <strong>{name}</strong>}</span>
             </a>
             <img className="footer-vision-logo" src="/saudi-vision-2030.webp" width={400} height={271} alt="رؤية السعودية 2030" loading="lazy" />

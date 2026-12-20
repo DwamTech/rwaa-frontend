@@ -94,7 +94,11 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .footer-brand{display:inline-flex;align-items:center;gap:12px;color:#f3fbf7}
 .footer-vision-logo{display:block;flex:none;width:clamp(64px,8vw,86px);height:auto}
 .footer-logo{width:58px;height:58px;flex:none;display:grid;place-items:center;border:1px solid #456c62;border-radius:14px;background:#fdfdff;box-shadow:0 8px 20px #0003}
-.footer-logo img{width:53px;height:auto;max-height:54px;object-fit:contain}
+.footer-logo img{width:53px;height:53px;object-fit:contain}
+.rawaa-header-mark img,
+.rawaa-mobile-dialog-bar img,
+.footer-logo img,
+.giving-card-top img{scale:1.95}
 .footer-brand-name{display:grid;gap:1px;line-height:1.35}
 .footer-brand-name strong{font-size:21px;font-weight:800}
 .footer-brand-name small{font-size:13px;font-weight:700;color:#a9d6c9}
@@ -123,17 +127,8 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}img{max-width:100%;di
 .journey-hero-copy,.journey-about-copy{position:absolute;z-index:5;will-change:opacity,transform}
 .journey-hero-copy{right:max(5%,calc((100vw - 1160px)/2));top:16%;width:min(50%,590px);text-shadow:0 1px 1px #fff9,0 3px 16px #655a4930}
 .hero-wall-scene{position:relative;width:350px;height:240px;margin:0 auto;pointer-events:none;transform:translateX(48px)}
-.hero-wall-logo{position:absolute;top:-7px;left:50%;width:265px;aspect-ratio:1;opacity:.86;mix-blend-mode:multiply;transform:translateX(-50%) rotate(-2deg)}
-.hero-wall-logo svg{display:block;width:100%;height:100%;overflow:visible}
-/* The current RWAA artwork has a vertically stretched outer ring in its source files. */
-.hero-wall-logo svg,
-.rawaa-header-mark img,
-.rawaa-mobile-dialog-bar img,
-.footer-logo img,
-.giving-card-top img,
-img[src="/logo-transparent.png"] {
-  scale: 1 .916;
-}
+.hero-wall-logo{position:absolute;top:-7px;left:50%;width:265px;aspect-ratio:1;opacity:.86;mix-blend-mode:multiply;transform:translateX(-50%)}
+.hero-wall-logo svg{display:block;width:100%;height:100%;overflow:visible;scale:1.8}
 .hero-brush-stroke{stroke-dasharray:1;stroke-dashoffset:1;animation:hero-brush-paint .55s cubic-bezier(.28,.6,.2,1) forwards}
 .hero-brush-stroke:nth-child(1){animation-delay:.45s}
 .hero-brush-stroke:nth-child(2){animation-delay:.85s}
@@ -573,7 +568,7 @@ img[src="/logo-transparent.png"] {
 .rawaa-header-inner{grid-template-columns:120px minmax(0,1fr) auto;height:88px;min-height:0;padding:5px 12px;gap:14px}
 .rawaa-header-brand{display:flex;align-items:center;justify-content:center;align-self:center;width:112px;height:76px;padding:0;color:#173d39}
 .rawaa-header-mark{width:96px;height:72px;display:flex;align-items:center;justify-content:center}
-.rawaa-header-mark img{display:block;width:100%;height:auto;max-height:96px;object-fit:contain}
+.rawaa-header-mark img{display:block;width:100%;height:100%;object-fit:contain}
 .rawaa-header-name{display:grid;line-height:1.32}.rawaa-header-name strong{font-size:18px;font-weight:900}.rawaa-header-name small{font-size:11px;font-weight:700;color:#598079}
 .rawaa-header-nav{display:flex;align-items:center;justify-content:center;justify-self:center;gap:3px;width:max-content;max-width:100%;min-width:0;padding:5px;border:1px solid #ffffff21;border-radius:16px;background:linear-gradient(115deg,#0b302f,#174a43 56%,#0a302e);box-shadow:inset 0 1px 0 #ffffff1a,0 8px 22px #103b3526}
 .rawaa-nav-icon{display:block;flex:none;width:18px;height:18px;color:#0b9188}
@@ -721,7 +716,7 @@ img[src="/logo-transparent.png"] {
     border-bottom:1px solid #e0ede7;
     background:#eff8f4;
   }
-  .rawaa-mobile-dialog-bar img{width:39px;height:auto;max-height:44px;object-fit:contain}
+  .rawaa-mobile-dialog-bar img{width:39px;height:39px;object-fit:contain}
   .rawaa-mobile-dialog-bar h2{margin:0;color:#17483f;font-size:17px;font-weight:850;line-height:1.4}
   .rawaa-menu-close{border-color:#cfdfd8;color:#075f56;background:#fff}
   .rawaa-menu-close:active{background:#dcefe8}
@@ -1218,6 +1213,7 @@ img[src="/logo-transparent.png"] {
 .family-journey {
   --journey-horizontal-distance: 36vw;
   --journey-vertical-distance: 55px;
+  --journey-hero-figure-offset: 24px;
 }
 .family-journey .journey-second-scene { opacity: var(--journey-second-opacity, 0); }
 .family-journey .journey-glow {
@@ -1229,7 +1225,11 @@ img[src="/logo-transparent.png"] {
   pointer-events: var(--journey-hero-events, auto);
 }
 .family-journey .journey-figures {
-  transform: translate3d(calc(var(--journey-travel, 0) * var(--journey-horizontal-distance)), calc(var(--journey-travel, 0) * var(--journey-vertical-distance)), 0);
+  transform: translate3d(
+    calc(var(--journey-travel, 0) * var(--journey-horizontal-distance)),
+    calc((1 - var(--journey-travel, 0)) * var(--journey-hero-figure-offset) + var(--journey-travel, 0) * var(--journey-vertical-distance)),
+    0
+  );
 }
 .family-journey .pose-lift { opacity: calc(1 - var(--journey-pose-mix, 0)); }
 .family-journey .pose-explain { opacity: var(--journey-pose-mix, 0); }
@@ -1240,7 +1240,7 @@ img[src="/logo-transparent.png"] {
 }
 .family-journey .about-wall-rule span { transform: scaleX(var(--journey-about-enter, 0)); }
 @media (max-width: 760px) {
-  .family-journey { --journey-horizontal-distance: 0px; --journey-vertical-distance: 24px; }
+  .family-journey { --journey-horizontal-distance: 0px; --journey-vertical-distance: 24px; --journey-hero-figure-offset: 12px; }
 }
 .cms-copy { white-space: pre-line; overflow-wrap: anywhere; }
 .cms-pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2rem; }

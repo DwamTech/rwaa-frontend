@@ -100,8 +100,7 @@ export default function FamilyJourney({ logo = "/logo-transparent.png", descript
                 <filter id="hero-wall-paint" x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
                   <feTurbulence type="fractalNoise" baseFrequency="0.28" numOctaves="3" seed="13" result="wallGrain" />
                   <feColorMatrix in="wallGrain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .45 .45 .45 0 .18" result="paintDensity" />
-                  <feComposite in="SourceGraphic" in2="paintDensity" operator="in" result="porousPaint" />
-                  <feDisplacementMap in="porousPaint" in2="wallGrain" scale="1.4" />
+                  <feComposite in="SourceGraphic" in2="paintDensity" operator="in" />
                 </filter>
                 <mask id="hero-brush-mask" maskUnits="userSpaceOnUse">
                   <g fill="none" stroke="white" strokeLinecap="round" filter="url(#hero-brush-edge)">
@@ -113,7 +112,7 @@ export default function FamilyJourney({ logo = "/logo-transparent.png", descript
                   </g>
                 </mask>
               </defs>
-              <image href={logo} width="240" height="240" filter="url(#hero-wall-paint)" mask="url(#hero-brush-mask)" />
+              <image href={logo} width="240" height="240" preserveAspectRatio="xMidYMid meet" filter="url(#hero-wall-paint)" mask="url(#hero-brush-mask)" />
             </svg>
             </div>
           </div>
