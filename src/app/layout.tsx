@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import BackToTop from "@/components/BackToTop";
 import { CmsProvider } from "@/lib/cms/provider";
 import { activitySections, contact, globalNavigation, governance, identity, moduleState, visibility } from "@/lib/cms/content";
-import { cmsMedia } from "@/lib/cms/api";
+import { rwaaLogo } from "@/lib/cms/site";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: title,
       images: [{ url: "/share-preview-19d6e06e09.jpg", width: 1200, height: 630, type: "image/jpeg", alt: title }],
     },
-    icons: { icon: cmsMedia(value?.favicon_url) ?? "/logo-transparent.png" },
+    icons: { icon: rwaaLogo },
   };
 }
 

@@ -1,4 +1,3 @@
-import { BookModel } from "@/components/BookShowcase";
 import GovernanceImage from "@/components/GovernanceImage";
 import VideoDetailPlayer from "@/components/VideoDetailPlayer";
 import { cmsMedia, externalLink } from "./api";
@@ -7,21 +6,20 @@ import { CmsNotice } from "./views";
 import { isVideoFile, videoEmbed } from "./video-source";
 import styles from "./GovernanceBlocks.module.css";
 
-function GovernanceBlock({ block, position }: { block: Block; position: number }) {
+function GovernanceBlock({ block }: { block: Block }) {
   const { type, title, body, caption } = block;
   const url = cmsMedia(block.url);
   const link = externalLink(block.link);
-  const cover = cmsMedia(block.cover_url);
 
   if (type === "book") {
     const name = title || "كتاب أو وثيقة";
     const pdf = url && /\.pdf$/i.test(new URL(url).pathname);
-    const model = <BookModel book={{ slug: `document-${position}`, number: position, title: name, cover, file: url }} />;
+    const illustration = <img src="/governance-document.webp" width={960} height={640} alt="" loading="lazy" decoding="async" />;
     return <article className={`${styles.panel} ${styles.document}`}>
-      <div className={styles.bookDisplay}>
-        {url ? <a href={url} target="_blank" rel="noreferrer" aria-label={`فتح ${name}`}>{model}</a> : model}
+      <div className={styles.documentVisual}>
+        {url ? <a href={url} target="_blank" rel="noreferrer" aria-label={`فتح ${name}`}>{illustration}</a> : illustration}
       </div>
-      <div className={styles.bookDetails}>
+      <div className={styles.documentDetails}>
         <h2>{name}</h2>
         {body && <p className={styles.copy}>{body}</p>}
         {caption && <p className={styles.caption}>{caption}</p>}
@@ -45,7 +43,7 @@ function GovernanceBlock({ block, position }: { block: Block; position: number }
       ? <GovernanceImage key={url} src={url} title={title} caption={caption} link={link} />
       : <p className={styles.caption}>الصورة غير متاحة للعرض حاليًا.</p>)}
     {type === "video" && (embed || video
-      ? <VideoDetailPlayer title={title || "فيديو الحوكمة"} poster={cover ?? undefined} src={video} embedUrl={embed} autoOpenFromHash={false} />
+      ? <VideoDetailPlayer title={title || "فيديو الحوكمة"} poster={cmsMedia(block.cover_url) ?? undefined} src={video} embedUrl={embed} autoOpenFromHash={false} />
       : url ? <a href={url} target="_blank" rel="noreferrer" className="button button-outline">مشاهدة الفيديو</a>
         : <p className={styles.caption}>الفيديو غير متاح للمشاهدة حاليًا.</p>)}
     {caption && (type !== "image" || !url) && <p className={styles.caption}>{caption}</p>}
@@ -57,6 +55,6 @@ function GovernanceBlock({ block, position }: { block: Block; position: number }
 export default function GovernanceBlocks({ blocks }: { blocks: Block[] }) {
   if (!blocks.length) return <CmsNotice state="ready" />;
   return <div className={styles.blocks}>
-    {blocks.map((block, index) => <GovernanceBlock block={block} position={index + 1} key={index} />)}
+    {blocks.map((block, index) => <GovernanceBlock block={block} key={index} />)}
   </div>;
 }

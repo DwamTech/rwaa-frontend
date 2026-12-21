@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import NewsCards from "@/components/NewsCards";
 import VideoDetailPlayer from "@/components/VideoDetailPlayer";
 import { cmsMedia } from "./api";
-import { activityDetail, newsDetail, sectionDetail, type Video } from "./content";
+import { activityDetail, newsDetail, sectionDetail, videoPresentation, type Video } from "./content";
 import { visualPlayback } from "./video-source";
 import { Blocks, CmsNotice } from "./views";
 import GovernanceBlocks from "./GovernanceBlocks";
@@ -21,9 +21,10 @@ export function DetailLayout({ title, description, back, className, children }: 
 }
 
 export function VisualDetail({ video, related }: { video: Video; related: Video[] }) {
+  const presentation = videoPresentation(video);
   const { source, poster, embed, file } = visualPlayback(video);
-  return <DetailLayout className="video-detail-page" title={video.title} description={video.description} back="/videos/">
-    {embed || file ? <VideoDetailPlayer title={video.title} poster={poster} embedUrl={embed} src={file} />
+  return <DetailLayout className="video-detail-page" title={presentation.title} description={presentation.description} back="/videos/">
+    {embed || file ? <VideoDetailPlayer title={presentation.title} poster={poster} embedUrl={embed} src={file} />
       : source ? <a className="text-link" href={source} target="_blank" rel="noreferrer">مشاهدة الفيديو</a>
         : <CmsNotice state="ready" empty="لا يتوفر مصدر مشاهدة." />}
     {related.length > 0 && <nav className="video-related" aria-label="مرئيات ذات صلة">
@@ -35,7 +36,7 @@ export function VisualDetail({ video, related }: { video: Video; related: Video[
             {thumbnail && <img src={thumbnail} alt="" loading="lazy" decoding="async" />}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9 6 10 6-10 6z" /></svg>
           </div>
-          <strong className="video-related-title">{item.title}</strong>
+              <strong className="video-related-title">{videoPresentation(item).title}</strong>
           <svg className="video-related-arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="m14 6-6 6 6 6" /></svg>
         </a>;
       })}</div>

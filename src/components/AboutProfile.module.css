@@ -208,31 +208,24 @@
 .partnersSection .sectionHeading{margin-bottom:34px;padding-bottom:21px;border-bottom:1px solid #ffffff30}
 .partnersSection .sectionHeading h2{color:#fdfdff}
 .partnersGrid{display:flex;flex-wrap:wrap;justify-content:center;gap:17px}
-.partner{position:relative;flex:0 0 calc((100% - 68px)/5);min-width:0;height:178px;overflow:hidden;padding:14px;border:1px solid #b9dfd054;border-radius:23px;background:linear-gradient(145deg,#ffffff1e,#ffffff0b);box-shadow:inset 0 1px #ffffff25,0 16px 35px #001b1d45;transition:transform .38s cubic-bezier(.2,.7,.2,1),border-color .38s ease,box-shadow .38s ease}
+.partner{position:relative;box-sizing:border-box;flex:0 0 calc((100% - 68px)/5);min-width:0;height:158px;overflow:hidden;border:1px solid #bfd7ca;border-radius:18px;background:#edf6f0;transition:transform .38s cubic-bezier(.2,.7,.2,1),border-color .38s ease,box-shadow .38s ease}
 .partner::after{content:"";position:absolute;inset:auto 16px 0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#11a89f,#f79b20);opacity:.65;transform:scaleX(.45);transition:transform .38s ease,opacity .38s ease}
-.partner:hover{transform:translateY(-7px);border-color:#a7e6d4a8;box-shadow:inset 0 1px #ffffff42,0 24px 48px #001b1d80}
+.partner:hover{transform:translateY(-4px);border-color:#73ac9e;box-shadow:0 10px 24px #174b4320}
 .partner:hover::after{opacity:1;transform:scaleX(1)}
-.partnerLogo{
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  padding:12px;
-  border-radius:14px;
-  background:#fff;
-  box-shadow:0 6px 18px #001b1d20;
-}
-.partnerLogo img{
+.partnerLogo {
   display:block;
-  width:100%;
-  height:100%;
+  box-sizing:border-box;
+  padding:var(--partner-logo-block-padding, 22px) clamp(16px, 2vw, 31px);
   object-fit:contain;
-  mix-blend-mode:multiply;
+  object-position:center;
 }
+.partnerLogoLarge { --partner-logo-block-padding: clamp(8px, 1vw, 11px); }
+.partnerLogoExtraLarge { --partner-logo-block-padding: 4px; }
 @supports(animation-timeline:view()){.partner{animation:partnerIn .75s both;animation-timeline:view();animation-range:entry 0% entry 68%}.partner:nth-child(5n+2){animation-range:entry 5% entry 73%}.partner:nth-child(5n+3){animation-range:entry 10% entry 78%}.partner:nth-child(5n+4){animation-range:entry 15% entry 83%}.partner:nth-child(5n){animation-range:entry 20% entry 88%}}
 @keyframes partnerIn{from{opacity:.3;translate:0 24px}to{opacity:1;translate:0 0}}
 @media(max-width:1100px){.partner{flex-basis:calc((100% - 51px)/4)}}
-@media(max-width:760px){.partnersSection{padding:70px 0 78px}.partnersSection .shell{width:calc(100% - 32px)}.partnersGrid{gap:11px}.partner{flex-basis:calc((100% - 22px)/3);height:137px;padding:9px;border-radius:18px}.partnerLogo{padding:8px;border-radius:11px}}
-@media(max-width:480px){.partner{flex-basis:calc((100% - 11px)/2);height:135px}}
+@media(max-width:760px){.partnersSection{padding:70px 0 78px}.partnersSection .shell{width:calc(100% - 32px)}.partnersGrid{gap:11px}.partner{flex-basis:calc((100% - 22px)/3);height:127px;border-radius:14px}.partnerLogo{padding:var(--partner-logo-block-padding, 16px) 14px}}
+@media(max-width:480px){.partner{flex-basis:calc((100% - 11px)/2);height:110px}}
 @media(prefers-reduced-motion:reduce){.partner,.partner::after{animation:none;transition:none;translate:none}}
 
 .boardGrid {

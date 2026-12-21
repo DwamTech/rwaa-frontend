@@ -1,7 +1,6 @@
 "use client";
 
 import { useCmsSite } from "@/lib/cms/provider";
-import { cmsMedia } from "@/lib/cms/api";
 import { rwaaLogo, rwaaName } from "@/lib/cms/site";
 import { activityCategory, programsCatalogueHref } from "@/lib/activity-sections";
 import type { PublishedNavigationPage } from "@/lib/cms/content";
@@ -108,7 +107,6 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
   const pathname = usePathname();
   const site = useCmsSite();
   const modules = site.modules?.modules;
-  const logo = cmsMedia(site.identity?.logo_url) ?? rwaaLogo;
   const name = site.identity?.name.ar ?? rwaaName;
   const visibleMain = mainLinks.filter(({ href }) => {
     if (href === "/governance/") return modules?.governance === true;
@@ -177,7 +175,7 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
     <header className={`floating-header rawaa-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="floating-header-inner rawaa-header-inner">
         <a className="rawaa-header-brand" href="/" onClick={closeMenu} aria-label={name + "، العودة للرئيسية"}>
-          <span className="rawaa-header-mark"><img src={logo} alt="" /></span>
+          <span className="rawaa-header-mark"><img src={rwaaLogo} alt="" /></span>
           <span className="rawaa-mobile-brand-name">{name}</span>
         </a>
 
@@ -260,7 +258,7 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
         onClose={() => setMenuOpen(false)}
         onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>
         <div className="rawaa-mobile-dialog-bar">
-          <img src={logo} alt="" />
+          <img src={rwaaLogo} alt="" />
           <h2 id={`${dialogId}-title`}>أقسام الموقع</h2>
           <button className="rawaa-menu-close" type="button" aria-label="إغلاق القائمة" onClick={closeMenu}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>

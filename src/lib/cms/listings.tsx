@@ -3,7 +3,7 @@ import CategoryFilter from "@/components/CategoryFilter";
 import filterStyles from "@/components/CategoryFilter.module.css";
 import NewsCards from "@/components/NewsCards";
 import PreviewVideo from "@/components/PreviewVideo";
-import { bookList, bookNavigation, governance, news, pageNumber, programs, videoList, videoSections, type Book, type CmsPage, type List } from "./content";
+import { bookList, bookNavigation, governance, news, pageNumber, programs, videoList, videoPresentation, videoSections, type Book, type CmsPage, type List } from "./content";
 import { cmsMedia } from "./api";
 import { visualPlayback } from "./video-source";
 import { CmsNotice, MorePages } from "./views";
@@ -96,13 +96,14 @@ export async function VideosListing({ query }: { query: Query }) {
     />
     {published.data.data.length ? <div className="videos-gallery">{published.data.data.map((video) => {
       const { file, poster } = visualPlayback(video);
+      const presentation = videoPresentation(video);
       const href = `/videos/${video.id}/#watch`;
       return <article className="video-item" key={video.id}>
-        <a className="video-frame video-preview-link" href={href} aria-label={`عرض فيديو ${video.title}`}>
+        <a className="video-frame video-preview-link" href={href} aria-label={`عرض فيديو ${presentation.title}`}>
           <PreviewVideo src={file} poster={poster} />
         </a>
-        <h3><a href={href}>{video.title}</a></h3>
-        {video.description && <p>{video.description}</p>}
+        <h3><a href={href}>{presentation.title}</a></h3>
+        {presentation.description && <p>{presentation.description}</p>}
       </article>;
     })}</div> : <CmsNotice state="ready" />}
     <MorePages base="/videos/" pagination={pagination(published.data)} category={selected || undefined} pageKey="videoPage" />
