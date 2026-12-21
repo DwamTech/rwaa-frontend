@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { ActivitySection } from "@/lib/activity-sections";
 import type { PublishedNavigationPage } from "./content";
 import type { Contact, Identity, ModuleState } from "./site";
 
@@ -10,7 +9,6 @@ export type Site = {
   contact?: Contact;
   modules?: ModuleState;
   governance?: { slug: string; title: string }[];
-  activitySections?: ActivitySection[];
   navigation?: PublishedNavigationPage[];
   editorialVisible?: boolean;
   mediaVisible?: boolean;

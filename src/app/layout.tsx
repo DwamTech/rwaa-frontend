@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import BackToTop from "@/components/BackToTop";
 import { CmsProvider } from "@/lib/cms/provider";
-import { activitySections, contact, globalNavigation, governance, identity, moduleState, visibility } from "@/lib/cms/content";
+import { contact, globalNavigation, governance, identity, moduleState, visibility } from "@/lib/cms/content";
 import { rwaaLogo } from "@/lib/cms/site";
 import "./globals.css";
 
@@ -24,17 +24,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [brand, contacts, modules, pages, navigation, flags, sections] = await Promise.all([
-    identity(), contact(), moduleState(), governance(), globalNavigation(), visibility(), activitySections(),
+  const [brand, contacts, modules, pages, navigation, flags] = await Promise.all([
+    identity(), contact(), moduleState(), governance(), globalNavigation(), visibility(),
   ]);
   const initial = {
     identity: brand.status === "ready" ? brand.data.data : undefined,
     contact: contacts.status === "ready" ? contacts.data : undefined,
     modules: modules.status === "ready" ? modules.data : undefined,
     governance: pages.status === "ready" ? pages.data.data : [],
-    activitySections: sections.status === "ready"
-      ? sections.data.map(({ id, name, slug }) => ({ id, name, slug }))
-      : [],
     navigation: navigation.status === "ready" ? navigation.data.data : [],
     editorialVisible: flags.status === "ready" && flags.data.module_articles_enabled === true,
     mediaVisible: flags.status === "ready" && flags.data.module_visuals_enabled === true,

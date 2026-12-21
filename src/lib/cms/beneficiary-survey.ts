@@ -2,6 +2,13 @@ import { CmsError, cmsRequest } from "./api";
 
 export type SurveyDefinition = {
   title: string;
+  version: "academy_v1" | "association_v2";
+  description?: string;
+  note?: string;
+  steps?: string[];
+  introductions?: string[];
+  help?: Record<string, string>;
+  max_topics?: number;
   options: Record<string, Record<string, string>>;
   labels: Record<string, string>;
   ratings: Record<string, string>;

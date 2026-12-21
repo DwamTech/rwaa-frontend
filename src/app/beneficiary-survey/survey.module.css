@@ -175,3 +175,30 @@
     border-radius: 16px;
   }
 }
+
+.fieldHelp {
+  color: #45625e;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+.scaleEnds {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block: 6px;
+  font-size: 0.84rem;
+  color: #45625e;
+}
+.choices.scale {
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+}
+.scale label {
+  justify-content: center;
+  padding-inline: 5px;
+  gap: 3px;
+}
+.choices label:has(input:disabled):not(:has(input:checked)) {
+  opacity: 0.65;
+  cursor: default;
+}

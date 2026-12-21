@@ -2,9 +2,7 @@
 
 import { useCmsSite } from "@/lib/cms/provider";
 import { rwaaLogo, rwaaName } from "@/lib/cms/site";
-import { activityCategory, programsCatalogueHref } from "@/lib/activity-sections";
 import type { PublishedNavigationPage } from "@/lib/cms/content";
-import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
@@ -32,6 +30,7 @@ function NavIcon({ name }: { name: IconName }) {
 
 type MobileNavItem = {
   label: string;
+  detail?: string;
   key?: string;
   icon?: IconName;
   href?: string;
@@ -50,7 +49,7 @@ const mainLinks = [
 const videosLink = { href: "/videos/", label: "مرئيات", icon: "video" } satisfies MobileNavItem;
 
 const joinLinks = [
-  { href: "/join/member/", label: "طلب العضوية", detail: "المشاركة في دعم أنشطة الجمعية", icon: "member" },
+  { href: "/join/member/", label: "طلب العضوية", detail: "طلب الانضمام للجمعية العمومية", icon: "member" },
   { href: "/join/volunteer/", label: "طلب التطوع", detail: "المشاركة بالوقت والخبرة", icon: "volunteer" },
   { href: "/join/careers/", label: "التوظيف", detail: "تسجيل بيانات الراغبين في العمل", icon: "careers" },
   { href: "/join/track/", label: "متابعة الطلب", detail: "الاستعلام بالرقم المرجعي", icon: "track" },
@@ -89,7 +88,10 @@ function MobileNavList({ items, active, closeMenu }: {
   const group = useId();
   return <ul className="rawaa-mobile-links">{items.map((item) => {
     const { key, href, icon, label, children } = item;
-    const content = <>{icon && <NavIcon name={icon} />}<span>{label}</span></>;
+    const detail = href?.startsWith("/join/") ? item.detail : undefined;
+    const content = <>{icon && <NavIcon name={icon} />}{detail
+      ? <span className="rawaa-mobile-row-copy">{label}<small>{detail}</small></span>
+      : <span>{label}</span>}</>;
     return <li key={href ?? key}>
       {children?.length ? <details name={group} open={isCurrentItem(item, active) || undefined}>
         <summary className="rawaa-mobile-row">{content}<span className="rawaa-chevron" aria-hidden="true" /></summary>
@@ -103,7 +105,7 @@ function MobileNavList({ items, active, closeMenu }: {
   })}</ul>;
 }
 
-export default function FloatingHeader({ selectedActivityCategory }: { selectedActivityCategory?: string } = {}) {
+export default function FloatingHeader() {
   const pathname = usePathname();
   const site = useCmsSite();
   const modules = site.modules?.modules;
@@ -117,20 +119,12 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
   const showVideos = Boolean(modules?.legacyVisuals && site.mediaVisible);
   const governanceLinks = modules?.governance ? site.governance ?? [] : [];
   const governanceItems = governanceLinks.map(({ slug, title }) => ({ href: `/governance/${encodeURIComponent(slug)}/`, label: title }));
-  const activityItems = modules?.activities && modules?.articles && site.editorialVisible
-    ? (site.activitySections ?? []).map((section) => ({
-        href: programsCatalogueHref(activityCategory(section)),
-        label: section.name,
-      }))
-    : [];
   const publishedTree = publishedNavTree(site.navigation ?? []);
   const publishedPages = flatNavLinks(publishedTree);
   const mobileLinks: MobileNavItem[] = [
     ...visibleMain.map((link) => {
       if (link.href === "/governance/" && governanceItems.length)
         return { ...link, pageLinkLabel: "ملفات الحوكمة", children: governanceItems };
-      if (link.href === "/programs/" && activityItems.length)
-        return { ...link, pageLinkLabel: "كل البرامج والأنشطة", children: activityItems };
       return link;
     }),
     ...publishedTree,
@@ -140,11 +134,9 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"join" | "governance" | "activities" | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<"join" | "governance" | null>(null);
   const mobileDialog = useRef<HTMLDialogElement>(null);
-  const activitiesTrigger = useRef<HTMLButtonElement>(null);
   const dialogId = useId();
-  const activitiesPanelId = useId();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -161,14 +153,7 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
     };
   }, []);
 
-  const onProgramsPage = pathname.replace(/\/$/, "") === "/programs";
-  const active = (href: string) => {
-    if (onProgramsPage && href.startsWith("/programs/?")) {
-      return href === programsCatalogueHref(selectedActivityCategory);
-    }
-    if (href === "/programs/" && selectedActivityCategory) return false;
-    return pathname.replace(/\/$/, "") === href.replace(/\/$/, "");
-  };
+  const active = (href: string) => pathname.replace(/\/$/, "") === href.replace(/\/$/, "");
   const closeMenu = () => mobileDialog.current?.close();
 
   return (
@@ -193,36 +178,6 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
                     const href = `/governance/${encodeURIComponent(page.slug)}/`;
                     return <a key={page.slug} href={href} aria-current={active(href) ? "page" : undefined}>{page.title}</a>;
                   })}
-                </div>
-              </div>
-            </div>
-          ) : link.href === "/programs/" && activityItems.length ? (
-            <div
-              className={`rawaa-nav-dropdown${openDropdown === "activities" ? " is-open" : ""}`}
-              key={link.href}
-              onMouseEnter={() => setOpenDropdown("activities")}
-              onMouseLeave={(event) => { if (!event.currentTarget.contains(document.activeElement)) setOpenDropdown(null); }}
-              onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null); }}
-              onKeyDown={(event) => {
-                if (event.key === "Escape" && openDropdown === "activities") activitiesTrigger.current?.focus();
-              }}
-            >
-              <button
-                ref={activitiesTrigger}
-                type="button"
-                className={onProgramsPage || pathname.startsWith("/activities/") ? "is-active" : undefined}
-                aria-controls={activitiesPanelId}
-                aria-expanded={openDropdown === "activities"}
-                onClick={() => setOpenDropdown("activities")}
-              >
-                <NavIcon name="programs" />{link.label}<span className="rawaa-chevron" aria-hidden="true" />
-              </button>
-              <div className="rawaa-nav-panel" id={activitiesPanelId}>
-                <div className="rawaa-nav-panel-items rawaa-nav-scroll">
-                  <Link prefetch={false} href={link.href} aria-current={active(link.href) ? "page" : undefined} onClick={() => setOpenDropdown(null)}>كل البرامج والأنشطة</Link>
-                  {activityItems.map(({ href, label }) => (
-                    <Link key={href} prefetch={false} href={href} aria-current={active(href) ? "page" : undefined} onClick={() => setOpenDropdown(null)}><bdi>{label}</bdi></Link>
-                  ))}
                 </div>
               </div>
             </div>
