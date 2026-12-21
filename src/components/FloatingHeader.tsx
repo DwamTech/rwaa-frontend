@@ -47,15 +47,12 @@ const mainLinks = [
   { href: "/news/", label: "أخبارنا", icon: "news" },
 ] satisfies MobileNavItem[];
 
-const editions = [
-  { href: "/videos/", label: "مرئيات", detail: "محتوى رواء بالصوت والصورة", icon: "video" },
-  { href: "/files/", label: "ملفات", detail: "المستندات وإصدارات الجمعية", icon: "files" },
-] satisfies (MobileNavItem & { detail: string })[];
+const videosLink = { href: "/videos/", label: "مرئيات", icon: "video" } satisfies MobileNavItem;
 
 const joinLinks = [
   { href: "/join/member/", label: "طلب العضوية", detail: "المشاركة في دعم أنشطة الجمعية", icon: "member" },
   { href: "/join/volunteer/", label: "طلب التطوع", detail: "المشاركة بالوقت والخبرة", icon: "volunteer" },
-  { href: "/join/careers/", label: "التوظيف", detail: "عرض فرص العمل", icon: "careers" },
+  { href: "/join/careers/", label: "التوظيف", detail: "تسجيل بيانات الراغبين في العمل", icon: "careers" },
   { href: "/join/track/", label: "متابعة الطلب", detail: "الاستعلام بالرقم المرجعي", icon: "track" },
 ] satisfies (MobileNavItem & { detail: string })[];
 
@@ -117,8 +114,7 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
     if (href === "/news/") return modules?.articles === true && site.editorialVisible;
     return true;
   });
-  const visibleEditions = editions.filter(({ href }) => href === "/videos/"
-    ? modules?.legacyVisuals && site.mediaVisible : modules?.files && site.filesVisible);
+  const showVideos = Boolean(modules?.legacyVisuals && site.mediaVisible);
   const governanceLinks = modules?.governance ? site.governance ?? [] : [];
   const governanceItems = governanceLinks.map(({ slug, title }) => ({ href: `/governance/${encodeURIComponent(slug)}/`, label: title }));
   const activityItems = modules?.activities && modules?.articles && site.editorialVisible
@@ -138,13 +134,13 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
       return link;
     }),
     ...publishedTree,
-    ...(visibleEditions.length ? [{ key: "editions", label: "إصدارات", icon: "editions" as const, children: visibleEditions }] : []),
+    ...(showVideos ? [videosLink] : []),
     ...(modules?.applications ? [{ key: "join", label: "الانضمام", icon: "join" as const, children: joinLinks }] : []),
   ];
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"editions" | "join" | "governance" | "activities" | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<"join" | "governance" | "activities" | null>(null);
   const mobileDialog = useRef<HTMLDialogElement>(null);
   const activitiesTrigger = useRef<HTMLButtonElement>(null);
   const dialogId = useId();
@@ -232,19 +228,11 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
             </div>
           ) : <a key={link.href} href={link.href} className={active(link.href) ? "is-active" : undefined} aria-current={active(link.href) ? "page" : undefined}><NavIcon name={link.icon as IconName} />{link.label}</a>)}
           {publishedPages.map((page) => <a key={page.href} href={page.href}>{page.label}</a>)}
-          {visibleEditions.length > 0 && <div className={`rawaa-nav-dropdown${openDropdown === "editions" ? " is-open" : ""}`} onMouseEnter={() => setOpenDropdown("editions")} onMouseLeave={() => setOpenDropdown(null)} onFocus={() => setOpenDropdown("editions")} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null); }}>
-            <button type="button" className={visibleEditions.some((link) => active(link.href)) ? "is-active" : undefined} aria-haspopup="true" aria-expanded={openDropdown === "editions"} onMouseDown={(event) => event.preventDefault()}><NavIcon name="editions" />إصدارات <span className="rawaa-chevron" aria-hidden="true" /></button>
-            <div className="rawaa-nav-panel" id="rawaa-editions-panel">
-              <div className="rawaa-nav-panel-items rawaa-nav-scroll">
-                <span className="rawaa-nav-panel-kicker">مكتبة رواء</span>
-                {visibleEditions.map((link) => <a key={link.href} href={link.href} aria-current={active(link.href) ? "page" : undefined}><NavIcon name={link.icon as IconName} /><span><strong>{link.label}</strong><small>{link.detail}</small></span></a>)}
-              </div>
-            </div>
-          </div>}
+          {showVideos && <a href={videosLink.href} className={active(videosLink.href) ? "is-active" : undefined} aria-current={active(videosLink.href) ? "page" : undefined}><NavIcon name="video" />{videosLink.label}</a>}
         </nav>
 
         <div className="rawaa-header-actions">
-          <a className={`rawaa-contact-trigger${active("/contact/") ? " is-active" : ""}`} href="/contact/" aria-label="التواصل معنا" aria-current={active("/contact/") ? "page" : undefined}><NavIcon name="contact" /><span>التواصل معنا</span></a>
+          <a className={`rawaa-contact-trigger${active("/contact/") ? " is-active" : ""}`} href="/contact/" aria-label="تواصلوا معنا" aria-current={active("/contact/") ? "page" : undefined}><NavIcon name="contact" /><span>تواصلوا معنا</span></a>
           {modules?.applications && <div className={`rawaa-nav-dropdown rawaa-join-dropdown${openDropdown === "join" ? " is-open" : ""}`} onMouseEnter={() => setOpenDropdown("join")} onMouseLeave={() => setOpenDropdown(null)} onFocus={() => setOpenDropdown("join")} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null); }}>
             <button type="button" className="rawaa-join-trigger" aria-haspopup="true" aria-expanded={openDropdown === "join"} onMouseDown={(event) => event.preventDefault()}><NavIcon name="join" />الانضمام <span className="rawaa-chevron" aria-hidden="true" /></button>
             <div className="rawaa-nav-panel rawaa-join-panel">
@@ -280,7 +268,7 @@ export default function FloatingHeader({ selectedActivityCategory }: { selectedA
           {menuOpen && <MobileNavList items={mobileLinks} active={active} closeMenu={closeMenu} />}
         </nav>
         <div className="rawaa-mobile-dialog-footer">
-          <a href="/contact/" aria-current={active("/contact/") ? "page" : undefined} onClick={closeMenu}><NavIcon name="contact" />التواصل معنا</a>
+          <a href="/contact/" aria-current={active("/contact/") ? "page" : undefined} onClick={closeMenu}><NavIcon name="contact" />تواصلوا معنا</a>
         </div>
       </dialog>
     </header>

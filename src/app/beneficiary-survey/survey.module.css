@@ -1,0 +1,177 @@
+.card {
+  max-width: 930px;
+  margin: auto;
+  padding: clamp(16px, 4vw, 42px);
+  border: 1px solid #d1e3de;
+  border-radius: 24px;
+  background: #fff;
+  color: #153d38;
+  box-shadow: 0 16px 42px #153d3810;
+  scroll-margin-top: 120px;
+}
+.card h2 {
+  margin: 22px 0 4px;
+  font-size: clamp(22px, 4vw, 32px);
+  scroll-margin-top: 125px;
+}
+.card p {
+  line-height: 1.8;
+}
+.help {
+  margin: 0 0 18px;
+  color: #45625e;
+}
+.progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.progress li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  font-size: clamp(12px, 1.7vw, 15px);
+  border-bottom: 3px solid #d7e7e3;
+  color: #45625e;
+}
+.progress li span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e7f1ee;
+  color: #13554e;
+  font-weight: 700;
+}
+.progress li[aria-current] {
+  border-color: #087f74;
+  color: #144842;
+  font-weight: 800;
+}
+.progress li[aria-current] span,
+.progress li[data-complete="true"] span {
+  background: #087368;
+  color: white;
+}
+.fields,
+.group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.fields {
+  display: grid;
+  gap: 16px;
+}
+.group {
+  padding: 10px 0 14px;
+  border-bottom: 1px solid #e0ebe8;
+}
+.group legend,
+.textField {
+  font-weight: 700;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.choices label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  min-height: 44px;
+  border: 1px solid #d6e5e1;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.choices label:has(input:checked) {
+  border-color: #087368;
+  background: #e9f6f3;
+}
+.choices input {
+  flex: none;
+  accent-color: #087368;
+}
+.textField {
+  display: grid;
+  gap: 6px;
+}
+.textField :is(input, textarea) {
+  width: 100%;
+  border: 1px solid #a9c6c0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #153d38;
+  background: #fbfdfc;
+  font: inherit;
+  font-weight: 400;
+}
+.textField textarea {
+  resize: vertical;
+}
+.textField [aria-invalid="true"] {
+  border-color: #9c3028;
+}
+.error,
+.notice {
+  color: #902f29;
+  font-size: 0.9rem;
+  margin: 5px 0;
+}
+.notice {
+  padding: 10px 14px;
+  margin-top: 18px;
+  border-radius: 10px;
+  background: #fff0ed;
+  scroll-margin-top: 130px;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 20px;
+  border: 1px solid #087368;
+  border-radius: 10px;
+  background: #087368;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.secondary {
+  background: #fff;
+  color: #075f56;
+}
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+@media (max-width: 540px) {
+  .progress {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .choices {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    border-radius: 16px;
+  }
+}

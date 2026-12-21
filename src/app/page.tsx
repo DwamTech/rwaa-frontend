@@ -4,24 +4,23 @@ import SiteFooter from "@/components/SiteFooter";
 import GovernanceScoreboard from "@/components/GovernanceScoreboard";
 import GovernancePdfDownload from "@/components/GovernancePdfDownload";
 import VideoMonitors from "@/components/VideoMonitors";
-import { FileCards } from "./files/file-cards";
 import VisionBooksScene from "@/components/VisionBooksScene";
 import BankAccounts from "@/components/BankAccounts";
 import NewsCards from "@/components/NewsCards";
+import { surveyDefinition } from "@/lib/cms/beneficiary-survey";
 import BeneficiaryFeedback from "@/components/BeneficiaryFeedback";
 
-import { filesList, governance, identity, moduleState, newsHome, videoList, visibility } from "@/lib/cms/content";
+import { governance, identity, moduleState, newsHome, videoList, visibility } from "@/lib/cms/content";
 import { CmsNotice } from "@/lib/cms/views";
 import { rwaaLogo } from "@/lib/cms/site";
 
 const pagePreviews = [
   { id: "videos", title: "مرئيات", eyebrow: "رواء بالصوت والصورة", description: "مساحة لقصص ومحتوى مرئي يقرّب أفكار التنمية الأسرية، وتُضاف إليها أعمال رواء عند نشرها.", href: "/videos/", action: "عرض المرئيات" },
-  { id: "books", title: "إصدارات", eyebrow: "معرفة تبقى", description: "مساحة لإصدارات الجمعية ومصادرها المعرفية؛ تُضاف المواد إليها عند نشرها.", href: "/files/", action: "عرض الإصدارات" },
 ];
 
 export default async function Home() {
-  const [news, files, videos, governancePages, modules, brand, flags] = await Promise.all([
-    newsHome(), filesList("?per_page=3"), videoList({ perPage: 3, random: true }), governance(), moduleState(), identity(), visibility(),
+  const [news, videos, governancePages, modules, brand, flags, survey] = await Promise.all([
+    newsHome(), videoList({ perPage: 3, random: true }), governance(), moduleState(), identity(), visibility(), surveyDefinition().catch(() => null),
   ]);
   const familyName = brand.status === "ready" ? brand.data.data.name.ar ?? undefined : undefined;
   const descriptions = brand.status === "ready" ? brand.data.data.description.ar ?? undefined : undefined;
@@ -45,7 +44,7 @@ export default async function Home() {
         </div>
       </section>}
 
-      {pagePreviews.filter((preview) => preview.id === "videos" ? videos.status !== "disabled" : files.status !== "disabled" && files.status !== "missing").map((preview) => <section className={`home-preview home-preview-${preview.id}`} id={preview.id} key={preview.id}>
+      {pagePreviews.filter((preview) => videos.status !== "disabled").map((preview) => <section className={`home-preview home-preview-${preview.id}`} id={preview.id} key={preview.id}>
         <div className="section-shell home-preview-grid">
           <div className="home-preview-copy">
             <span className="home-preview-eyebrow">{preview.eyebrow}</span>
@@ -53,11 +52,9 @@ export default async function Home() {
             <p>{preview.description}</p>
             <a href={preview.href} className="home-preview-link">{preview.action}</a>
           </div>
-          {preview.id === "videos" ? <div className="home-preview-visual">
+          <div className="home-preview-visual">
             {videos.status === "ready" && videos.data.data.length ? <VideoMonitors videos={videos.data.data} /> : <CmsNotice state={videos.status} />}
-          </div> : <div className="home-books-models">{files.status === "ready" && files.data.data.length
-            ? <FileCards files={files.data.data} compact />
-            : <CmsNotice state={files.status} empty="لا توجد ملفات منشورة حاليًا." />}</div>}
+          </div>
         </div>
       </section>)}
 
@@ -91,7 +88,7 @@ export default async function Home() {
       </section>}
 
       {modules.status === "ready" && modules.data.modules.feedback &&
-        <BeneficiaryFeedback enabled={flags.status === "ready" && flags.data.module_feedback_enabled === true} />}
+        <BeneficiaryFeedback surveyAvailable={!!survey} enabled={flags.status === "ready" && flags.data.module_feedback_enabled === true} />}
 
       <SiteFooter />
     </main>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { CmsError } from "@/lib/cms/api";
 import { feedbackCategories, feedbackError, sendFeedback, validateFeedback, type FeedbackErrors, type FeedbackField, type FeedbackKind } from "./beneficiary-feedback";
@@ -31,7 +32,7 @@ const highlights = [
   { icon: "trend", title: "تحسين مستمر", text: "الآراء تساعد في تحسين الخدمات" },
 ] as const;
 
-function RatingCard({ enabled }: { enabled: boolean }) {
+function RatingCard({ enabled, surveyAvailable }: { enabled: boolean; surveyAvailable: boolean }) {
   const [selected, setSelected] = useState(0);
   const [hovered, setHovered] = useState(0);
   const [pending, setPending] = useState(false);
@@ -74,6 +75,7 @@ function RatingCard({ enabled }: { enabled: boolean }) {
       </button>
       {error && <p className={styles.ratingError} role="alert">{error}</p>}
     </>}
+    {surveyAvailable && <Link className={styles.surveyLink} href="/beneficiary-survey/">بدء الاستبيان</Link>}
     <div className={styles.highlights}>
       {highlights.map(({ icon, title, text }) => <div key={icon}>
         <Icon name={icon} /><strong>{title}</strong><span>{text}</span>
@@ -200,12 +202,12 @@ function FeedbackForms({ enabled }: { enabled: boolean }) {
   </div>;
 }
 
-export default function BeneficiaryFeedback({ enabled }: { enabled: boolean }) {
+export default function BeneficiaryFeedback({ enabled, surveyAvailable }: { enabled: boolean; surveyAvailable: boolean }) {
   return <section className={styles.section} id="survey" aria-labelledby="survey-title">
     <div className="section-shell">
       <header className={styles.heading}><h2 id="survey-title">قياس الرضا عن الخدمات</h2></header>
       {!enabled && <p className={styles.unavailable} role="status">استقبال التقييمات والملاحظات متوقف حاليًا.</p>}
-      <div className={styles.layout}><RatingCard enabled={enabled} /><FeedbackForms enabled={enabled} /></div>
+      <div className={styles.layout}><RatingCard enabled={enabled} surveyAvailable={enabled && surveyAvailable} /><FeedbackForms enabled={enabled} /></div>
     </div>
   </section>;
 }

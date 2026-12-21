@@ -35,7 +35,14 @@ const partnerLogos = [
   "/about/assets/partner-12.webp",
   "/about/assets/partner-13.webp",
   "/about/assets/partner-14.webp",
+  "/about/assets/partner-house-of-experience.webp",
+  "/about/assets/partner-ministry-of-education.png",
 ];
+
+const namedPartnerLogos: Partial<Record<string, string>> = {
+  "/about/assets/partner-house-of-experience.webp": "مركز بيت الخبرة للبحوث والدراسات الاجتماعية الأهلي",
+  "/about/assets/partner-ministry-of-education.png": "شعار وزارة التعليم",
+};
 
 const partnerLogoSizes: Partial<Record<string, string>> = {
   "/about/assets/partner-1.webp": styles.partnerLogoLarge,
@@ -206,7 +213,7 @@ export default function AboutProfile({ partnerships }: { partnerships?: number }
               <Image
                 className={[styles.partnerLogo, partnerLogoSizes[src]].filter(Boolean).join(" ")}
                 src={src}
-                alt={`شعار شريك رواء ${index + 1}`}
+                alt={namedPartnerLogos[src] ?? `شعار شريك رواء ${index + 1}`}
                 fill
                 sizes="(max-width: 480px) 40vw, (max-width: 760px) 28vw, (max-width: 1100px) 22vw, 245px"
               />
