@@ -84,12 +84,10 @@ export async function EditorialDetail({ slug, activity = false }: { slug: string
           </div>}
         </article>
       )}
-      {related.length > 0 && (activity ? <nav aria-label="أنشطة ذات صلة">
-        {related.map((row) => <a className="text-link" key={row.slug} href={`/activities/${encodeURIComponent(row.slug)}/`}>{row.title}</a>)}
-      </nav> : <section className="news-detail-related" aria-labelledby="related-news-title">
+      {!activity && related.length > 0 && <section className="news-detail-related" aria-labelledby="related-news-title">
         <h2 id="related-news-title">أخبار مقترحة</h2>
         <NewsCards items={related} />
-      </section>)}
+      </section>}
     </div><SiteFooter />
   </main>;
 }

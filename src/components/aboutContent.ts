@@ -124,7 +124,7 @@ export const views = [
   { network: "سناب شات", number: "31+ ألف" },
   { network: "إكس", number: "365+ ألف" },
   { network: "يوتيوب", number: "912+" },
-  { network: "واتساب", number: "4999+" },
+  { network: "واتس آب", number: "4999+" },
 ];
 
 // intro.pdf, pages 40–41. Partner logos from page 41 are separate visual assets.

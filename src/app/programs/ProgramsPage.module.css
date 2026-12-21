@@ -104,102 +104,158 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 24px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
 }
 
 .card {
-  position: relative;
   min-width: 0;
   border-radius: 22px;
 }
 
 .cardLink {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   height: 100%;
-  border: 1px solid #d1e5da;
+  padding: 10px;
+  border: 1px solid #d6e7de;
   border-radius: inherit;
-  background: #fff;
-  box-shadow: 0 10px 28px #003d350b;
+  background: linear-gradient(135deg, #fff 55%, #f3f9f6);
+  box-shadow: 0 8px 24px #003d350a;
   color: inherit;
   text-decoration: none;
-  transition: border-color .18s ease, box-shadow .18s ease;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+/* The first column sits on the right in this RTL page. */
+.cardSplit {
+  grid-template-columns: minmax(0, min(47%, 200px)) minmax(0, 1fr);
 }
 
 .cardLink:hover,
 .cardLink:focus-visible {
-  border-color: #82bcb0;
-  box-shadow: 0 12px 28px #003d3519;
+  transform: translateY(-4px);
+  border-color: #9fcfc2;
+  box-shadow: 0 18px 36px #003d351c;
+}
+
+/* Slightly narrower than the 1088x1393 posters, which trims the blurred strips baked into their side edges. */
+.cardMedia {
+  position: relative;
+  aspect-ratio: 1026 / 1393;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e9f3ee;
 }
 
 .cardCover {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  aspect-ratio: 2.35;
-  border-radius: 21px 21px 0 0;
-  background: #e9f3ee;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+
+.cardLink:hover .cardCover,
+.cardLink:focus-visible .cardCover {
+  transform: scale(1.03);
 }
 
 .cardContent {
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
   min-width: 0;
-  padding: clamp(20px, 2.5vw, 32px);
-  overflow-wrap: anywhere;
+  padding: 10px 18px 10px 10px;
+  overflow-wrap: break-word;
 }
 
 .cardType {
+  padding: 2px 12px;
+  border-radius: 99px;
+  background: #e5f3ee;
   color: #0a6c60;
-  font-size: .85rem;
+  font-size: .78rem;
   font-weight: 800;
-  line-height: 1.5;
+  line-height: 1.7;
 }
 
 .card h3 {
   width: 100%;
-  margin: 0;
+  margin: 12px 0 0;
   color: #164a44;
-  font-size: clamp(23px, 2.1vw, 31px);
-  font-weight: 900;
-  line-height: 1.45;
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 800;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.card h3::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-block: 10px 14px;
+  border-radius: 3px;
+  background: linear-gradient(270deg, #f79b20, #11a89f);
+  transition: width .3s ease;
+}
+
+.cardLink:hover h3::after,
+.cardLink:focus-visible h3::after {
+  width: 46px;
 }
 
 .card p {
-  margin: 0;
-  color: #496960;
-  font-size: 1rem;
-  line-height: 1.85;
+  display: -webkit-box;
+  margin: 0 0 14px;
+  overflow: hidden;
+  color: #55736a;
+  font-size: .9rem;
+  line-height: 1.7;
   text-align: start;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
-.cardAction {
+.card .cardAction {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   margin-block-start: auto;
-  padding-block-start: 8px;
-  color: #086e63;
+  padding: 7px 14px;
+  border-radius: 11px;
+  background: #176455;
+  color: #fff;
+  font-size: .85rem;
   font-weight: 800;
-  text-underline-offset: .25em;
+  line-height: 1.6;
+  white-space: nowrap;
+  transition: background .25s ease;
 }
 
 .cardAction span {
   font-family: Arial, sans-serif;
-  font-size: 1.2em;
+  transition: transform .25s ease;
 }
 
 .cardLink:hover .cardAction,
 .cardLink:focus-visible .cardAction {
-  text-decoration: underline;
+  background: #0a8478;
+}
+
+.cardLink:hover .cardAction span,
+.cardLink:focus-visible .cardAction span {
+  transform: translateX(-4px);
 }
 
 @media (max-width: 1000px) {
   .heroFigure { max-width: 290px; }
+}
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -214,7 +270,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cardLink { transition: none; }
+  .cardLink, .cardCover, .card h3::after, .card .cardAction, .cardAction span { transition: none; }
+  .cardLink:hover, .cardLink:focus-visible, .cardLink:hover .cardCover, .cardLink:focus-visible .cardCover { transform: none; }
 }
 
 .cardVisual{position:relative;min-width:0;min-height:250px;overflow:hidden;border:1px solid #dce9e2;border-radius:17px;background:radial-gradient(circle at 50% 30%,#fff 0,#eaf4ef 80%)}

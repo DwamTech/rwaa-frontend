@@ -147,3 +147,27 @@
   width: 54%;
   height: 54%;
 }
+
+/* WhatsApp hero button. Kept as its own block so it survives edits to the older hero rules. */
+.contact-hero-actions a.contact-hero-primary {
+  background: #f79b20;
+  color: #173b37;
+  box-shadow: 0 10px 24px #001d1b52;
+  white-space: nowrap;
+}
+
+.contact-hero-actions a.contact-hero-primary:is(:hover, :focus-visible) {
+  background: #ffc071;
+  box-shadow: 0 17px 29px #001d1b70;
+}
+
+.contact-hero-actions a.contact-hero-primary img {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+  /* The icon is white; darken it so it reads on the orange button. */
+  filter: brightness(0) saturate(100%) invert(18%) sepia(25%) saturate(900%) hue-rotate(125deg);
+}
+
+.contact-hero-actions a.contact-hero-secondary { white-space: nowrap; }

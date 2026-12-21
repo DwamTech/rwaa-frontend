@@ -10,7 +10,7 @@ const kinds = ["member", "volunteer", "careers", "track"] as const;
 type Kind = (typeof kinds)[number];
 
 const titles: Record<Kind, string> = {
-  member: "طلب العضوية",
+  member: "طلب عضوية الجمعية العمومية",
   volunteer: "طلب التطوع",
   careers: "التوظيف",
   track: "متابعة الطلب",

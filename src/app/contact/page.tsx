@@ -5,11 +5,11 @@ import ContactLocations from "./ContactLocations";
 import ContactSocial from "./ContactSocial";
 import { contact, identity, read } from "@/lib/cms/content";
 import { externalLink } from "@/lib/cms/api";
-import { rwaaName, whatsAppUrl, type ContactLocation } from "@/lib/cms/site";
+import { rwaaName, whatsAppLink, whatsAppUrl, type ContactLocation } from "@/lib/cms/site";
 import "./contact.css";
 
 export const metadata: Metadata = {
-  title: "التواصل معنا | جمعية رواء للتنمية الأسرية",
+  title: "تواصلوا معنا | جمعية رواء للتنمية الأسرية",
   description: "جميع حسابات جمعية رواء للتنمية الأسرية الرسمية، وقنوات التواصل ومواقع الجمعية والأكاديميات.",
 };
 
@@ -24,6 +24,7 @@ export default async function ContactPage() {
   const data = contacts.status === "ready" ? contacts.data : undefined;
   const phone = data?.phones.whatsapp;
   const whatsapp = whatsAppUrl(phone);
+  const heroWhatsapp = whatsAppLink(data);
   const channel = externalLink(data?.social.whatsapp_channel);
   const email = data?.business_details.email;
   const directNumbers = [
@@ -41,7 +42,7 @@ export default async function ContactPage() {
           <h1 id="contact-title">مساحةٌ للتواصل<span>وأثرٌ يستمر.</span></h1>
           <p>نسعد بالتواصل عبر قنوات رواء الرسمية. وتضم الصفحة مواقع الجمعية ووسائل متابعة أخبارها.</p>
           <div className="contact-hero-actions">
-            {whatsapp && <a className="contact-hero-primary" href={whatsapp} target="_blank" rel="noopener noreferrer"><img src="/social/whatsapp.svg" alt="" />مراسلة رواء <ArrowIcon /></a>}
+            {heroWhatsapp && <a className="contact-hero-primary" href={heroWhatsapp} target="_blank" rel="noopener noreferrer"><img src="/social/whatsapp.svg" alt="" />التواصل عبر الواتس آب <ArrowIcon /></a>}
             <a className="contact-hero-secondary" href="#social-channels">حساباتنا الرسمية <ArrowIcon /></a>
           </div>
         </div>
@@ -57,8 +58,8 @@ export default async function ContactPage() {
           <div className="contact-direct-signal" aria-hidden="true"><span /><span /><span /><img src="/social/whatsapp.svg" alt="" /></div>
         </div>
         <div className="contact-direct-grid">
-          {whatsapp && <a className="contact-direct-card contact-direct-message" href={whatsapp} target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>للاستفسارات والتواصل</small><strong>مراسلة الجمعية عبر واتساب</strong><span dir="ltr">{phone}</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>}
-          {channel && <a className="contact-direct-card contact-direct-channel" href={channel} target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>أخبار الجمعية في مكان واحد</small><strong>قناة رواء على واتساب</strong><span>متابعة مستجدات الجمعية</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>}
+          {whatsapp && <a className="contact-direct-card contact-direct-message" href={whatsapp} target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>للاستفسارات والتواصل</small><strong>مراسلة الجمعية عبر واتس آب</strong><span dir="ltr">{phone}</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>}
+          {channel && <a className="contact-direct-card contact-direct-channel" href={channel} target="_blank" rel="noopener noreferrer"><span className="contact-direct-icon"><img src="/social/whatsapp.svg" alt="" /></span><span className="contact-direct-copy"><small>أخبار الجمعية في مكان واحد</small><strong>قناة رواء على واتس آب</strong><span>متابعة مستجدات الجمعية</span></span><span className="contact-direct-arrow"><ArrowIcon /></span></a>}
           {directNumbers.map(({ label, number }) => <a className="contact-direct-card" href={`tel:${number}`} key={label}>
             <span className="contact-direct-copy"><strong>{label}</strong><span dir="ltr">{number}</span></span>
             <span className="contact-direct-arrow"><ArrowIcon /></span>

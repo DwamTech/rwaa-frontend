@@ -36,6 +36,8 @@ const partnerLogos = [
   { src: "/about/assets/partner-12.webp", frame: "inset(0 23% 31% 11%)" },
   { src: "/about/assets/partner-13.webp", frame: "inset(9% 7% 50% 1%)" },
   { src: "/about/assets/partner-14.webp", frame: "inset(0 20% 30% 18%)" },
+  { src: "/about/assets/partner-house-of-experience.webp", alt: "مركز بيت الخبرة للبحوث والدراسات الاجتماعية الأهلي" },
+  { src: "/about/assets/partner-ministry-of-education.png", alt: "شعار وزارة التعليم" },
 ];
 
 export default function AboutProfile({ partnerships }: { partnerships?: number }) {
@@ -194,12 +196,12 @@ export default function AboutProfile({ partnerships }: { partnerships?: number }
       <div className={styles.shell}>
         <div className={styles.sectionHeading}><span className={styles.accent} /><h2>شركاء رواء</h2></div>
         <div className={styles.partnersGrid}>
-          {partnerLogos.map(({ src, frame }, index) => (
+          {partnerLogos.map(({ src, frame, alt }, index) => (
             <div className={styles.partner} key={src}>
               <div className={styles.partnerLogo}>
                 <Image
                   src={src}
-                  alt={`شعار شريك رواء ${index + 1}`}
+                  alt={alt ?? `شعار شريك رواء ${index + 1}`}
                   width={280}
                   height={210}
                   sizes="(max-width: 480px) 46vw, (max-width: 760px) 31vw, (max-width: 1100px) 23vw, 20vw"

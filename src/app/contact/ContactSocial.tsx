@@ -69,8 +69,8 @@ export default function ContactSocial({ contact }: { contact?: Contact }) {
       <div className={`contact-social-stage contact-social-stage-${active.icon ?? "default"}`}>
         <div className="contact-social-stage-top"><span>قنوات رواء الرسمية</span><span dir="ltr">{String(index + 1).padStart(2, "0")} / {String(channels.length).padStart(2, "0")}</span></div>
         <div className="contact-social-orbit" aria-hidden="true"><span /><span /><span /></div>
-        <div className="contact-social-stage-icon" key={active.href} aria-hidden="true"><SocialIcon icon={active.icon} /></div>
-        <div className="contact-social-stage-content" key={active.href}>
+        <div className="contact-social-stage-icon" key={`icon-${active.href}`} aria-hidden="true"><SocialIcon icon={active.icon} /></div>
+        <div className="contact-social-stage-content" key={`content-${active.href}`}>
           <span>حساب رواء على</span><h3>{active.name}</h3><p dir="ltr">{active.handle}</p>
           <a href={active.href} target="_blank" rel="noopener noreferrer">زيارة الحساب <ArrowIcon /></a>
         </div>
