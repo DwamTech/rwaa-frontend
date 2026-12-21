@@ -35,7 +35,7 @@ export default async function ProgramsPage({ searchParams }: { searchParams: Pro
   const selectedCategory = selectedSection ? activityCategory(selectedSection) : category;
   const noMatchingActivities = Boolean(category) && activityList.status === "ready" && !activityRows.length;
   return <main className={styles.page}>
-    <FloatingHeader selectedActivityCategory={selectedCategory} />
+    <FloatingHeader />
     <section className={styles.hero} aria-labelledby="programs-title"><div className={styles.heroInner}>
       <div className={styles.heroCopy}>
         <span className={styles.eyebrow}>الملف التعريفي</span>

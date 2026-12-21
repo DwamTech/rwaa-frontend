@@ -66,3 +66,15 @@ export function cmsMedia(input: string | null | undefined) {
     return null;
   }
 }
+
+export function cmsGovernanceCover(input: string | null | undefined) {
+  const cover = cmsMedia(input);
+  if (!cover) return null;
+
+  const url = new URL(cover);
+  if (url.origin === cmsOrigin()) {
+    // The public publication endpoint accepts the asset ID without its file name.
+    url.pathname = url.pathname.replace(/^(\/api\/publication-media\/[a-f0-9-]{36})\/file\.[a-z0-9]+$/, "$1");
+  }
+  return url.href;
+}

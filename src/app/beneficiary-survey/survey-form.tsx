@@ -6,7 +6,7 @@ import { CmsError, cmsRequest } from "@/lib/cms/api";
 import type { SurveyDefinition } from "@/lib/cms/beneficiary-survey";
 import styles from "./survey.module.css";
 
-const steps = [
+const academySteps = [
   "معلومات المجيب",
   "تقييم الأكاديمية",
   "الرضا العام",
@@ -35,9 +35,11 @@ export default function SurveyForm({
 }: {
   definition: SurveyDefinition;
 }) {
+  const association = definition.version === "association_v2";
+  const steps = definition.steps ?? academySteps;
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [stages, setStages] = useState<string[]>([]);
+  const [selections, setSelections] = useState<Record<string, string[]>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState("");
   const [reference, setReference] = useState("");
@@ -66,19 +68,38 @@ export default function SurveyForm({
     const missing: Record<string, string> = {};
     const required =
       step === 0
-        ? ["role", "duration"]
+        ? ["role", association ? "age_group" : "duration"]
         : step === 1
           ? Object.keys(definition.ratings).map((name) => `ratings.${name}`)
           : step === 2
-            ? ["recommendation", "continuation"]
+            ? [
+                ...(association ? ["overall"] : []),
+                "recommendation",
+                "continuation",
+              ]
             : [];
     for (const field of required) {
       if (answers[field] === undefined) missing[field] = "اختر إجابة.";
     }
     if (step === 0) {
-      if (!email.current?.validity.valid)
+      if (!association && !email.current?.validity.valid)
         missing.email = "أدخل بريدًا إلكترونيًا صحيحًا.";
-      if (!stages.length) missing.stages = "اختر مرحلة دراسية واحدة على الأقل.";
+      if (association && !selections.programs?.length)
+        missing.programs = "اختر برنامجًا واحدًا على الأقل.";
+      if (!association && !selections.stages?.length)
+        missing.stages = "اختر مرحلة دراسية واحدة على الأقل.";
+    }
+    if (association && step === 3 && answers.phone?.trim()) {
+      const digits = "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹";
+      const raw = answers.phone
+        .trim()
+        .replace(/[٠-٩۰-۹]/g, (digit) => String(digits.indexOf(digit) % 10));
+      const normalized = raw.replace(/[\s().-]/g, "");
+      if (
+        !/^(?:0|\+966|00966|966)?5[0-9]{8}$/.test(normalized) ||
+        (/[()]/.test(raw) && !/^[^()]*\([^()]+\)[^()]*$/.test(raw))
+      )
+        missing.phone = "أدخل رقم جوال سعوديًا صحيحًا.";
     }
     if (Object.keys(missing).length) {
       setErrors(missing);
@@ -96,13 +117,18 @@ export default function SurveyForm({
     key.current ||= newSubmissionKey();
     const body = new FormData();
     body.set("submission_key", key.current);
+    if (definition.version) body.set("version", definition.version);
     for (const [name, value] of Object.entries(answers)) {
+      if (name === "other_topic" && !selections.topics?.includes("other"))
+        continue;
       body.set(
         name.includes(".") ? name.replace(/\.(.+)$/, "[$1]") : name,
         value,
       );
     }
-    stages.forEach((stage) => body.append("stages[]", stage));
+    Object.entries(selections).forEach(([name, values]) => {
+      values.forEach((value) => body.append(`${name}[]`, value));
+    });
     try {
       const result = await cmsRequest<{ reference?: string }>(
         "/api/public/beneficiary-surveys",
@@ -112,32 +138,36 @@ export default function SurveyForm({
         throw new Error("Missing survey reference");
       setReference(result.reference);
       setAnswers({});
-      setStages([]);
+      setSelections({});
       requestAnimationFrame(() => heading.current?.focus());
     } catch (error) {
       if (error instanceof CmsError && error.status === 422) {
         const fields = Object.keys(error.fields);
         const first = fields[0] ?? "";
-        const target = /^(email|role|stages|duration)/.test(first)
+        const target = /^(email|role|stages|duration|age_group|programs)/.test(
+          first,
+        )
           ? 0
           : first.startsWith("ratings")
             ? 1
-            : /^(recommendation|continuation)/.test(first)
+            : /^(overall|recommendation|continuation)/.test(first)
               ? 2
               : 3;
         setStep(target);
         setErrors(
           Object.fromEntries(
             fields.map((field) => [
-              field.startsWith("stages.") ? "stages" : field,
-              field === "submission_key"
+              /^(stages|programs|topics)\./.test(field)
+                ? field.split(".")[0]
+                : field,
+              ["submission_key", "version"].includes(field)
                 ? error.fields[field][0]
                 : "راجع الإجابة للتأكد من استيفاء شروط الحقل.",
             ]),
           ),
         );
         setFailure(
-          first === "submission_key"
+          ["submission_key", "version"].includes(first)
             ? error.fields[first][0]
             : "راجع الإجابات المحددة قبل إعادة الإرسال.",
         );
@@ -162,35 +192,83 @@ export default function SurveyForm({
     label: string,
     options: Record<string, string>,
     multiple = false,
+    scale = false,
   ) {
+    const helpKey = name.replace(/^ratings\./, "");
+    const help =
+      name === "overall" && scale ? undefined : definition.help?.[helpKey];
+    const current = selections[name] ?? [];
+    const limit = name === "topics" ? definition.max_topics : undefined;
+    const score = Object.entries(options);
     return (
       <fieldset
         key={name}
         className={styles.group}
-        aria-describedby={errors[name] ? `survey-error-${name}` : undefined}
+        aria-describedby={
+          [
+            help && `survey-help-${name}`,
+            errors[name] && `survey-error-${name}`,
+          ]
+            .filter(Boolean)
+            .join(" ") || undefined
+        }
       >
         <legend>{label}</legend>
-        <div className={styles.choices}>
-          {Object.entries(options).map(([value, text]) => (
+        {help && (
+          <p id={`survey-help-${name}`} className={styles.fieldHelp}>
+            {help}
+          </p>
+        )}
+        {scale && (
+          <div className={styles.scaleEnds}>
+            <span>{score[0]?.[1]}</span>
+            <span>{score.at(-1)?.[1]}</span>
+          </div>
+        )}
+        <div
+          className={
+            scale ? `${styles.choices} ${styles.scale}` : styles.choices
+          }
+        >
+          {score.map(([value, text]) => (
             <label key={value}>
               <input
                 type={multiple ? "checkbox" : "radio"}
                 name={name}
                 value={value}
                 checked={
-                  multiple ? stages.includes(value) : answers[name] === value
+                  multiple ? current.includes(value) : answers[name] === value
+                }
+                aria-label={
+                  scale && value !== text ? `${value}، ${text}` : undefined
+                }
+                disabled={
+                  limit !== undefined &&
+                  current.length >= limit &&
+                  !current.includes(value)
                 }
                 onChange={(event) => {
                   if (!multiple) return update(name, value);
-                  setStages((current) =>
-                    event.target.checked
-                      ? [...current, value]
-                      : current.filter((item) => item !== value),
-                  );
-                  setErrors((current) => ({ ...current, stages: "" }));
+                  const checked = event.target.checked;
+                  setSelections((previous) => {
+                    const selected = previous[name] ?? [];
+                    if (
+                      checked &&
+                      limit !== undefined &&
+                      selected.length >= limit
+                    )
+                      return previous;
+                    return {
+                      ...previous,
+                      [name]: checked
+                        ? [...selected, value]
+                        : selected.filter((item) => item !== value),
+                    };
+                  });
+                  setErrors((previous) => ({ ...previous, [name]: "" }));
                 }}
               />
-              <span>{text}</span>
+              <span>{scale ? value : text}</span>
             </label>
           ))}
         </div>
@@ -237,17 +315,39 @@ export default function SurveyForm({
       <h2 ref={heading} tabIndex={-1}>
         {steps[step]}
       </h2>
+      {step === 0 && definition.note && (
+        <p className={styles.help}>{definition.note}</p>
+      )}
+      {!!definition.introductions?.[step] && (
+        <p className={styles.help}>{definition.introductions[step]}</p>
+      )}
       <p className={styles.help}>
         المرحلة {step + 1} من {steps.length}.{" "}
-        {step === 0
+        {step === 0 && !association
           ? "البريد الإلكتروني اختياري، وباقي الحقول إلزامية."
           : step < 3
-          ? "جميع الحقول في هذه المرحلة إلزامية."
-          : "جميع الحقول في هذه المرحلة اختيارية."}
+            ? "جميع الحقول في هذه المرحلة إلزامية."
+            : "جميع الحقول في هذه المرحلة اختيارية."}
       </p>
       <form noValidate onSubmit={advance}>
         <fieldset className={styles.fields} disabled={pending}>
-          {step === 0 && (
+          {step === 0 && association && (
+            <>
+              {choices("role", definition.labels.role, definition.options.role)}
+              {choices(
+                "age_group",
+                definition.labels.age_group,
+                definition.options.age_group,
+              )}
+              {choices(
+                "programs",
+                definition.labels.programs,
+                definition.options.programs,
+                true,
+              )}
+            </>
+          )}
+          {step === 0 && !association && (
             <>
               <label className={styles.textField}>
                 {definition.labels.email} (اختياري)
@@ -287,19 +387,73 @@ export default function SurveyForm({
           )}
           {step === 1 &&
             Object.entries(definition.ratings).map(([name, label]) =>
-              choices(`ratings.${name}`, label, definition.options.ratings),
+              choices(
+                `ratings.${name}`,
+                label,
+                definition.options.ratings,
+                false,
+                association,
+              ),
             )}
-          {step === 2 &&
-            ["recommendation", "continuation"].map((name) =>
-              choices(name, definition.labels[name], definition.options[name]),
-            )}
+          {step === 2 && (
+            <>
+              {association &&
+                choices(
+                  "overall",
+                  definition.labels.overall,
+                  definition.options.ratings,
+                  false,
+                  true,
+                )}
+              {choices(
+                "recommendation",
+                definition.labels.recommendation,
+                definition.options.recommendation,
+                false,
+                association,
+              )}
+              {choices(
+                "continuation",
+                definition.labels.continuation,
+                definition.options.continuation,
+              )}
+            </>
+          )}
           {step === 3 && (
             <>
+              {association &&
+                choices(
+                  "topics",
+                  definition.labels.topics,
+                  definition.options.topics,
+                  true,
+                )}
+              {association && selections.topics?.includes("other") && (
+                <label className={styles.textField}>
+                  {definition.labels.other_topic}
+                  <input
+                    name="other_topic"
+                    maxLength={500}
+                    value={answers.other_topic ?? ""}
+                    onChange={(event) =>
+                      update("other_topic", event.target.value)
+                    }
+                  />
+                  {errors.other_topic && (
+                    <span className={styles.error}>{errors.other_topic}</span>
+                  )}
+                </label>
+              )}
               {Object.entries(definition.comments).map(([name, label]) => {
                 const field = `comments.${name}`;
                 return (
                   <label className={styles.textField} key={name}>
                     {label}
+                    {definition.help?.[name] && (
+                      <span className={styles.fieldHelp}>
+                        {definition.help[name]}
+                      </span>
+                    )}
                     <textarea
                       rows={3}
                       maxLength={definition.text_limit}
@@ -313,6 +467,34 @@ export default function SurveyForm({
                   </label>
                 );
               })}
+              {association && (
+                <label className={styles.textField}>
+                  {definition.labels.phone}
+                  <span id="survey-phone-help" className={styles.fieldHelp}>
+                    {definition.help?.phone}
+                  </span>
+                  <input
+                    type="tel"
+                    dir="ltr"
+                    autoComplete="tel"
+                    name="phone"
+                    maxLength={60}
+                    aria-invalid={!!errors.phone}
+                    aria-describedby={
+                      errors.phone
+                        ? "survey-phone-help survey-phone-error"
+                        : "survey-phone-help"
+                    }
+                    value={answers.phone ?? ""}
+                    onChange={(event) => update("phone", event.target.value)}
+                  />
+                  {errors.phone && (
+                    <span id="survey-phone-error" className={styles.error}>
+                      {errors.phone}
+                    </span>
+                  )}
+                </label>
+              )}
             </>
           )}
         </fieldset>

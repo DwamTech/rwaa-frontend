@@ -20,6 +20,10 @@ const chapters = [
   { href: "#partners", label: "شركاء رواء" },
 ];
 
+const houseOfExperienceLogo = "/about/assets/partner-house-of-experience.webp";
+
+const ministryOfEducationLogo = "/about/assets/partner-ministry-of-education.png";
+
 const partnerLogos = [
   "/about/assets/partner-1.webp",
   "/about/assets/partner-2.webp",
@@ -35,14 +39,9 @@ const partnerLogos = [
   "/about/assets/partner-12.webp",
   "/about/assets/partner-13.webp",
   "/about/assets/partner-14.webp",
-  "/about/assets/partner-house-of-experience.webp",
-  "/about/assets/partner-ministry-of-education.png",
+  houseOfExperienceLogo,
+  ministryOfEducationLogo,
 ];
-
-const namedPartnerLogos: Partial<Record<string, string>> = {
-  "/about/assets/partner-house-of-experience.webp": "مركز بيت الخبرة للبحوث والدراسات الاجتماعية الأهلي",
-  "/about/assets/partner-ministry-of-education.png": "شعار وزارة التعليم",
-};
 
 const partnerLogoSizes: Partial<Record<string, string>> = {
   "/about/assets/partner-1.webp": styles.partnerLogoLarge,
@@ -50,6 +49,11 @@ const partnerLogoSizes: Partial<Record<string, string>> = {
   "/about/assets/partner-3-transparent.webp": styles.partnerLogoExtraLarge,
   "/about/assets/partner-6.webp": styles.partnerLogoLarge,
   "/about/assets/partner-9.webp": styles.partnerLogoExtraLarge,
+};
+
+const namedPartnerLogos: Partial<Record<string, string>> = {
+  [houseOfExperienceLogo]: "مركز بيت الخبرة للبحوث والدراسات الاجتماعية الأهلي",
+  [ministryOfEducationLogo]: "شعار وزارة التعليم",
 };
 
 export default function AboutProfile({ partnerships }: { partnerships?: number }) {

@@ -1,6 +1,7 @@
 import GovernanceImage from "@/components/GovernanceImage";
 import VideoDetailPlayer from "@/components/VideoDetailPlayer";
-import { cmsMedia, externalLink } from "./api";
+import GovernanceDocumentCover from "./GovernanceDocumentCover";
+import { cmsGovernanceCover, cmsMedia, externalLink } from "./api";
 import type { Block } from "./content";
 import { CmsNotice } from "./views";
 import { isVideoFile, videoEmbed } from "./video-source";
@@ -14,7 +15,8 @@ function GovernanceBlock({ block }: { block: Block }) {
   if (type === "book") {
     const name = title || "كتاب أو وثيقة";
     const pdf = url && /\.pdf$/i.test(new URL(url).pathname);
-    const illustration = <img src="/governance-document.webp" width={960} height={640} alt="" loading="lazy" decoding="async" />;
+    const cover = cmsGovernanceCover(block.cover_url);
+    const illustration = <GovernanceDocumentCover key={cover ?? ""} cover={cover} />;
     return <article className={`${styles.panel} ${styles.document}`}>
       <div className={styles.documentVisual}>
         {url ? <a href={url} target="_blank" rel="noreferrer" aria-label={`فتح ${name}`}>{illustration}</a> : illustration}
