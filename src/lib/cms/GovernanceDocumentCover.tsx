@@ -14,9 +14,9 @@ export default function GovernanceDocumentCover({
   return (
     <img
       src={source ?? "/governance-document.webp"}
-      className={source ? styles.documentCover : undefined}
-      width={960}
-      height={640}
+      className={styles.documentCover}
+      width={280}
+      height={280}
       alt=""
       loading="lazy"
       decoding="async"
