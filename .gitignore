@@ -8,3 +8,4 @@ out
 !.env.example
 .release-cache/
 /public/pdf-viewer/
+.data/
