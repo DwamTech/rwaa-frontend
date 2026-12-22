@@ -1,5 +1,6 @@
 "use client";
 
+import VisitorCounter from "@/components/VisitorCounter";
 import { externalLink } from "@/lib/cms/api";
 import { useCmsSite } from "@/lib/cms/provider";
 import { rwaaLogo, rwaaName, socialChannels, whatsAppUrl } from "@/lib/cms/site";
@@ -54,16 +55,16 @@ export default function SiteFooter() {
         </div>
         {(phone || email) && <div className="footer-contact" role="group" aria-label="بيانات التواصل">
           {phone && <div className="footer-contact-item">
-            <span className="footer-contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
+            <span className="footer-contact-icon" role="img" aria-label="رقم الهاتف">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
             </span>
-            <span className="footer-contact-copy"><small>رقم الهاتف</small><bdi dir="ltr">{phone}</bdi></span>
+            <bdi dir="ltr">{phone}</bdi>
           </div>}
           {email && <div className="footer-contact-item">
-            <span className="footer-contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3" /><path d="m3.5 7 8.5 6.2L20.5 7" /></svg>
+            <span className="footer-contact-icon" role="img" aria-label="البريد الإلكتروني">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3" /><path d="m3.5 7 8.5 6.2L20.5 7" /></svg>
             </span>
-            <span className="footer-contact-copy"><small>البريد الإلكتروني</small><bdi dir="ltr">{email}</bdi></span>
+            <bdi dir="ltr">{email}</bdi>
           </div>}
         </div>}
         {hasSocialLinks && <div className="footer-social">
@@ -75,6 +76,7 @@ export default function SiteFooter() {
           </div>
         </div>}
       </div>
+      <VisitorCounter />
     </footer>
   );
 }
